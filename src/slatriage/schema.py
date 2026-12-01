@@ -6,8 +6,7 @@ from typing import Any, Literal
 Decision = Literal["keep", "drop"]
 Label = Literal["keep", "drop", "unknown"]
 Family = Literal["R", "A", "C", "O"]
-# F/FB: 7B base + in-context demos (no LoRA). H/Hd: one multi-family LoRA, Judge trained / not trained.
-ConfigId = Literal["A", "B", "C", "D", "E", "G", "F", "FB", "H", "Hd"]
+ConfigId = Literal["A", "B", "C", "D", "E", "G", "F", "FB", "H", "Hd", "I"]
 
 
 @dataclass

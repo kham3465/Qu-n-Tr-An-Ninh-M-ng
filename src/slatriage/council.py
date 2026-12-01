@@ -159,6 +159,32 @@ def config_D_or_E(
     )
 
 
+def config_H_or_I(
+    alerts: list[Alert],
+    llm: LLMBackend,
+    *,
+    config: ConfigId = "H",
+    sol_path: str = "",
+) -> ContractReport:
+    """Config H: API single-shot triage (same prompt style as B, but via API backend).
+    Config I: API + FPShield chain-of-thought, one call per alert per family."""
+    from .fpshield_agent import FPShieldAgent
+
+    scoped = [a for a in alerts if a.family]
+    if config == "H":
+        preds = single_shot_triage(llm, scoped)
+    else:
+        agent = FPShieldAgent(llm, mode="per_family")
+        preds = agent.triage_batch(scoped)
+
+    for p in preds:
+        for a in scoped:
+            if a.alert_id == p.get("alert_id"):
+                p.setdefault("family", a.family)
+                break
+    return ContractReport(sol_path=sol_path, config=config, alerts=alerts, predictions=preds)
+
+
 def run_config(
     config: ConfigId,
     alerts: list[Alert],
@@ -168,6 +194,7 @@ def run_config(
     expert_llms: dict[Family, LLMBackend] | None = None,
     judge_llm: LLMBackend | None = None,
     g_llm: LLMBackend | None = None,
+    api_llm: LLMBackend | None = None,
     sol_path: str = "",
     bank: Any = None,
 ) -> ContractReport:
@@ -187,6 +214,8 @@ def run_config(
         return config_C(alerts, base_llm, sol_path=sol_path)
     if config == "F":
         return config_C(alerts, base_llm, sol_path=sol_path, bank=bank, config="F")
+    if config in ("H", "I"):
+        return config_H_or_I(alerts, api_llm or base_llm, config=config, sol_path=sol_path)
     experts = expert_llms or {"R": base_llm, "A": base_llm, "C": base_llm}
     jllm = judge_llm or base_llm
     if config == "D":
