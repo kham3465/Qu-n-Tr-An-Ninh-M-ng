@@ -48,9 +48,12 @@ def config_B_or_G(
     *,
     config: ConfigId = "B",
     sol_path: str = "",
+    bank: Any = None,
 ) -> ContractReport:
     scoped = [a for a in alerts if a.family]
-    preds = single_shot_triage(llm, scoped, max_new_tokens=INFER_G_MAX_NEW if config == "G" else 256)
+    preds = single_shot_triage(
+        llm, scoped, max_new_tokens=INFER_G_MAX_NEW if config == "G" else 256, bank=bank
+    )
     for p in preds:
         # attach family if known
         for a in scoped:
@@ -65,13 +68,14 @@ def _run_experts(
     backends: dict[Family, LLMBackend],
     *,
     prompt_only: bool,
+    bank: Any = None,
 ) -> list[ExpertDecision]:
     decisions: list[ExpertDecision] = []
     for fam in ("R", "A", "C"):
         fam_alerts = [a for a in alerts if a.family == fam]
         if not fam_alerts:
             continue
-        agent = ExpertAgent(fam, backends[fam], prompt_only=prompt_only)
+        agent = ExpertAgent(fam, backends[fam], prompt_only=prompt_only, bank=bank)
         for a in fam_alerts:
             decisions.append(agent.decide(a))
     return decisions
@@ -109,16 +113,22 @@ def config_C(
     llm: LLMBackend,
     *,
     sol_path: str = "",
+    bank: Any = None,
+    config: ConfigId = "C",
 ) -> ContractReport:
-    """Four roles prompt-only, shared base LLM (no LoRA)."""
+    """Four roles prompt-only, shared base LLM (no LoRA). With `bank` it is config F: experts get k demos.
+
+    F vs C isolates the effect of in-context examples; E vs F isolates LoRA from those examples.
+    The Judge stays zero-shot and untrained in both, so F is directly comparable with D.
+    """
     backends = {"R": llm, "A": llm, "C": llm}
-    experts = _run_experts(alerts, backends, prompt_only=True)
+    experts = _run_experts(alerts, backends, prompt_only=True, bank=bank)
     judge = JudgeAgent(llm, forbid_invent=True, prompt_only=True).merge(experts, alerts)
     expert_keeps = [e.to_dict() for e in experts if e.decision == "keep"]
     judge.invented_count = invent_count(expert_keeps, [f.to_dict() for f in judge.findings])
     return ContractReport(
         sol_path=sol_path,
-        config="C",
+        config=config,
         alerts=alerts,
         expert_decisions=experts,
         judge=judge,
@@ -159,21 +169,33 @@ def run_config(
     judge_llm: LLMBackend | None = None,
     g_llm: LLMBackend | None = None,
     sol_path: str = "",
+    bank: Any = None,
 ) -> ContractReport:
     alerts = assign_families(list(alerts), map_path)
     base_llm = base_llm or MockLLM()
+    if config in ("F", "FB") and bank is None:
+        raise ValueError(f"config {config} needs a ShotBank (few-shot demos)")
     if config == "A":
         return config_A(alerts, sol_path=sol_path)
     if config == "B":
         return config_B_or_G(alerts, base_llm, config="B", sol_path=sol_path)
+    if config == "FB":
+        return config_B_or_G(alerts, base_llm, config="FB", sol_path=sol_path, bank=bank)
     if config == "G":
         return config_B_or_G(alerts, g_llm or base_llm, config="G", sol_path=sol_path)
     if config == "C":
         return config_C(alerts, base_llm, sol_path=sol_path)
+    if config == "F":
+        return config_C(alerts, base_llm, sol_path=sol_path, bank=bank, config="F")
     experts = expert_llms or {"R": base_llm, "A": base_llm, "C": base_llm}
     jllm = judge_llm or base_llm
     if config == "D":
         return config_D_or_E(alerts, experts, jllm, config="D", judge_trained=False, sol_path=sol_path)
     if config == "E":
         return config_D_or_E(alerts, experts, jllm, config="E", judge_trained=True, sol_path=sol_path)
+    # H / Hd: the caller passes the same multi-family LoRA backend for R, A and C.
+    if config == "H":
+        return config_D_or_E(alerts, experts, jllm, config="H", judge_trained=True, sol_path=sol_path)
+    if config == "Hd":
+        return config_D_or_E(alerts, experts, jllm, config="Hd", judge_trained=False, sol_path=sol_path)
     raise ValueError(f"Unknown config {config}")

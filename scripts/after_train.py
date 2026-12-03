@@ -19,6 +19,7 @@ from slatriage.report import NEED_FOR_FULL, write_report
 FULL_PRED_MIN = 300
 HOLDOUT_PRED_MIN = 100
 REMAINING = ("B", "C", "D", "E_noR", "G")
+EXTENSION = ("F", "FB", "H", "Hd")
 
 
 def _run(cmd: list[str]) -> int:
@@ -72,10 +73,12 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="re-run from scratch even if pred exists")
     ap.add_argument("--base", default="Qwen/Qwen2.5-Coder-7B-Instruct")
     ap.add_argument("--g-model", default="deepseek-ai/DeepSeek-R1-Distill-Qwen-14B")
+    ap.add_argument("--shots", type=int, default=4, help="demos per family for F/FB")
     ap.add_argument(
         "--configs",
         default="",
-        help="comma list of HF jobs: B,C,D,E,E_noR,G. Empty = all. Remaining: B,C,D,E_noR,G",
+        help="comma list of HF jobs: B,C,D,E,E_noR,G,F,FB,H,Hd. Empty = B..G only. Remaining: B,C,D,E_noR,G. "
+        "Extension: F,FB (few-shot base), H,Hd (multi-family LoRA, needs adapters/M).",
     )
     args = ap.parse_args()
     raw = args.configs.strip()
@@ -148,9 +151,16 @@ def main() -> None:
                 ],
             ),
             ("G", ["--g-model", args.g_model]),
+            # Extension: few-shot 7B base (no LoRA) and a single multi-family LoRA.
+            ("F", ["--shots", str(args.shots)]),
+            ("FB", ["--shots", str(args.shots)]),
+            ("H", ["--adapter-m", str(ad / "M"), "--adapter-j", str(ad / "J")]),
+            ("Hd", ["--adapter-m", str(ad / "M")]),
         ]
         if want:
             hf_jobs = [(c, e) for c, e in hf_jobs if c in want]
+        else:  # default stays the original B..G set; F/FB/H/Hd only when asked for
+            hf_jobs = [(c, e) for c, e in hf_jobs if c not in EXTENSION]
         for cfg, extra in hf_jobs:
             out = args.pred_dir / f"pred_{cfg}.jsonl"
             n = pred_n(out)
@@ -159,7 +169,7 @@ def main() -> None:
                 continue
             if n and not args.force:
                 print(f"CONTINUE pred_{cfg}.jsonl n={n} (need {FULL_PRED_MIN if not args.holdout_only else HOLDOUT_PRED_MIN})")
-            cfg_flag = "E" if cfg == "E_noR" else ("G" if cfg == "G" else cfg)
+            cfg_flag = "E" if cfg == "E_noR" else cfg
             cmd = [
                 sys.executable,
                 str(council),

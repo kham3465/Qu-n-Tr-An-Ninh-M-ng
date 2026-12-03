@@ -216,6 +216,46 @@ def rewrite_legacy_judge_sft(
     return write_jsonl(out_path, _judge_rows(by_source, max_items=max_items, noise=noise, seed=seed))
 
 
+def build_multifamily_sft(
+    parts: list[str | Path],
+    out_path: str | Path,
+    *,
+    seed: int = 0,
+    cap_per_family: int | None = None,
+    exclude_sources: set[str] | None = None,
+) -> dict[str, int]:
+    """One SFT file for a single multi-family LoRA ("M") from the per-family R/A/C files.
+
+    Every row keeps its family-conditioned system prompt (`expert_system(family)`), so the adapter
+    learns "family in prompt -> decision" and inference needs no router. Rows are shuffled so each
+    batch mixes families. With no cap the union equals the data of the three separate LoRA, which
+    keeps the comparison with E at equal data. `cap_per_family` keeps curated rows first, then a
+    seeded sample of the rest (use it only if training time forces it, and report it).
+    """
+    rng = random.Random(seed)
+    rows: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    for part in parts:
+        fam_rows = []
+        for row in iter_jsonl(part):
+            validate_sft_row(row)
+            if exclude_sources and str(row.get("source") or "") in exclude_sources:
+                continue
+            fam_rows.append(row)
+        if cap_per_family and len(fam_rows) > cap_per_family:
+            curated = [r for r in fam_rows if (r.get("split") or "curated") == "curated"]
+            rest = [r for r in fam_rows if (r.get("split") or "curated") != "curated"]
+            rng.shuffle(rest)
+            fam_rows = (curated + rest)[:cap_per_family]
+        for r in fam_rows:
+            counts[str(r.get("family"))] = counts.get(str(r.get("family")), 0) + 1
+        rows.extend(fam_rows)
+    rng.shuffle(rows)
+    write_jsonl(out_path, rows)
+    counts["total"] = len(rows)
+    return counts
+
+
 def merge_sft_jsonl(
     parts: list[str | Path],
     out_path: str | Path,

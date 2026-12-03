@@ -128,7 +128,7 @@ def fig_prf(path: Path, evals: dict[str, dict[str, Any]]) -> Path | None:
     if not names:
         return None
     plt = _plt()
-    order = [n for n in ("A", "B", "C", "D", "E", "G", "E_noR") if n in names]
+    order = [n for n in ("A", "B", "C", "F", "FB", "D", "E", "G", "E_noR", "Hd", "H") if n in names]
     order += [n for n in names if n not in order]
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     import numpy as np
@@ -151,7 +151,7 @@ def fig_f1_family(path: Path, evals: dict[str, dict[str, Any]]) -> Path | None:
     plt = _plt()
     import numpy as np
 
-    order = [n for n in ("A", "B", "C", "D", "E", "G", "E_noR") if n in names]
+    order = [n for n in ("A", "B", "C", "F", "FB", "D", "E", "G", "E_noR", "Hd", "H") if n in names]
     order += [n for n in names if n not in order]
     x = np.arange(len(order))
     w = 0.25
@@ -275,7 +275,7 @@ def fig_confusion(path: Path, evals: dict[str, dict[str, Any]]) -> Path | None:
     if not names:
         return None
     plt = _plt()
-    order = [n for n in ("A", "B", "C", "D", "E", "G") if n in names] or names[:4]
+    order = [n for n in ("A", "B", "C", "F", "FB", "D", "E", "G", "Hd", "H") if n in names] or names[:4]
     n = len(order)
     fig, axes = plt.subplots(1, n, figsize=(3.1 * n, 3.0))
     if n == 1:
@@ -343,7 +343,7 @@ def fig_holdout_f1(path: Path, evals: dict[str, dict[str, Any]]) -> Path | None:
     if not names:
         return None
     plt = _plt()
-    order = [n for n in ("A", "B", "C", "D", "E", "G") if n in names]
+    order = [n for n in ("A", "B", "C", "F", "FB", "D", "E", "G", "Hd", "H") if n in names]
     order += [n for n in names if n not in order]
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     ax.bar(order, [float(evals[n].get("f1") or 0) for n in order])
@@ -359,7 +359,7 @@ def fig_counts(path: Path, evals: dict[str, dict[str, Any]]) -> Path | None:
     plt = _plt()
     import numpy as np
 
-    order = [n for n in ("A", "B", "C", "D", "E", "G") if n in names]
+    order = [n for n in ("A", "B", "C", "F", "FB", "D", "E", "G", "Hd", "H") if n in names]
     order += [n for n in names if n not in order]
     x = np.arange(len(order))
     w = 0.25

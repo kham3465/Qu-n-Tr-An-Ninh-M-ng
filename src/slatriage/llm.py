@@ -32,16 +32,42 @@ def extract_json_object(text: str) -> Any:
     raise ValueError(f"Cannot parse JSON from model output: {text[:200]!r}")
 
 
+def shots_to_messages(shots: "list[tuple[str, str]] | None") -> list[dict[str, str]]:
+    """Few-shot examples become real chat turns placed between the system prompt and the query."""
+    out: list[dict[str, str]] = []
+    for user, assistant in shots or []:
+        out.append({"role": "user", "content": user})
+        out.append({"role": "assistant", "content": assistant})
+    return out
+
+
 class LLMBackend(ABC):
     @abstractmethod
-    def generate(self, system: str, user: str, *, temperature: float = 0.0, max_new_tokens: int = 512) -> str:
+    def generate(
+        self,
+        system: str,
+        user: str,
+        *,
+        temperature: float = 0.0,
+        max_new_tokens: int = 512,
+        shots: "list[tuple[str, str]] | None" = None,
+    ) -> str:
         raise NotImplementedError
 
 
 class MockLLM(LLMBackend):
     """Deterministic stub: keep if detector name contains 'reentrancy' else drop."""
 
-    def generate(self, system: str, user: str, *, temperature: float = 0.0, max_new_tokens: int = 512) -> str:
+    def generate(
+        self,
+        system: str,
+        user: str,
+        *,
+        temperature: float = 0.0,
+        max_new_tokens: int = 512,
+        shots: "list[tuple[str, str]] | None" = None,
+    ) -> str:
+        self.last_shots = shots  # lets tests check that demos reached the backend
         # Expert single-alert path
         if '"alert_id"' in user and "Alerts:" not in user and "Expert decisions" not in user:
             try:
@@ -106,6 +132,7 @@ class HFModelPool:
         self._loaded: set[str] = set()
         self._current: str | None = None
         self.n_truncated = 0  # prompts longer than the input cap (should stay near 0)
+        self.input_cap: int | None = None  # override for few-shot prompts (default: 2048 for 7B)
 
     def _load_base(self) -> None:
         if self._model is not None:
@@ -148,16 +175,20 @@ class HFModelPool:
         self._load_base()
         if not adapter_path:
             if self._peft is not None:
-                try:
-                    self._peft.disable_adapter()
-                except Exception:
-                    pass
+                # PeftModel.disable_adapter() is a context manager: calling it bare does nothing, so the
+                # previous LoRA would stay active for a role that is meant to run on the plain base.
+                # disable_adapter_layers() is the persistent switch (re-enabled below on the next select).
+                off = getattr(self._peft, "disable_adapter_layers", None)
+                if callable(off):
+                    off()
+                else:
+                    print("WARN cannot switch LoRA off: no disable_adapter_layers on this PEFT version", flush=True)
             self._current = None
             return
         name = adapter_name or "default"
-        from peft import PeftModel
-
         if self._peft is None:
+            from peft import PeftModel
+
             self._peft = PeftModel.from_pretrained(self._model, adapter_path, adapter_name=name)
             self._model = self._peft
             self._loaded.add(name)
@@ -173,15 +204,26 @@ class HFModelPool:
         self._current = name
 
     def _input_cap(self) -> int:
+        if self.input_cap:
+            return int(self.input_cap)
         mid = (self.model_id or "").lower()
         if "14b" in mid or "13b" in mid:
             return 1024
         return 2048
 
-    def generate(self, system: str, user: str, *, temperature: float = 0.0, max_new_tokens: int = 256) -> str:
+    def generate(
+        self,
+        system: str,
+        user: str,
+        *,
+        temperature: float = 0.0,
+        max_new_tokens: int = 256,
+        shots: "list[tuple[str, str]] | None" = None,
+    ) -> str:
         assert self._tokenizer is not None and self._model is not None
         messages = [
             {"role": "system", "content": system},
+            *shots_to_messages(shots),
             {"role": "user", "content": user},
         ]
         prompt = self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -231,6 +273,11 @@ def get_hf_pool(model_id: str, **kwargs: Any) -> HFModelPool:
     return pool
 
 
+def pool_truncated() -> int:
+    """Prompts cut by the input cap across all pools. Must be ~0 for a few-shot run to be valid."""
+    return sum(p.n_truncated for p in _HF_POOLS.values())
+
+
 def release_hf_pools() -> None:
     import gc
 
@@ -261,9 +308,19 @@ class HuggingFaceLLM(LLMBackend):
         self.adapter_name = adapter_name or (str(adapter_path).replace("\\", "/").rstrip("/").split("/")[-1] if adapter_path else "base")
         self._pool = pool or get_hf_pool(model_id, load_in_4bit=load_in_4bit, device_map=device_map)
 
-    def generate(self, system: str, user: str, *, temperature: float = 0.0, max_new_tokens: int = 256) -> str:
+    def generate(
+        self,
+        system: str,
+        user: str,
+        *,
+        temperature: float = 0.0,
+        max_new_tokens: int = 256,
+        shots: "list[tuple[str, str]] | None" = None,
+    ) -> str:
         self._pool.select(self.adapter_name if self.adapter_path else None, self.adapter_path)
-        return self._pool.generate(system, user, temperature=temperature, max_new_tokens=max_new_tokens)
+        return self._pool.generate(
+            system, user, temperature=temperature, max_new_tokens=max_new_tokens, shots=shots
+        )
 
 
 def get_backend(name: str = "mock", **kwargs: Any) -> LLMBackend:
