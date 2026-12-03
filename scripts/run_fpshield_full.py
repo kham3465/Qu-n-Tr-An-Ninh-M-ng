@@ -13,7 +13,7 @@ from __future__ import annotations
 #  CONFIG — chỉ cần sửa phần này
 # ═══════════════════════════════════════════════════════════════
 
-API_KEY   = "PASTE_YOUR_GEMINI_KEY_HERE"  # lấy tại aistudio.google.com
+API_KEY   = ""
 
 PROVIDER  = "gemini"
 MODEL     = "gemini-3.5-flash-lite"  # Gemini 3.5 Flash Lite — biết .send() 2300 gas, JSON mode OK
