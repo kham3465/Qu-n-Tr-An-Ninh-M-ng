@@ -83,6 +83,7 @@ def main() -> None:
     ap.add_argument("--epochs", type=float, default=2.0)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--save-steps", type=int, default=None, help="checkpoint every N steps (default: ~1/6 of the run)")
     ap.add_argument("--prepare-only", action="store_true")
     ap.add_argument("--do-train", action="store_true")
     ap.add_argument("--resume", action="store_true", default=True, help="skip finished roles / continue checkpoint")
@@ -176,6 +177,7 @@ def main() -> None:
             seed=args.seed,
             resume=args.resume,
             force=args.force,
+            save_steps_override=args.save_steps,
         )
         print(f"SAVED {role} -> {dest.name}")
     print("DONE roles=" + ",".join(roles))

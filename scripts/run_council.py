@@ -203,8 +203,10 @@ def main() -> None:
         # k demos + query do not fit the zero-shot 2048-token cap; truncation is counted in the report.
         getattr(base, "_pool").input_cap = FEWSHOT_INPUT_CAP
 
+    prior_truncated = 0  # prompts cut in earlier sessions of this same run (set after the resume load)
+
     def run_meta() -> dict:
-        meta: dict = {"n_truncated_prompts": pool_truncated()}
+        meta: dict = {"n_truncated_prompts": prior_truncated + pool_truncated()}
         if bank is not None:
             meta["fewshot"] = bank.describe()
         if args.config in ("H", "Hd"):
@@ -224,6 +226,11 @@ def main() -> None:
     use_resume = (args.out.exists() or args.resume) and not args.force
     if use_resume:
         preds, done, per_source, invent_total = load_resume(args.out)
+        try:
+            old_report = json.loads(report_path_for(args.out).read_text(encoding="utf-8"))
+            prior_truncated = int(old_report.get("n_truncated_prompts") or 0)
+        except (OSError, ValueError, TypeError):
+            prior_truncated = 0
         if done:
             print(
                 f"RESUME {len(preds)} preds from {len(done)} sources in {args.out} — will SKIP those files",

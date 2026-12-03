@@ -69,6 +69,9 @@ def main() -> None:
     mf_cap = os.environ.get("SLATRIAGE_MF_CAP", "").strip()  # optional: rows/family for role M
     if mf_cap:
         role_args += ["--mf-cap", mf_cap]
+    save_steps = os.environ.get("SLATRIAGE_SAVE_STEPS", "").strip()  # checkpoint interval (resume granularity)
+    if save_steps:
+        role_args += ["--save-steps", save_steps]
     cmd = [
         sys.executable,
         str(train_py),

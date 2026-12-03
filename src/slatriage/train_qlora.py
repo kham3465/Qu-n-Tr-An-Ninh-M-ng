@@ -113,6 +113,7 @@ def _make_train_args(
     optim: str,
     *,
     save_steps: int = 50,
+    eval_steps: int | None = None,
     has_eval: bool = False,
     fp16: bool = False,
     bf16: bool = False,
@@ -139,7 +140,7 @@ def _make_train_args(
         optim=optim,
     )
     if has_eval:
-        common["eval_steps"] = save_steps
+        common["eval_steps"] = eval_steps or save_steps
         extras_eval = [
             dict(evaluation_strategy="steps", eval_strategy="steps"),
             dict(eval_strategy="steps"),
@@ -314,6 +315,7 @@ def train_one_role(
     seed: int = 0,
     resume: bool = True,
     force: bool = False,
+    save_steps_override: int | None = None,
 ) -> Path:
     import torch
     from datasets import Dataset
@@ -343,7 +345,9 @@ def train_one_role(
     dataset = Dataset.from_dict({"text": train_texts})
     eval_dataset = Dataset.from_dict({"text": val_texts}) if val_texts else None
     steps_est = max(1, (len(train_texts) + 7) // 8 * max(1, int(epochs)))
-    save_steps = max(5, steps_est // 6)
+    eval_steps = max(5, steps_est // 6)  # validation is slow: keep it at ~6 passes per run
+    # Checkpoints are cheap (LoRA only) and bound the work lost when a Kaggle session dies.
+    save_steps = int(save_steps_override) if save_steps_override else eval_steps
     ckpt = latest_checkpoint(out_dir) if resume and not force else None
     if ckpt:
         print(f"RESUME checkpoint {ckpt.name}")
@@ -393,6 +397,7 @@ def train_one_role(
                 seed,
                 optim,
                 save_steps=save_steps,
+                eval_steps=eval_steps,
                 has_eval=eval_dataset is not None,
                 fp16=False,
                 bf16=False,
