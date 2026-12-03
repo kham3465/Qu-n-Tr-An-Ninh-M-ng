@@ -66,6 +66,9 @@ def main() -> None:
     # SLATRIAGE_ROLES=M trains only the multi-family LoRA (R,A,C,J are reused from the earlier run).
     roles = [r.strip() for r in os.environ.get("SLATRIAGE_ROLES", "R,A,C,J").split(",") if r.strip()]
     role_args = ["--all"] if roles == ["R", "A", "C", "J"] else ["--roles", ",".join(roles)]
+    mf_cap = os.environ.get("SLATRIAGE_MF_CAP", "").strip()  # optional: rows/family for role M
+    if mf_cap:
+        role_args += ["--mf-cap", mf_cap]
     cmd = [
         sys.executable,
         str(train_py),
@@ -98,7 +101,7 @@ def main() -> None:
     if rc != 0:
         sys.exit(rc)
 
-    zpath = work / ("slatriage_adapters.zip" if role_args == ["--all"] else f"slatriage_adapters_{'_'.join(roles)}.zip")
+    zpath = work / ("slatriage_adapters.zip" if roles == ["R", "A", "C", "J"] else f"slatriage_adapters_{'_'.join(roles)}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
         for role in roles:
             d = out_dir / role

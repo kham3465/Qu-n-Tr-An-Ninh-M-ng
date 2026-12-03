@@ -343,3 +343,97 @@ def test_kaggle_train_default_still_trains_all_four():
     src = (ROOT / "scripts" / "kaggle_train.py").read_text(encoding="utf-8")
     assert '"R,A,C,J"' in src and 'role_args = ["--all"] if roles == ["R", "A", "C", "J"]' in src
     assert "SLATRIAGE_ROLES" in src
+
+
+# --- Kaggle plumbing (kaggle_eval helpers, notebooks, kaggle_train env) --------------------------------------
+
+
+def _kaggle_eval():
+    spec = importlib.util.spec_from_file_location("kaggle_eval_under_test", ROOT / "scripts" / "kaggle_eval.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_kaggle_eval_config_sets_and_adapter_need():
+    ke = _kaggle_eval()
+    assert ke._configs_set("remaining") == {"B", "C", "D", "E_noR", "G"}
+    assert ke._configs_set("") == {"B", "C", "D", "E", "E_noR", "G"}
+    assert not (ke._configs_set("F,FB") & ke.NEEDS_ADAPTERS)  # few-shot base must not demand adapters
+    assert ke._configs_set("F, H ,Hd") == {"F", "H", "Hd"}
+    assert {"H", "Hd", "D", "E", "E_noR"} <= ke.NEEDS_ADAPTERS
+
+
+def _fake_adapter(d):
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "adapter_config.json").write_text("{}", encoding="utf-8")
+
+
+def test_ensure_adapter_m_from_folder_zip_and_missing(tmp_path):
+    import zipfile
+
+    ke = _kaggle_eval()
+    # already there
+    ad = tmp_path / "a1" / "adapters"
+    _fake_adapter(ad / "R")
+    _fake_adapter(ad / "M")
+    assert ke._ensure_adapter_m(ad, tmp_path / "a1") == ad
+    # from an unpacked folder anywhere under work
+    work = tmp_path / "w2"
+    ad = work / "adapters"
+    _fake_adapter(ad / "R")
+    _fake_adapter(work / "extra" / "M")
+    assert ke._ensure_adapter_m(ad, work) == ad and (ad / "M" / "adapter_config.json").exists()
+    # from slatriage_adapters_M.zip
+    work = tmp_path / "w3"
+    ad = work / "adapters"
+    _fake_adapter(ad / "R")
+    with zipfile.ZipFile(work / "slatriage_adapters_M.zip", "w") as zf:
+        zf.writestr("M/adapter_config.json", "{}")
+    assert ke._ensure_adapter_m(ad, work) == ad and (ad / "M" / "adapter_config.json").exists()
+    # not found -> clear error, no silent fallback to another adapter
+    work = tmp_path / "w4"
+    ad = work / "adapters"
+    _fake_adapter(ad / "R")
+    with pytest.raises(FileNotFoundError, match="adapters/M"):
+        ke._ensure_adapter_m(ad, work)
+
+
+def test_ensure_adapter_m_readonly_adapters_uses_merged_copy(tmp_path, monkeypatch):
+    import shutil
+
+    ke = _kaggle_eval()
+    work = tmp_path / "w"
+    ad = work / "ro_adapters"
+    for role in "RACJ":
+        _fake_adapter(ad / role)
+    _fake_adapter(work / "extra" / "M")
+    real = shutil.copytree
+
+    def flaky(src, dst, *a, **kw):
+        if Path(dst) == ad / "M":
+            raise OSError("read-only file system")
+        return real(src, dst, *a, **kw)
+
+    monkeypatch.setattr(shutil, "copytree", flaky)
+    got = ke._ensure_adapter_m(ad, work)
+    assert got == work / "adapters_all"
+    assert all((got / r / "adapter_config.json").exists() for r in "RACJM")
+
+
+def test_kaggle_notebooks_are_valid_and_point_at_real_scripts():
+    for name, must in (
+        ("kaggle_train_mf.ipynb", ["SLATRIAGE_ROLES", "kaggle_train.py"]),
+        ("kaggle_eval_ext.ipynb", ["--configs F,FB", "--configs H,Hd", "--configs D,E_noR", "kaggle_eval.py"]),
+    ):
+        nb = json.loads((ROOT / "notebooks" / name).read_text(encoding="utf-8"))
+        assert nb["nbformat"] == 4 and nb["cells"]
+        text = "\n".join("".join(c["source"]) for c in nb["cells"])
+        for token in must:
+            assert token in text, (name, token)
+        ids = [c["id"] for c in nb["cells"]]
+        assert len(ids) == len(set(ids))
+        for c in nb["cells"]:
+            if c["cell_type"] == "code":
+                assert c["outputs"] == [] and c["execution_count"] is None
+    assert "SLATRIAGE_MF_CAP" in (ROOT / "scripts" / "kaggle_train.py").read_text(encoding="utf-8")
