@@ -132,6 +132,7 @@ class HFModelPool:
         self._loaded: set[str] = set()
         self._current: str | None = None
         self.n_truncated = 0  # prompts longer than the input cap (should stay near 0)
+        self.n_shot_reduced = 0  # few-shot prompts that needed fewer demos to fit the cap
         self.input_cap: int | None = None  # override for few-shot prompts (default: 2048 for 7B)
 
     def _load_base(self) -> None:
@@ -235,6 +236,25 @@ class HFModelPool:
         # Cut from the LEFT: the end of the prompt holds the instruction and the generation prefix.
         self._tokenizer.truncation_side = "left"
         n_tokens = len(self._tokenizer(prompt, add_special_tokens=False)["input_ids"])
+        if n_tokens > cap and shots:
+            # Few-shot prompt too long (large alert): drop demos from the END, two at a time to keep
+            # keep/drop balance, instead of cutting the system prompt. Counted for the report.
+            kept = list(shots)
+            while n_tokens > cap and kept:
+                kept = kept[:-2] if len(kept) >= 2 else []
+                messages = [
+                    {"role": "system", "content": system},
+                    *shots_to_messages(kept),
+                    {"role": "user", "content": user},
+                ]
+                prompt = self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+                n_tokens = len(self._tokenizer(prompt, add_special_tokens=False)["input_ids"])
+            self.n_shot_reduced += 1
+            print(
+                f"WARN few-shot reduced {len(shots)}->{len(kept)} demos to fit {cap} tokens "
+                f"(total={self.n_shot_reduced})",
+                flush=True,
+            )
         if n_tokens > cap:
             self.n_truncated += 1
             print(f"WARN prompt truncated {n_tokens}->{cap} tokens (total={self.n_truncated})", flush=True)
@@ -276,6 +296,11 @@ def get_hf_pool(model_id: str, **kwargs: Any) -> HFModelPool:
 def pool_truncated() -> int:
     """Prompts cut by the input cap across all pools. Must be ~0 for a few-shot run to be valid."""
     return sum(p.n_truncated for p in _HF_POOLS.values())
+
+
+def pool_shot_reduced() -> int:
+    """Few-shot prompts that were run with fewer than k demos to fit the input cap."""
+    return sum(p.n_shot_reduced for p in _HF_POOLS.values())
 
 
 def release_hf_pools() -> None:
