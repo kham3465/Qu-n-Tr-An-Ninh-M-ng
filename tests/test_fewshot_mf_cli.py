@@ -437,3 +437,55 @@ def test_kaggle_notebooks_are_valid_and_point_at_real_scripts():
             if c["cell_type"] == "code":
                 assert c["outputs"] == [] and c["execution_count"] is None
     assert "SLATRIAGE_MF_CAP" in (ROOT / "scripts" / "kaggle_train.py").read_text(encoding="utf-8")
+
+
+# --- resume ---------------------------------------------------------------------------------------------------
+
+
+@needs_data
+def test_truncation_counter_accumulates_across_resumed_sessions(tmp_path):
+    out = tmp_path / "pred_F.jsonl"
+    args = ["scripts/run_council.py", "--alerts", LABELS, "--config", "F", "--backend", "mock",
+            "--holdout", HOLDOUT, "--out", out]
+    assert _run(*args).returncode == 0
+    rep_path = out.with_suffix(".report.json")
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    n_preds = len(_jsonl(out))
+    rep["n_truncated_prompts"] = 3  # pretend an earlier session cut 3 prompts
+    rep_path.write_text(json.dumps(rep), encoding="utf-8")
+    r = _run(*args)  # second session: every source already done -> pure resume
+    assert r.returncode == 0 and "RESUME" in r.stdout
+    assert len(_jsonl(out)) == n_preds  # nothing duplicated
+    assert json.loads(rep_path.read_text(encoding="utf-8"))["n_truncated_prompts"] == 3  # not reset to 0
+    r = _run(*args, "--force")
+    assert json.loads(rep_path.read_text(encoding="utf-8"))["n_truncated_prompts"] == 0  # fresh run starts at 0
+
+
+@needs_data
+def test_partial_resume_finishes_the_remaining_sources(tmp_path):
+    from slatriage.io_utils import read_jsonl, write_jsonl
+
+    out = tmp_path / "pred_H.jsonl"
+    args = ["scripts/run_council.py", "--alerts", LABELS, "--config", "H", "--backend", "mock",
+            "--holdout", HOLDOUT, "--out", out]
+    assert _run(*args).returncode == 0
+    full = read_jsonl(out)
+    sources = sorted({p["source"] for p in full})
+    keep = set(sources[: len(sources) // 2])
+    write_jsonl(out, [p for p in full if p["source"] in keep])  # simulate a session cut in the middle
+    r = _run(*args)
+    assert r.returncode == 0, r.stdout + r.stderr
+    again = read_jsonl(out)
+    assert len(again) == len(full)
+    assert sorted((p["source"], p["alert_id"]) for p in again) == sorted((p["source"], p["alert_id"]) for p in full)
+
+
+def test_save_steps_flag_reaches_trainer_cli(tmp_path):
+    r = _run("scripts/train_lora.py", "--roles", "M", "--prepare-only", "--save-steps", "100",
+             "--out-dir", tmp_path)
+    assert r.returncode == 0, r.stdout + r.stderr
+    src = (ROOT / "scripts" / "kaggle_train.py").read_text(encoding="utf-8")
+    assert "SLATRIAGE_SAVE_STEPS" in src and '"--save-steps"' in src
+    qlora = (ROOT / "src" / "slatriage" / "train_qlora.py").read_text(encoding="utf-8")
+    # eval cadence must stay independent of the (more frequent) checkpoint cadence
+    assert "eval_steps=eval_steps" in qlora and "save_steps_override" in qlora
