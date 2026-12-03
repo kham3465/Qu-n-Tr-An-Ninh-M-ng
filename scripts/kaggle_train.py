@@ -63,10 +63,13 @@ def main() -> None:
     print(f"root={root.name}")
     print(f"sft_dir={sft_dir.name}")
     print(f"out_dir={out_dir.name}")
+    # SLATRIAGE_ROLES=M trains only the multi-family LoRA (R,A,C,J are reused from the earlier run).
+    roles = [r.strip() for r in os.environ.get("SLATRIAGE_ROLES", "R,A,C,J").split(",") if r.strip()]
+    role_args = ["--all"] if roles == ["R", "A", "C", "J"] else ["--roles", ",".join(roles)]
     cmd = [
         sys.executable,
         str(train_py),
-        "--all",
+        *role_args,
         "--sft-dir",
         str(sft_dir),
         "--out-dir",
@@ -95,9 +98,9 @@ def main() -> None:
     if rc != 0:
         sys.exit(rc)
 
-    zpath = work / "slatriage_adapters.zip"
+    zpath = work / ("slatriage_adapters.zip" if role_args == ["--all"] else f"slatriage_adapters_{'_'.join(roles)}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
-        for role in ("R", "A", "C", "J"):
+        for role in roles:
             d = out_dir / role
             if not d.exists():
                 print(f"WARN missing {d}")
@@ -120,7 +123,7 @@ def main() -> None:
                 "--skip-baseline-a",
             ]
         )
-    print("Download slatriage_adapters.zip from Output.")
+    print(f"Download {zpath.name} from Output.")
 
 
 if __name__ == "__main__":

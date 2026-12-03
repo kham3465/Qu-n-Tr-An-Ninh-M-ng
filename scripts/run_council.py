@@ -15,8 +15,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from slatriage.council import run_config
+from slatriage.fewshot import DEFAULT_SHOTS, FEWSHOT_INPUT_CAP, build_shot_bank
 from slatriage.io_utils import read_jsonl, write_json, write_jsonl
-from slatriage.llm import get_backend
+from slatriage.llm import get_backend, pool_truncated
 from slatriage.schema import Alert
 from slatriage.split import read_holdout
 
@@ -54,6 +55,7 @@ def flush_progress(
     invent_total: int,
     per_source: list[dict],
     n_sources: int,
+    extra: dict | None = None,
 ) -> None:
     parse_fail = sum(1 for p in preds if p.get("reason") == "parse_fail")
     write_jsonl(out, preds)
@@ -67,6 +69,7 @@ def flush_progress(
             "n_sources": n_sources,
             "n_preds": len(preds),
             "per_source": per_source,
+            **(extra or {}),
         },
     )
 
@@ -74,7 +77,13 @@ def flush_progress(
 def main() -> None:
     ap = argparse.ArgumentParser(description="SlaTriage council runner")
     ap.add_argument("--alerts", type=Path, required=True, help="JSONL alerts or labels")
-    ap.add_argument("--config", choices=["A", "B", "C", "D", "E", "G"], required=True)
+    ap.add_argument(
+        "--config",
+        choices=["A", "B", "C", "D", "E", "G", "F", "FB", "H", "Hd"],
+        required=True,
+        help="F/FB: 7B base + k demos (no LoRA). H/Hd: one multi-family LoRA (--adapter-m); "
+        "H also uses the trained Judge (--adapter-j), Hd keeps the Judge untrained.",
+    )
     ap.add_argument("--map", type=Path, default=ROOT / "configs" / "detectors_map.yaml")
     ap.add_argument("--backend", choices=["mock", "hf"], default="mock")
     ap.add_argument("--model", default="Qwen/Qwen2.5-Coder-7B-Instruct")
@@ -83,6 +92,21 @@ def main() -> None:
     ap.add_argument("--adapter-a", type=Path, default=None)
     ap.add_argument("--adapter-c", type=Path, default=None)
     ap.add_argument("--adapter-j", type=Path, default=None)
+    ap.add_argument("--adapter-m", type=Path, default=None, help="multi-family LoRA used for R, A and C (H/Hd)")
+    ap.add_argument("--shots", type=int, default=DEFAULT_SHOTS, help="F/FB: demos per family (balanced keep/drop)")
+    ap.add_argument("--shot-seed", type=int, default=0)
+    ap.add_argument(
+        "--shot-labels",
+        type=Path,
+        default=ROOT / "data" / "labels" / "labels_v1.jsonl",
+        help="where demos are drawn from; hold-out files are always excluded",
+    )
+    ap.add_argument(
+        "--shot-holdout",
+        type=Path,
+        default=ROOT / "data" / "labels" / "holdout_sources.json",
+        help="hold-out list excluded from demos (independent of --holdout, which filters scored alerts)",
+    )
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--sol-path", default="")
     ap.add_argument(
@@ -105,11 +129,39 @@ def main() -> None:
         held = read_holdout(args.holdout)
         alerts = [a for a in alerts if a.source in held]
         print(f"holdout filter: {len(held)} files -> {len(alerts)} alerts")
+    bank = None
+    if args.config in ("F", "FB"):
+        if not args.shot_holdout.exists():
+            raise SystemExit(f"missing {args.shot_holdout}: demos must exclude hold-out files")
+        bank = build_shot_bank(
+            args.shot_labels,
+            k=args.shots,
+            seed=args.shot_seed,
+            exclude_sources=read_holdout(args.shot_holdout),
+        )
+        print(f"few-shot k={args.shots} seed={args.shot_seed} demos={ {f: len(v) for f, v in bank.by_family.items()} }")
+    if args.config in ("H", "Hd") and args.backend == "hf" and not args.adapter_m:
+        raise SystemExit("config H/Hd needs --adapter-m (multi-family LoRA)")
+    if args.config == "H" and args.backend == "hf" and not args.adapter_j:
+        raise SystemExit("config H needs --adapter-j (trained Judge); use Hd for an untrained Judge")
+
     if args.backend == "mock":
         base = get_backend("mock")
         g_llm = base
         experts = None
         judge = base
+    elif args.config in ("H", "Hd"):
+        # One adapter name "M" for all three families: the family only enters through the prompt.
+        base = get_backend("hf", model_id=args.model, adapter_path=None, adapter_name="base")
+        g_llm = base
+        mf = get_backend("hf", model_id=args.model, adapter_path=str(args.adapter_m), adapter_name="M")
+        experts = {"R": mf, "A": mf, "C": mf}
+        judge = get_backend(
+            "hf",
+            model_id=args.model,
+            adapter_path=str(args.adapter_j) if args.config == "H" and args.adapter_j else None,
+            adapter_name="J",
+        )
     else:
         # One HF process loads several 7B copies if all adapters are set — needs >16GB.
         # On T4: train one role per session; infer E on a bigger GPU or sequentially later.
@@ -146,6 +198,18 @@ def main() -> None:
             adapter_path=str(args.adapter_j) if args.adapter_j else None,
             adapter_name="J",
         )
+
+    if bank is not None and args.backend == "hf":
+        # k demos + query do not fit the zero-shot 2048-token cap; truncation is counted in the report.
+        getattr(base, "_pool").input_cap = FEWSHOT_INPUT_CAP
+
+    def run_meta() -> dict:
+        meta: dict = {"n_truncated_prompts": pool_truncated()}
+        if bank is not None:
+            meta["fewshot"] = bank.describe()
+        if args.config in ("H", "Hd"):
+            meta["multifamily_adapter"] = str(args.adapter_m)
+        return meta
 
     by_src: dict[str, list[Alert]] = defaultdict(list)
     for a in alerts:
@@ -186,6 +250,7 @@ def main() -> None:
             judge_llm=judge,
             g_llm=g_llm,
             sol_path=src,
+            bank=bank,
         )
         for p in report.predictions:
             p.setdefault("source", src)
@@ -200,6 +265,7 @@ def main() -> None:
             invent_total=invent_total,
             per_source=per_source,
             n_sources=n_total,
+            extra=run_meta(),
         )
         print(
             f"  saved {len(preds)}/{sum(len(g) for _, g in src_items)} preds sources_done={len({p.get('source') for p in preds})}/{n_total}",
@@ -213,6 +279,7 @@ def main() -> None:
         invent_total=invent_total,
         per_source=per_source,
         n_sources=n_total,
+        extra=run_meta(),
     )
     parse_fail = sum(1 for p in preds if p.get("reason") == "parse_fail")
     n = len(preds)
