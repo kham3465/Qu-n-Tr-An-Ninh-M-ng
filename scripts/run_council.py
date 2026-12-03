@@ -35,15 +35,23 @@ def load_resume(out: Path) -> tuple[list[dict], set[str], list[dict], int]:
     preds = read_jsonl(out) if out.exists() else []
     done = {str(p.get("source")) for p in preds if p.get("source")}
     per_source: list[dict] = []
-    invent = 0
     rp = report_path_for(out)
     if rp.exists():
         try:
             old = json.loads(rp.read_text(encoding="utf-8"))
             per_source = list(old.get("per_source") or [])
-            invent = int(old.get("invented_count") or 0)
         except (json.JSONDecodeError, TypeError, ValueError):
             pass
+    # The preds file is the source of truth for "done". Keep one report entry per done source and
+    # recompute the invent total from them, so a session cut between the two writes can neither
+    # lose nor double-count a source (a stored aggregate could not be trusted after such a cut).
+    latest: dict[str, dict] = {}
+    for ps in per_source:
+        key = str(ps.get("sol_path"))
+        if key in done:
+            latest[key] = ps
+    per_source = list(latest.values())
+    invent = sum(int(((ps.get("judge") or {}).get("invented_count")) or 0) for ps in per_source)
     return preds, done, per_source, invent
 
 
@@ -58,7 +66,8 @@ def flush_progress(
     extra: dict | None = None,
 ) -> None:
     parse_fail = sum(1 for p in preds if p.get("reason") == "parse_fail")
-    write_jsonl(out, preds)
+    # Report first, preds last: `preds` decides what is done on resume. If the session dies in between,
+    # the report just holds one extra entry for a source that will be re-run (dropped by load_resume).
     write_json(
         report_path_for(out),
         {
@@ -72,6 +81,7 @@ def flush_progress(
             **(extra or {}),
         },
     )
+    write_jsonl(out, preds)
 
 
 def main() -> None:
