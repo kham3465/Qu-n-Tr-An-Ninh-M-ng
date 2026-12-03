@@ -17,7 +17,7 @@ if hasattr(sys.stdout, "reconfigure"):
 from slatriage.council import run_config
 from slatriage.fewshot import DEFAULT_SHOTS, FEWSHOT_INPUT_CAP, build_shot_bank
 from slatriage.io_utils import read_jsonl, write_json, write_jsonl
-from slatriage.llm import get_backend, pool_truncated
+from slatriage.llm import get_backend, pool_shot_reduced, pool_truncated
 from slatriage.schema import Alert
 from slatriage.split import read_holdout
 
@@ -214,9 +214,13 @@ def main() -> None:
         getattr(base, "_pool").input_cap = FEWSHOT_INPUT_CAP
 
     prior_truncated = 0  # prompts cut in earlier sessions of this same run (set after the resume load)
+    prior_reduced = 0  # few-shot prompts that ran with fewer than k demos in earlier sessions
 
     def run_meta() -> dict:
-        meta: dict = {"n_truncated_prompts": prior_truncated + pool_truncated()}
+        meta: dict = {
+            "n_truncated_prompts": prior_truncated + pool_truncated(),
+            "n_shot_reduced_prompts": prior_reduced + pool_shot_reduced(),
+        }
         if bank is not None:
             meta["fewshot"] = bank.describe()
         if args.config in ("H", "Hd"):
@@ -239,8 +243,10 @@ def main() -> None:
         try:
             old_report = json.loads(report_path_for(args.out).read_text(encoding="utf-8"))
             prior_truncated = int(old_report.get("n_truncated_prompts") or 0)
+            prior_reduced = int(old_report.get("n_shot_reduced_prompts") or 0)
         except (OSError, ValueError, TypeError):
             prior_truncated = 0
+            prior_reduced = 0
         if done:
             print(
                 f"RESUME {len(preds)} preds from {len(done)} sources in {args.out} — will SKIP those files",
