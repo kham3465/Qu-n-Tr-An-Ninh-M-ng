@@ -251,5 +251,5 @@ def test_real_bank_is_leak_free_and_fits_context():
         assert {r["label"] for r in rows} == {"keep", "drop"}, fam
         assert not ({r["source"] for r in rows} & held), fam
         chars = sum(len(u) + len(a) for u, a in bank.expert(fam))
-        # Code is ~3 chars/token: <=6200 chars is ~2.1k tokens, so demos + query + system stay under the 3072 cap.
+        # Code is ~3 chars/token: <=6200 chars is ~2.1k tokens by estimate; real Kaggle runs reached ~3.4k with the query, so the cap is 6144.
         assert chars < 6200, (fam, chars)
