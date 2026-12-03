@@ -23,8 +23,10 @@ DEMO_SNIP_CHARS = 400
 DEFAULT_SHOTS = 4
 # Longer prompts need more room than the 2048-token default used for zero-shot runs.
 # Measured on Kaggle T4: k=4 demos + query reach ~3.3-3.4k tokens, so 3072 truncated the
-# system prompt/first demos (left truncation). 6144 keeps n_truncated_prompts at 0.
-FEWSHOT_INPUT_CAP = 6144
+# system prompt/first demos (left truncation). 6144 fixed that but OOM'd on T4 (6.5k-token alert,
+# SDPA prefill). 4608 is memory-safe; alerts that still do not fit run with fewer demos
+# (counted as n_shot_reduced_prompts in the report) rather than cutting the system prompt.
+FEWSHOT_INPUT_CAP = 4608
 
 
 def _clip(text: Any, n: int) -> str:

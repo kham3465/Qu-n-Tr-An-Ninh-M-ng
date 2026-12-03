@@ -165,6 +165,36 @@ def test_pool_input_cap_override_and_truncation_counter():
     assert pool_truncated() == 0
 
 
+def test_pool_drops_demos_instead_of_truncating_when_prompt_too_long():
+    pool, seen = _fake_pool(0)
+    tok = pool._tokenizer
+    tok.apply_chat_template = lambda messages, tokenize=False, add_generation_prompt=True: (
+        seen.__setitem__("messages", messages) or "P" * len(messages)
+    )
+    # 100 tokens per chat message: system + 4 demos (8 msgs) + query = 10 msgs = 1000 tokens
+    orig_call = tok.__call__.__func__
+
+    def call(self, text, add_special_tokens=True, return_tensors=None, truncation=False, max_length=None):
+        if return_tensors:
+            seen["max_length"] = max_length
+            return orig_call(self, text, add_special_tokens, return_tensors, truncation, max_length)
+        return {"input_ids": list(range(100 * len(text)))}
+
+    type(tok).__call__ = call
+    shots = [("u1", "a1"), ("u2", "a2"), ("u3", "a3"), ("u4", "a4")]
+    pool.input_cap = 1500
+    pool.generate("S", "Q", shots=shots)
+    assert pool.n_shot_reduced == 0 and pool.n_truncated == 0 and len(seen["messages"]) == 10
+    pool.input_cap = 700  # 4 demos (10 msgs) do not fit; 2 demos = system + 4 + query = 600 tokens do
+    pool.generate("S", "Q", shots=shots)
+    assert pool.n_shot_reduced == 1 and pool.n_truncated == 0
+    assert [m["content"] for m in seen["messages"]][1:-1] == ["u1", "a1", "u2", "a2"]  # first demos kept
+    assert seen["messages"][0]["content"] == "S" and seen["messages"][-1]["content"] == "Q"
+    pool.input_cap = 150  # even zero demos (2 msgs = 200) do not fit -> falls back to truncation
+    pool.generate("S", "Q", shots=shots)
+    assert pool.n_shot_reduced == 2 and pool.n_truncated == 1 and len(seen["messages"]) == 2
+
+
 def test_pool_select_reenables_adapter_after_base_role():
     """Base role switches LoRA off; the next adapter role must switch it back on."""
     from slatriage.llm import HFModelPool
