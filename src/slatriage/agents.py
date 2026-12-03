@@ -30,10 +30,18 @@ def _as_decision_dict(data: Any, alert_id: str | None = None) -> dict[str, Any]:
 
 
 class ExpertAgent:
-    def __init__(self, family: Family, llm: LLMBackend, *, prompt_only: bool = False):
+    def __init__(
+        self,
+        family: Family,
+        llm: LLMBackend,
+        *,
+        prompt_only: bool = False,
+        bank: Any = None,
+    ):
         self.family = family
         self.llm = llm
         self.prompt_only = prompt_only
+        self.bank = bank  # fewshot.ShotBank or None (zero-shot)
 
     def decide(self, alert: Alert) -> ExpertDecision:
         system = (
@@ -41,7 +49,9 @@ class ExpertAgent:
             if self.prompt_only
             else expert_system(self.family, trained_hint=True)
         )
-        raw = self.llm.generate(system, expert_user(alert), temperature=0.0, max_new_tokens=160)
+        shots = self.bank.expert(self.family, exclude_id=alert.alert_id) if self.bank is not None else None
+        extra = {"shots": shots} if shots else {}
+        raw = self.llm.generate(system, expert_user(alert), temperature=0.0, max_new_tokens=160, **extra)
         try:
             data = extract_json_object(raw)
         except ValueError:
@@ -173,19 +183,34 @@ def _parse_single_shot(raw: str, alerts: list[Alert]) -> list[dict[str, Any]]:
 
 
 def single_shot_triage(
-    llm: LLMBackend, alerts: list[Alert], *, max_new_tokens: int = 256
+    llm: LLMBackend,
+    alerts: list[Alert],
+    *,
+    max_new_tokens: int = 256,
+    bank: Any = None,
 ) -> list[dict[str, Any]]:
+    """Config B / G. With `bank` (fewshot.ShotBank) it becomes config FB: same prompt plus k demos."""
     if not alerts:
         return []
     if len(alerts) <= INFER_ALERT_CHUNK:
+        extra = {}
+        if bank is not None:
+            shots = bank.single(alerts[0].family, exclude_id=alerts[0].alert_id)
+            if shots:
+                extra = {"shots": shots}
         raw = llm.generate(
             single_prompt_system(),
             single_prompt_user(alerts),
             temperature=0.0,
             max_new_tokens=max_new_tokens,
+            **extra,
         )
         return _parse_single_shot(raw, alerts)
     out: list[dict[str, Any]] = []
     for i in range(0, len(alerts), INFER_ALERT_CHUNK):
-        out.extend(single_shot_triage(llm, alerts[i : i + INFER_ALERT_CHUNK], max_new_tokens=max_new_tokens))
+        out.extend(
+            single_shot_triage(
+                llm, alerts[i : i + INFER_ALERT_CHUNK], max_new_tokens=max_new_tokens, bank=bank
+            )
+        )
     return out

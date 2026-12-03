@@ -16,7 +16,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-from slatriage.dataset import export_judge_sft, export_sft_jsonl
+from slatriage.dataset import build_multifamily_sft, export_judge_sft, export_sft_jsonl
 from slatriage.train_qlora import (
     adapter_complete,
     default_sft_dir,
@@ -27,11 +27,34 @@ from slatriage.train_qlora import (
 )
 
 
-def _export_if_needed(role: str, labels: Path | None, sft_path: Path) -> int:
+def _build_multifamily(sft_dir: Path, sft_path: Path, cap: int | None, seed: int) -> int:
+    """Role M = one LoRA for R+A+C: union of the three per-family SFT files, shuffled."""
+    from slatriage.split import read_holdout
+
+    parts = []
+    for fam in ("R", "A", "C"):
+        try:
+            parts.append(find_sft(sft_dir, fam))
+        except FileNotFoundError:
+            print(f"ERROR: role M needs sft_{fam}.jsonl in {sft_dir}")
+            sys.exit(1)
+    holdout = ROOT / "data" / "labels" / "holdout_sources.json"
+    held = read_holdout(holdout) if holdout.exists() else None
+    counts = build_multifamily_sft(parts, sft_path, seed=seed, cap_per_family=cap, exclude_sources=held)
+    print(f"built multi-family SFT {sft_path.name}: {counts}")
+    return counts["total"]
+
+
+def _export_if_needed(
+    role: str, labels: Path | None, sft_path: Path, *, sft_dir: Path | None = None,
+    mf_cap: int | None = None, seed: int = 0,
+) -> int:
     if sft_path.exists() and sft_path.stat().st_size > 2:
         n = sum(1 for line in sft_path.open(encoding="utf-8") if line.strip())
         print(f"use existing SFT {sft_path.name} ({n} rows)")
         return n
+    if role == "M":
+        return _build_multifamily(sft_dir or sft_path.parent, sft_path, mf_cap, seed)
     if labels is None or not labels.exists():
         print(f"ERROR: no SFT at {sft_path} and no --data labels")
         sys.exit(1)
@@ -45,8 +68,10 @@ def _export_if_needed(role: str, labels: Path | None, sft_path: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--role", choices=["R", "A", "C", "J"], default=None)
-    ap.add_argument("--all", action="store_true", help="Train R then A then C then J")
+    ap.add_argument("--role", choices=["R", "A", "C", "J", "M"], default=None)
+    ap.add_argument("--roles", default=None, help="comma list, e.g. M or R,A. M = one LoRA for all three families")
+    ap.add_argument("--mf-cap", type=int, default=None, help="role M: max rows per family (default: no cap)")
+    ap.add_argument("--all", action="store_true", help="Train R then A then C then J (M is NOT included)")
     ap.add_argument("--data", type=Path, default=None, help="labels_v1.jsonl (only if SFT missing)")
     ap.add_argument("--sft", type=Path, default=None, help="one SFT jsonl")
     ap.add_argument("--sft-dir", type=Path, default=None)
@@ -67,11 +92,18 @@ def main() -> None:
 
     if args.all:
         roles = ["R", "A", "C", "J"]
+    elif args.roles:
+        roles = [r.strip() for r in args.roles.split(",") if r.strip()]
+        bad = [r for r in roles if r not in ("R", "A", "C", "J", "M")]
+        if bad:
+            print(f"ERROR: unknown roles {bad}")
+            sys.exit(1)
     elif args.role:
         roles = [args.role]
     else:
-        print("ERROR: pass --role R|A|C|J or --all")
+        print("ERROR: pass --role R|A|C|J|M, --roles M,... or --all")
         sys.exit(1)
+    multi = args.all or len(roles) > 1
 
     if args.sft_dir is None:
         args.sft_dir = default_sft_dir(ROOT)
@@ -81,7 +113,7 @@ def main() -> None:
 
     prepared = []
     for role in roles:
-        if args.sft and not args.all:
+        if args.sft and not multi:
             sft_path = args.sft
         else:
             sft_path = args.sft_dir / f"sft_{role}.jsonl"
@@ -89,7 +121,12 @@ def main() -> None:
                 sft_path = find_sft(args.sft_dir, role)
             except FileNotFoundError:
                 pass
-        n = _export_if_needed(role, args.data, sft_path)
+        if role == "M" and not sft_path.exists():
+            # Generated, not versioned: write next to the adapters (the repo may be read-only on Kaggle).
+            sft_path = out_root / "_sft" / "sft_M.jsonl"
+        n = _export_if_needed(
+            role, args.data, sft_path, sft_dir=args.sft_dir, mf_cap=args.mf_cap, seed=args.seed
+        )
         if n == 0:
             print(f"ERROR: zero rows for {role}")
             sys.exit(1)
@@ -104,10 +141,10 @@ def main() -> None:
 
     jobs = []
     for role, sft_path, n in prepared:
-        dest = out_root / role if args.all or args.out_dir or args.out is None else Path(args.out)
-        if args.all:
+        dest = out_root / role if multi or args.out_dir or args.out is None else Path(args.out)
+        if multi:
             dest = out_root / role
-        elif args.out and not args.all:
+        elif args.out and not multi:
             dest = args.out
         else:
             dest = out_root / role
