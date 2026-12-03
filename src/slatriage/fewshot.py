@@ -22,7 +22,9 @@ DEMO_DESC_CHARS = 250
 DEMO_SNIP_CHARS = 400
 DEFAULT_SHOTS = 4
 # Longer prompts need more room than the 2048-token default used for zero-shot runs.
-FEWSHOT_INPUT_CAP = 3072
+# Measured on Kaggle T4: k=4 demos + query reach ~3.3-3.4k tokens, so 3072 truncated the
+# system prompt/first demos (left truncation). 6144 keeps n_truncated_prompts at 0.
+FEWSHOT_INPUT_CAP = 6144
 
 
 def _clip(text: Any, n: int) -> str:
