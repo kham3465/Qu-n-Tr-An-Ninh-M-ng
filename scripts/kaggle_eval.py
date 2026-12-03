@@ -109,13 +109,68 @@ def _find_adapters(root: Path) -> Path:
     )
 
 
+NEEDS_ADAPTERS = {"D", "E", "E_noR", "H", "Hd"}  # B, C, G, F, FB run on the plain 7B/14B
+
+
+def _configs_set(raw: str) -> set[str]:
+    raw = (raw or "").strip()
+    if raw.lower() in {"remaining", "rest", "con-lai"}:
+        return {"B", "C", "D", "E_noR", "G"}
+    return {x.strip() for x in raw.split(",") if x.strip()} or {"B", "C", "D", "E", "E_noR", "G"}
+
+
+def _has_adapter(d: Path, role: str) -> bool:
+    return (d / role / "adapter_config.json").exists()
+
+
+def _ensure_adapter_m(adapters: Path, work: Path) -> Path:
+    """Make `adapters/M` available (multi-family LoRA, from its own zip or folder). Returns the adapters dir."""
+    if _has_adapter(adapters, "M"):
+        return adapters
+    src: Path | None = None
+    bases = [b for b in (Path("/kaggle/input"), work) if b.exists()]
+    for base in bases:
+        for p in sorted(base.rglob("M/adapter_config.json")):
+            src = p.parent
+            break
+        if src:
+            break
+    if src is None:
+        for base in bases:
+            for z in sorted(base.rglob("slatriage_adapters_M.zip")):
+                dest = work / "_m_unzip"
+                dest.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(z) as zf:
+                    zf.extractall(dest)
+                if _has_adapter(dest, "M"):
+                    src = dest / "M"
+                    break
+            if src:
+                break
+    if src is None:
+        _dump_kaggle()
+        raise FileNotFoundError("missing adapters/M: Add Data slatriage_adapters_M.zip (output of the M training run)")
+    import shutil
+
+    try:
+        shutil.copytree(src, adapters / "M", dirs_exist_ok=True)
+        return adapters
+    except OSError:  # adapters live under read-only /kaggle/input: build a writable merged copy
+        merged = work / "adapters_all"
+        shutil.copytree(adapters, merged, dirs_exist_ok=True)
+        shutil.copytree(src, merged / "M", dirs_exist_ok=True)
+        return merged
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--configs",
         default="remaining",
-        help="HF configs. remaining = B,C,D,E_noR,G (skip E if already full). All: B,C,D,E,E_noR,G",
+        help="HF configs. remaining = B,C,D,E_noR,G (skip E if already full). All: B,C,D,E,E_noR,G. "
+        "Extension: F,FB (no adapters needed), H,Hd (need adapters/M from slatriage_adapters_M.zip)",
     )
+    ap.add_argument("--shots", type=int, default=4, help="demos per family for F/FB")
     ap.add_argument("--force", action="store_true", help="re-run from scratch even if pred exists")
     ap.add_argument("--holdout-only", action="store_true", help="only 34 hold-out files (not the same set as pred_E)")
     args = ap.parse_args()
@@ -131,8 +186,14 @@ def main() -> None:
         sys.path.insert(0, str(src))
 
     gold = _find_gold(root)
-    adapters = _find_adapters(root)
     work = Path(os.environ.get("SLATRIAGE_WORK", "/kaggle/working" if Path("/kaggle/working").exists() else str(root)))
+    wanted = _configs_set(args.configs)
+    if wanted & NEEDS_ADAPTERS:
+        adapters = _find_adapters(root)
+        if wanted & {"H", "Hd"}:
+            adapters = _ensure_adapter_m(adapters, work)
+    else:  # F / FB / B / C / G only: nothing to load, do not demand adapters
+        adapters = work / "adapters"
     pred_dir = work / "reports"
     pred_dir.mkdir(parents=True, exist_ok=True)
     print(f"gold={gold}")
@@ -153,6 +214,8 @@ def main() -> None:
         "--skip-baseline-a",
         "--configs",
         args.configs,
+        "--shots",
+        str(args.shots),
     ]
     if args.force:
         cmd.append("--force")
