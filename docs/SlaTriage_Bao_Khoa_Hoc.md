@@ -2,7 +2,7 @@
 
 **SlaTriage: phân xử cảnh báo Slither bằng hội đồng LoRA theo họ lỗ**
 
-Nguyễn Gia Khảm, Nguyễn Thị Phương Liên, Nguyễn Thị Len  
+Nguyễn Gia Khảm, Nguyễn Thị Diễm Anh, Đàm Đức Mạnh  
 Nhóm 19 — Học phần Quản trị An ninh mạng, Đại học Bách khoa Hà Nội  
 Tháng 10 năm 2026
 
@@ -76,6 +76,10 @@ Một process HuggingFace tải một Qwen2.5-Coder-7B-Instruct 4-bit NF4 và đ
 | D | 3 LoRA + Judge chưa học | Học chuyên gia |
 | E | 3 LoRA + Judge đã học | Hệ đề xuất |
 | E\_noR | E tắt chuyên gia R | Ablation họ R |
+| F | Bốn vai, mỗi vai k=4 ví dụ trong ngữ cảnh, không LoRA | Few-shot cho nền 7B |
+| FB | Một prompt 7B, k=4 ví dụ, không LoRA | Few-shot mốc đơn |
+| H | Một LoRA đa họ (M) + Judge đã học | Mở rộng: một adapter thay ba |
+| Hd | Một LoRA đa họ (M) + Judge chưa học | H tách đóng góp Judge |
 
 Cấu hình G (DeepSeek-R1-Distill-Qwen-14B, một prompt) đã chạy trên 112 file nhưng `parse_fail` gần toàn bộ (chuỗi `<think>` chiếm budget sinh JSON). G **không** vào bảng F1.
 
@@ -113,6 +117,10 @@ Bảng 1 là F1 **chính** (hold-out). Bảng 2 là toàn tập 300 keep/drop �
 | D | 0,718 | 0,800 | 0,757 | [0,64–0,85] | 28 / 11 / 7 | 75 |
 | **E** | **0,838** | **0,886** | **0,861** | **[0,76–0,93]** | **31 / 6 / 4** | 50 |
 | E\_noR | 0,762 | 0,914 | 0,831 | [0,73–0,91] | 32 / 10 / 3 | 60 |
+| F | 0,698 | 0,857 | 0,769 | [0,66–0,86] | 30 / 13 / 5 | 34 |
+| FB | 0,788 | 0,743 | 0,765 | [0,65–0,86] | 26 / 7 / 9 | 0 |
+| H | 0,394 | 0,743 | 0,515 | [0,40–0,63] | 26 / 40 / 9 | 0 |
+| Hd | 0,765 | 0,743 | 0,754 | [0,62–0,85] | 26 / 8 / 9 | 45 |
 
 **Bảng 2.** Toàn `labels_v1` ($n=300$, không phải F1 chính).
 
@@ -124,8 +132,16 @@ Bảng 1 là F1 **chính** (hold-out). Bảng 2 là toàn tập 300 keep/drop �
 | D | 0,744 | 0,865 | 0,800 | [0,74–0,85] |
 | **E** | **0,890** | **0,874** | **0,882** | **[0,83–0,93]** |
 | E\_noR | 0,692 | 0,910 | 0,786 | [0,73–0,84] |
+| F | 0,621 | 0,946 | 0,750 | [0,69–0,80] |
+| FB | 0,734 | 0,820 | 0,774 | [0,71–0,83] |
+| H | 0,418 | 0,847 | 0,560 | [0,50–0,62] |
+| Hd | 0,795 | 0,874 | 0,833 | [0,78–0,88] |
 
 **So mốc.** E hơn B trên hold-out: F1 0,515 → 0,861 (gain tương đối khoảng +67%). C hơn B (0,613 vs 0,515): chia vai prompt đã có ích nhưng còn xa E. D đã kéo mạnh (0,757) nhờ LoRA chuyên gia, song Judge chưa học bịa 75 finding; E giảm invent còn 50 và tăng F1. Ablation: tắt R, hold-out 0,831 (vẫn dưới E), full-set 0,882 → 0,786 — chuyên gia R không dư.
+
+**Few-shot cho nền 7B (F, FB).** Hai cấu hình không dùng LoRA: mỗi vai nhận k=4 ví dụ mẫu (cân bằng keep/drop, luân phiên, seed cố định), lấy từ `labels_v1.jsonl` trừ các file hold-out, và không bao giờ dùng chính alert đang chấm. F thay prompt tung của B: trên hold-out F1 0,515 → 0,769; còn FB (một prompt + 4 demo) đạt 0,765. Ví dụ trong ngữ cảnh cho phần lớn lợi ích của chia vai + demo, nhưng vẫn thấp hơn E (0,861): LoRA vẫn cần. Ở F có 4 alert và FB có 3 alert phải giảm số demo vì prompt vượt trần 4608 token (tập trung ở `smart_billions.sol`/`blackjack.sol`, không thuộc hold-out; `n_truncated_prompts=0` ở cả hai).
+
+**Một LoRA đa họ (H, Hd).** Hd dùng một adapter học chung trên gộp SFT của R/A/C (7147 mẫu), điều kiện theo họ qua prompt hệ thống; Judge chưa học. Hd hold-out 0,754 (CI [0,62–0,85]) ≈ D 0,757 (0,64–0,85) và full-set 0,833 > 0,800: một adapter đa họ không tệ hơn ba adapter riêng trên phép đo này. H gắn thêm Judge đã học: F1 tụt còn 0,515 hold-out (P = 0,394, FP = 40 so với 11 ở D), 0,560 full-set — Judge học theo hội đồng ba LoRA không chuyển được sang chuyên gia M; nó giữ quá nhiều alert mà không invent thêm (`invented_count = 0`). Đây là bằng chứng phủ định cho việc tái dùng Judge chéo kiến trúc adapter, không phải lỗi chạy: H `parse_fail = 0`, `n_truncated_prompts = 3` (cùng file dài như E), Hd `parse_fail = 3` toàn tập, hold-out 0.
 
 **Theo họ (hold-out, E).** R: F1 0,857 ($n=62$); A: 0,833 ($n=23$); C: 0,872 ($n=23$). Họ A/C mẫu mỏng, CI rộng (A tới [0,55–1,00]).
 
@@ -135,13 +151,13 @@ A đạt R = 1 vì mọi alert in-scope đều bị gán keep: precision thấp 
 
 ## 7. Thảo luận và hạn chế
 
-Hold-out 108 alert là nhỏ; F1 họ A/C dao động — phải đọc CI, không được viết thành “họ A đã giải quyết”. LoRA-C lệch keep vì thiếu drop (Curated còn ít drop C; SolidiFI C drop = 8). SolidiFI là bug bơm, phân bố khác Curated, chỉ được dùng để học phụ. Mẫu Judge dùng chuyên gia giả lập, chưa phải chuỗi R/A/C thật lúc suy luận. G 14B không vào bảng: đây là thất bại kỹ thuật (format), không phải bằng chứng “7B hơn 14B”.
+Hold-out 108 alert là nhỏ; F1 họ A/C dao động — phải đọc CI, không được viết thành “họ A đã giải quyết”. LoRA-C lệch keep vì thiếu drop (Curated còn ít drop C; SolidiFI C drop = 8). SolidiFI là bug bơm, phân bố khác Curated, chỉ được dùng để học phụ. Mẫu Judge dùng chuyên gia giả lập, chưa phải chuỗi R/A/C thật lúc suy luận. Judge đã học (J) không chuyển được sang chuyên gia đa họ M (H = 0,515 so với E = 0,861): Judge và kiến trúc chuyên gia phải học cùng nhau. G 14B không vào bảng: đây là thất bại kỹ thuật (format), không phải bằng chứng “7B hơn 14B”.
 
 Chúng tôi không so GPT thương mại, không nhận vượt trần phủ lỗ của phân tích tĩnh [4], không nhận zero miss.
 
 ## 8. Kết luận
 
-SlaTriage biến Slither từ danh sách ồn thành quyết định keep/drop theo từng alert. Ba họ là kết quả protocol trên Slither × Curated, không phải tiên đề. Hội đồng QLoRA đầy đủ (E) đạt F1 hold-out 0,861, hơn rõ mốc tool thô, LLM một prompt, và hội đồng chưa học; Judge đã học giảm invent so với D; tắt R làm giảm F1. Hướng mở: mẫu drop cho họ C, Judge trên chuỗi chuyên gia thật, tập ngoài Curated khi đủ file biên dịch, và (nếu cần) chạy lại baseline 14B với ngân sách sinh đủ để ra JSON sau `</think>`.
+SlaTriage biến Slither từ danh sách ồn thành quyết định keep/drop theo từng alert. Ba họ là kết quả protocol trên Slither × Curated, không phải tiên đề. Hội đồng QLoRA đầy đủ (E) đạt F1 hold-out 0,861, hơn rõ mốc tool thô, LLM một prompt, và hội đồng chưa học; Judge đã học giảm invent so với D; tắt R làm giảm F1. Few-shot k=4 cho nền 7B (F = 0,769) cho phần lớn lợi ích của ví dụ nhưng không thay LoRA; một LoRA đa họ (Hd = 0,754) ngang ba LoRA riêng (D = 0,757), trong khi Judge học chéo kiến trúc (H = 0,515) là kết quả phủ định: Judge phải học cùng chuyên gia của nó. Hướng mở: mẫu drop cho họ C, Judge trên chuỗi chuyên gia thật, tập ngoài Curated khi đủ file biên dịch, và (nếu cần) chạy lại baseline 14B với ngân sách sinh đủ để ra JSON sau `</think>`.
 
 ---
 
