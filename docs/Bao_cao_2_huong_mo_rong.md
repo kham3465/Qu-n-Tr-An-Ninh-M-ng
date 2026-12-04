@@ -165,5 +165,7 @@ python scripts/score_preds.py reports/pred_H.jsonl reports/pred_Hd.jsonl
 
 ## 6. Việc còn lại ngoài 2 hướng (không nằm trong báo cáo này)
 
-- Ô C: chạy lại D/E_noR sau fix bug PEFT (`disable_adapter()` → `disable_adapter_layers()`), lưu `pred_D_fixed`/`pred_E_noR_fixed` để đối chiếu — nếu số đổi thì phải sửa bài.
-- Ghi chú `n_shot_reduced_prompts` (F=4, FB=3) đã nằm trong bảng phụ luc; chi tiết file dài ở §2.4.
+- Ô C (đã chạy xong trên Kaggle T4 sau fix bug PEFT `disable_adapter()` → `disable_adapter_layers()`, lưu `reports/pred_D_fixed.jsonl` và `reports/pred_E_noR_fixed.jsonl`):
+  - `D_fixed`: hold-out F1 **0,779** (P 0,714 / R 0,857, TP/FP/FN 30/12/5, CI [0,667–0,868]), full **0,847** (105/32/6), `invented_count=54`, `parse_fail=0`, `n_truncated_prompts=3` (so với D cũ 0,757 / 0,800: +0,022 / +0,047).
+  - `E_noR_fixed`: hold-out F1 **0,674** (P 0,533 / R 0,914, TP/FP/FN 32/28/3, CI [0,560–0,771]), full **0,667** (105/99/6), `invented_count=51`, `parse_fail=0`, `n_truncated_prompts=3` (so với E_noR cũ 0,831 / 0,786: −0,157 / −0,119; đóng góp của chuyên gia họ R trong E=0,861 lớn hơn nhiều so với số cũ).
+- Ghi chú `n_shot_reduced_prompts` (F=4, FB=3) đã nằm trong bảng phụ lục; chi tiết file dài ở §2.4.

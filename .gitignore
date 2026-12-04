@@ -38,6 +38,8 @@ reports/**
 !reports/pred_D.jsonl
 !reports/pred_E.jsonl
 !reports/pred_E_noR.jsonl
+!reports/pred_D_fixed.jsonl
+!reports/pred_E_noR_fixed.jsonl
 !reports/pred_F.jsonl
 !reports/pred_FB.jsonl
 !reports/pred_H.jsonl
