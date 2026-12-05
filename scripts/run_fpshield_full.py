@@ -14,12 +14,12 @@ from __future__ import annotations
 # ═══════════════════════════════════════════════════════════════
 
 API_KEY   = ""
-
-PROVIDER  = "gemini"
-MODEL     = "gemini-3.5-flash-lite"  # Gemini 3.5 Flash Lite — biết .send() 2300 gas, JSON mode OK
+PROVIDER  = "anthropic"
+MODEL     = "claude-sonnet-5-5"  # Claude Haiku 5.5 — nhanh, rẻ, tốt cho triage
 
 # Nếu dùng OpenAI:  PROVIDER="openai"   MODEL="gpt-4o-mini"    API_KEY="sk-..."
-# Nếu dùng Claude:  PROVIDER="anthropic" MODEL="claude-3-5-haiku-20241022" API_KEY="sk-ant-..."
+# Nếu dùng Gemini:  PROVIDER="gemini"   MODEL="gemini-2.5-flash-lite" API_KEY="AIza..."
+# Model Claude khác: claude-sonnet-5-5 (tốt hơn, đắt hơn), claude-opus-5-5 (mạnh nhất)
 
 # ═══════════════════════════════════════════════════════════════
 
@@ -220,7 +220,6 @@ def call_anthropic(system: str, user: str, key: str, model: str) -> str:
     body = {
         "model": model,
         "max_tokens": 1500,
-        "temperature": 0,
         "system": system,
         "messages": [{"role":"user","content":user}],
     }
@@ -232,7 +231,10 @@ def call_anthropic(system: str, user: str, key: str, model: str) -> str:
     }, method="POST")
     with urllib.request.urlopen(req, timeout=60) as resp:
         result = json.loads(resp.read())
-    return result["content"][0]["text"]
+    for block in result.get("content", []):
+        if block.get("type") == "text":
+            return block["text"]
+    raise ValueError(f"No text block in response: {result}")
 
 
 def call_api(system: str, user: str) -> str:

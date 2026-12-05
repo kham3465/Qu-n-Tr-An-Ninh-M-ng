@@ -1,0 +1,75 @@
+{
+  "sft_dir": "C:\\code\\2025_2026\\quản trị an ninh mạng\\slatriage\\data\\sft\\combined",
+  "ok": true,
+  "roles": {
+    "R": {
+      "file": "sft_R.jsonl",
+      "n": 1847,
+      "splits": {
+        "curated": 159,
+        "solidifi": 1688
+      },
+      "labels": {
+        "drop": 426,
+        "keep": 1421
+      },
+      "families": {
+        "R": 1847
+      },
+      "max_chars": 3817,
+      "p95_chars": 3087
+    },
+    "A": {
+      "file": "sft_A.jsonl",
+      "n": 4403,
+      "splits": {
+        "curated": 67,
+        "solidifi": 4336
+      },
+      "labels": {
+        "keep": 1947,
+        "drop": 2456
+      },
+      "families": {
+        "A": 4403
+      },
+      "max_chars": 5568,
+      "p95_chars": 1675
+    },
+    "C": {
+      "file": "sft_C.jsonl",
+      "n": 1005,
+      "splits": {
+        "curated": 74,
+        "solidifi": 931
+      },
+      "labels": {
+        "drop": 21,
+        "keep": 984
+      },
+      "families": {
+        "C": 1005
+      },
+      "max_chars": 3208,
+      "p95_chars": 1750
+    },
+    "J": {
+      "file": "sft_J.jsonl",
+      "n": 633,
+      "splits": {
+        "curated": 111,
+        "solidifi": 522
+      },
+      "labels": {},
+      "families": {
+        "J": 633
+      },
+      "max_chars": 4419,
+      "p95_chars": 4120
+    }
+  },
+  "errors": [],
+  "warns": [
+    "C: only 21 drop (LoRA will bias keep)"
+  ]
+}

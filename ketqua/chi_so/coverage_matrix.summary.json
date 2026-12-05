@@ -1,0 +1,41 @@
+{
+  "access_control": {
+    "UNKNOWN": 7,
+    "KEEP": 12,
+    "ABSENT": 78,
+    "DROP": 46
+  },
+  "arithmetic": {
+    "ABSENT": 143
+  },
+  "bad_randomness": {
+    "ABSENT": 143
+  },
+  "denial_of_service": {
+    "ABSENT": 143
+  },
+  "front_running": {
+    "ABSENT": 143
+  },
+  "other": {
+    "ABSENT": 143
+  },
+  "reentrancy": {
+    "ABSENT": 83,
+    "DROP": 24,
+    "KEEP": 35,
+    "UNKNOWN": 1
+  },
+  "short_addresses": {
+    "ABSENT": 143
+  },
+  "time_manipulation": {
+    "ABSENT": 143
+  },
+  "unchecked_low_calls": {
+    "DROP": 5,
+    "ABSENT": 82,
+    "KEEP": 52,
+    "UNKNOWN": 4
+  }
+}
