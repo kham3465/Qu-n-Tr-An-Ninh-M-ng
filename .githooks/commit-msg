@@ -1,0 +1,8 @@
+#!/bin/sh
+# Reject Cursor / cursoragent co-author trailers (SlaTriage policy).
+msg="$1"
+if grep -Ei 'Co-authored-by:.*cursor' "$msg" >/dev/null 2>&1; then
+  echo "ERROR: Co-authored-by Cursor/cursoragent is forbidden. Remove that trailer and commit again." >&2
+  exit 1
+fi
+exit 0
