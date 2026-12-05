@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "errors": [],
+  "warns": [
+    "transformers not installed (needed on the GPU machine)",
+    "peft not installed (needed on the GPU machine)",
+    "trl not installed (needed on the GPU machine)",
+    "bitsandbytes not installed (needed on the GPU machine)"
+  ],
+  "sft": {
+    "R": {
+      "n": 1785,
+      "file": "sft_R.jsonl",
+      "splits": {
+        "curated": 97,
+        "solidifi": 1688
+      },
+      "labels": {
+        "drop": 375,
+        "keep": 1410
+      }
+    },
+    "A": {
+      "n": 4380,
+      "file": "sft_A.jsonl",
+      "splits": {
+        "curated": 44,
+        "solidifi": 4336
+      },
+      "labels": {
+        "keep": 1940,
+        "drop": 2440
+      }
+    },
+    "C": {
+      "n": 982,
+      "file": "sft_C.jsonl",
+      "splits": {
+        "curated": 51,
+        "solidifi": 931
+      },
+      "labels": {
+        "drop": 15,
+        "keep": 967
+      }
+    },
+    "J": {
+      "n": 1323,
+      "file": "sft_J.jsonl",
+      "splits": {
+        "curated": 84,
+        "solidifi": 1239
+      },
+      "labels": {}
+    }
+  },
+  "pkgs": {
+    "yaml": "6.0.3",
+    "torch": "2.11.0+cpu",
+    "transformers": null,
+    "peft": null,
+    "datasets": "5.0.0",
+    "trl": null,
+    "bitsandbytes": null
+  },
+  "sft_dir": "C:\\code\\2025_2026\\qu\u1ea3n tr\u1ecb an ninh m\u1ea1ng\\slatriage\\data\\sft\\combined",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "labels_v1": true,
+  "cuda": false
+}

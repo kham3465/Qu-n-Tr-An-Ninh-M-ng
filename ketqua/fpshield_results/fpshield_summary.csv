@@ -1,0 +1,4 @@
+Model,Provider,Type,Precision,Recall,F1,FP_Reduction,TP,FP,FN,TN
+Slither (Baseline),baseline,baseline,0.37,1.0,0.5401,0.0,111,189,0,0
+Qwen2.5-7B-Instruct,local_gpu,open_source,0.55,0.2973,0.386,0.8571,33,27,78,162
+Qwen2.5-Coder-7B-Instruct,local_gpu,open_source,0.5804,0.5856,0.583,0.7513,65,47,46,142
