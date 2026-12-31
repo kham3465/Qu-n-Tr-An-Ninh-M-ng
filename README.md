@@ -8,6 +8,8 @@ Hội đồng bốn vai: ba chuyên gia theo **họ lỗ** R / A / C và một *
 
 Mã nguồn: https://github.com/kham3465/Qu-n-Tr-An-Ninh-M-ng.git
 
+> **Nhánh `retrain`.** Nhánh này chứa bộ nhãn v2 (`data/labels/labels_v2.jsonl`) và quy trình train lại đã loại hold-out. Xem `docs/RETRAIN.md` để chạy và `data/labels/v2/README.md` để biết cách xử lý dữ liệu. Bảng kết quả bên dưới thuộc lần chạy cũ trên nhãn v1; các cấu hình có LoRA trong bảng đó đã được train trên dữ liệu còn lẫn hold-out.
+
 ---
 
 ## Tài nguyên và kết quả thực nghiệm

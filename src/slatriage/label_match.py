@@ -26,10 +26,11 @@ def match_alert(
     candidates = []
     for h in human_findings:
         h_fam = h.get("family")
+        raw = str(h.get("type") or h.get("category") or "")
         if not h_fam:
-            raw = str(h.get("type") or h.get("category") or "")
             h_fam = raw if raw in ("R", "A", "C") else DASP_TO_FAMILY.get(raw)
-        if family and h_fam and str(h_fam).upper() != str(family).upper():
+        # A finding of a known category outside R/A/C (e.g. bad_randomness) never confirms an alert.
+        if family and (h_fam or raw) and str(h_fam).upper() != str(family).upper():
             continue
         h_lines = set(h.get("lines") or [])
         if "line" in h:

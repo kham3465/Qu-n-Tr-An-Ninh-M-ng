@@ -1,0 +1,6010 @@
+{
+ "dataset/access_control/FibonacciBalance.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Call data forwarded with delegatecall()",
+     38
+    ],
+    [
+     "DELEGATECALL to a user-supplied address",
+     38
+    ],
+    [
+     "Ether send",
+     32
+    ]
+   ],
+   "oyente": [],
+   "securify": [],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     32
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "FibonacciBalance",
+   "FibonacciLib"
+  ]
+ },
+ "dataset/access_control/arbitrary_location_write_simple.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     28
+    ]
+   ],
+   "manticore": [
+    [
+     "Reachable SELFDESTRUCT",
+     38
+    ]
+   ],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Wallet"
+  ]
+ },
+ "dataset/access_control/mapping_write.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     17
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     28
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Map"
+  ]
+ },
+ "dataset/access_control/mycontract.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Use of tx.origin",
+     20
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnrestrictedEtherFlow",
+     21
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_TX_ORIGIN",
+     20
+    ]
+   ],
+   "manticore": [
+    [
+     "Warning ORIGIN instruction used",
+     20
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     21
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "MyContract"
+  ]
+ },
+ "dataset/access_control/parity_wallet_bug_1.sol": {
+  "tools": {
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     304
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Wallet",
+   "WalletEvents"
+  ]
+ },
+ "dataset/access_control/parity_wallet_bug_2.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     249
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     310
+    ]
+   ],
+   "manticore": [],
+   "maian": [
+    [
+     "is_prodigal_vulnerable",
+     null
+    ],
+    [
+     "is_suicidal_vulnerable",
+     null
+    ]
+   ],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "WalletEvents"
+  ]
+ },
+ "dataset/access_control/phishable.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Use of tx.origin",
+     20
+    ]
+   ],
+   "oyente": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_TX_ORIGIN",
+     20
+    ]
+   ],
+   "manticore": [
+    [
+     "Reachable ether leak to sender via argument",
+     21
+    ],
+    [
+     "Warning ORIGIN instruction used",
+     20
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     21
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Phishable"
+  ]
+ },
+ "dataset/access_control/proxy.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "securify": [],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Proxy"
+  ]
+ },
+ "dataset/access_control/rubixi.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     103
+    ],
+    [
+     "Ether send",
+     85
+    ],
+    [
+     "Ether send",
+     95
+    ],
+    [
+     "Unchecked CALL return value",
+     103
+    ],
+    [
+     "Unchecked CALL return value",
+     74
+    ],
+    [
+     "Unchecked CALL return value",
+     85
+    ],
+    [
+     "Unchecked CALL return value",
+     95
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     103
+    ],
+    [
+     "DAOConstantGas",
+     74
+    ],
+    [
+     "DAOConstantGas",
+     85
+    ],
+    [
+     "DAOConstantGas",
+     95
+    ],
+    [
+     "UnhandledException",
+     103
+    ],
+    [
+     "UnhandledException",
+     74
+    ],
+    [
+     "UnhandledException",
+     85
+    ],
+    [
+     "UnhandledException",
+     95
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     103
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     74
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     85
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     95
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     103
+    ],
+    [
+     "Reentrancy",
+     74
+    ],
+    [
+     "Reentrancy",
+     85
+    ],
+    [
+     "Unchecked Low Level Call",
+     103
+    ],
+    [
+     "Unchecked Low Level Call",
+     74
+    ],
+    [
+     "Unchecked Low Level Call",
+     85
+    ],
+    [
+     "Unchecked Low Level Call",
+     95
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Rubixi"
+  ]
+ },
+ "dataset/access_control/simple_suicide.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Unchecked SUICIDE",
+     13
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [],
+   "manticore": [
+    [
+     "Reachable SELFDESTRUCT",
+     13
+    ]
+   ],
+   "maian": [
+    [
+     "is_prodigal_vulnerable",
+     null
+    ],
+    [
+     "is_suicidal_vulnerable",
+     null
+    ]
+   ],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SimpleSuicide"
+  ]
+ },
+ "dataset/access_control/wallet_02_refund_nosub.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     36
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     30
+    ]
+   ],
+   "smartcheck": [],
+   "manticore": [
+    [
+     "Reachable ether leak to sender",
+     30
+    ],
+    [
+     "Reachable ether leak to sender",
+     36
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     36
+    ],
+    [
+     "Reentrancy",
+     43
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Wallet"
+  ]
+ },
+ "dataset/access_control/wallet_03_wrong_constructor.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     38
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     30
+    ]
+   ],
+   "smartcheck": [],
+   "manticore": [
+    [
+     "Reachable ether leak to sender via argument",
+     38
+    ],
+    [
+     "Reachable ether leak to sender",
+     30
+    ]
+   ],
+   "maian": [
+    [
+     "is_prodigal_vulnerable",
+     null
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     38
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Wallet"
+  ]
+ },
+ "dataset/access_control/wallet_04_confused_sign.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     31
+    ]
+   ],
+   "smartcheck": [],
+   "maian": [
+    [
+     "is_prodigal_vulnerable",
+     null
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     31
+    ],
+    [
+     "Reentrancy",
+     39
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Wallet"
+  ]
+ },
+ "dataset/bad_randomness/blackjack.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     170
+    ],
+    [
+     "DAOConstantGas",
+     183
+    ],
+    [
+     "DAOConstantGas",
+     223
+    ],
+    [
+     "DAOConstantGas",
+     236
+    ],
+    [
+     "DAOConstantGas",
+     240
+    ],
+    [
+     "DAOConstantGas",
+     null
+    ]
+   ],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "BlackJack",
+   "Deck"
+  ]
+ },
+ "dataset/bad_randomness/etheraffle.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     159
+    ],
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     76
+    ]
+   ],
+   "manticore": [
+    [
+     "Reachable ether leak to sender",
+     93
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     150
+    ],
+    [
+     "Reentrancy",
+     66
+    ],
+    [
+     "Reentrancy",
+     93
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Ethraffle_v4b"
+  ]
+ },
+ "dataset/bad_randomness/guess_the_random_number.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnrestrictedEtherFlow",
+     26
+    ]
+   ],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     26
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "GuessTheRandomNumberChallenge"
+  ]
+ },
+ "dataset/bad_randomness/lottery.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_SEND",
+     46
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     46
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Lottery"
+  ]
+ },
+ "dataset/bad_randomness/lucky_doubler.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Unchecked CALL return value",
+     102
+    ],
+    [
+     "Unchecked CALL return value",
+     119
+    ],
+    [
+     "Unchecked CALL return value",
+     60
+    ],
+    [
+     "Unchecked CALL return value",
+     74
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     102
+    ],
+    [
+     "UnhandledException",
+     102
+    ],
+    [
+     "UnhandledException",
+     119
+    ],
+    [
+     "UnhandledException",
+     60
+    ],
+    [
+     "UnhandledException",
+     74
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     111
+    ]
+   ],
+   "manticore": [
+    [
+     "Returned value at CALL instruction is not used",
+     60
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     102
+    ],
+    [
+     "Reentrancy",
+     60
+    ],
+    [
+     "Reentrancy",
+     74
+    ],
+    [
+     "Unchecked Low Level Call",
+     102
+    ],
+    [
+     "Unchecked Low Level Call",
+     119
+    ],
+    [
+     "Unchecked Low Level Call",
+     60
+    ],
+    [
+     "Unchecked Low Level Call",
+     74
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "LuckyDoubler"
+  ]
+ },
+ "dataset/bad_randomness/smart_billions.sol": {
+  "tools": {
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     322
+    ],
+    [
+     "DAOConstantGas",
+     372
+    ],
+    [
+     "DAOConstantGas",
+     407
+    ],
+    [
+     "DAOConstantGas",
+     null
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     676
+    ],
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     679
+    ]
+   ],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SafeMath"
+  ]
+ },
+ "dataset/denial_of_service/auction.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     23
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_SEND",
+     23
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     23
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "DosAuction"
+  ]
+ },
+ "dataset/denial_of_service/dos_address.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "DosGas"
+  ]
+ },
+ "dataset/denial_of_service/list_dos.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     39
+    ],
+    [
+     "Unchecked CALL return value",
+     37
+    ],
+    [
+     "Unchecked CALL return value",
+     39
+    ],
+    [
+     "Unchecked CALL return value",
+     40
+    ],
+    [
+     "Unchecked CALL return value",
+     62
+    ],
+    [
+     "Unchecked CALL return value",
+     70
+    ],
+    [
+     "Unchecked CALL return value",
+     75
+    ],
+    [
+     "Unchecked CALL return value",
+     82
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [],
+   "manticore": [
+    [
+     "Returned value at CALL instruction is not used",
+     82
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     37
+    ],
+    [
+     "Reentrancy",
+     39
+    ],
+    [
+     "Reentrancy",
+     40
+    ],
+    [
+     "Reentrancy",
+     62
+    ],
+    [
+     "Reentrancy",
+     70
+    ],
+    [
+     "Reentrancy",
+     82
+    ],
+    [
+     "Unchecked Low Level Call",
+     37
+    ],
+    [
+     "Unchecked Low Level Call",
+     39
+    ],
+    [
+     "Unchecked Low Level Call",
+     40
+    ],
+    [
+     "Unchecked Low Level Call",
+     62
+    ],
+    [
+     "Unchecked Low Level Call",
+     70
+    ],
+    [
+     "Unchecked Low Level Call",
+     75
+    ],
+    [
+     "Unchecked Low Level Call",
+     82
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Government"
+  ]
+ },
+ "dataset/front_running/FindThisHash.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     18
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnrestrictedEtherFlow",
+     18
+    ]
+   ],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "FindThisHash"
+  ]
+ },
+ "dataset/front_running/eth_tx_order_dependence_minimal.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     23
+    ],
+    [
+     "Ether send",
+     31
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     23
+    ],
+    [
+     "DAOConstantGas",
+     31
+    ]
+   ],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     23
+    ],
+    [
+     "Reentrancy",
+     31
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EthTxOrderDependenceMinimal"
+  ]
+ },
+ "dataset/front_running/odds_and_evens.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     50
+    ],
+    [
+     "Unchecked CALL return value",
+     38
+    ],
+    [
+     "Unchecked CALL return value",
+     41
+    ],
+    [
+     "Unchecked CALL return value",
+     50
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     38
+    ],
+    [
+     "UnhandledException",
+     38
+    ],
+    [
+     "UnhandledException",
+     41
+    ],
+    [
+     "UnhandledException",
+     50
+    ],
+    [
+     "UnrestrictedEtherFlow",
+     38
+    ],
+    [
+     "UnrestrictedEtherFlow",
+     41
+    ]
+   ],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     50
+    ],
+    [
+     "Unchecked Low Level Call",
+     38
+    ],
+    [
+     "Unchecked Low Level Call",
+     41
+    ],
+    [
+     "Unchecked Low Level Call",
+     50
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "OddsAndEvens"
+  ]
+ },
+ "dataset/other/crypto_roulette.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     47
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "CryptoRoulette"
+  ]
+ },
+ "dataset/other/open_address_lottery.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "OpenAddressLottery"
+  ]
+ },
+ "dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     44
+    ],
+    [
+     "Message call to external contract",
+     56
+    ],
+    [
+     "Message call to external contract",
+     58
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     54
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     54
+    ],
+    [
+     "reentrancy_bug",
+     57
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     54
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     54
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Reentrancy",
+     54
+    ],
+    [
+     "Reentrancy",
+     57
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "LogFile",
+   "PERSONAL_BANK"
+  ]
+ },
+ "dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     39
+    ],
+    [
+     "Message call to external contract",
+     41
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     38
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     38
+    ],
+    [
+     "reentrancy_bug",
+     41
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     38
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     38
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     38
+    ],
+    [
+     "Reentrancy",
+     41
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "PrivateBank"
+  ]
+ },
+ "dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     55
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     55
+    ],
+    [
+     "reentrancy_bug",
+     58
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     55
+    ],
+    [
+     "DAO",
+     84
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     55
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     45
+    ],
+    [
+     "Reentrancy",
+     55
+    ],
+    [
+     "Reentrancy",
+     58
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ACCURAL_DEPOSIT",
+   "LogFile"
+  ]
+ },
+ "dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     44
+    ],
+    [
+     "Message call to external contract",
+     56
+    ],
+    [
+     "Message call to external contract",
+     58
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     57
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     54
+    ],
+    [
+     "reentrancy_bug",
+     57
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     54
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     54
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Reentrancy",
+     54
+    ],
+    [
+     "Reentrancy",
+     57
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "LogFile",
+   "PRIVATE_ETH_CELL"
+  ]
+ },
+ "dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     54
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     54
+    ],
+    [
+     "reentrancy_bug",
+     57
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     54
+    ],
+    [
+     "DAO",
+     83
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     54
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Reentrancy",
+     54
+    ],
+    [
+     "Reentrancy",
+     57
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "BANK_SAFE",
+   "LogFile"
+  ]
+ },
+ "dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     43
+    ],
+    [
+     "Message call to external contract",
+     97
+    ],
+    [
+     "Unchecked CALL return value",
+     43
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     94
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     94
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     94
+    ],
+    [
+     "UnhandledException",
+     43
+    ],
+    [
+     "UnhandledException",
+     50
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     94
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     43
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     43
+    ],
+    [
+     "Reentrancy",
+     94
+    ],
+    [
+     "Unchecked Low Level Call",
+     43
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Ownable",
+   "Token",
+   "TokenBank"
+  ]
+ },
+ "dataset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     32
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     32
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     32
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "U_BANK"
+  ]
+ },
+ "dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     43
+    ],
+    [
+     "Message call to external contract",
+     54
+    ],
+    [
+     "Message call to external contract",
+     55
+    ],
+    [
+     "Use of tx.origin",
+     19
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     55
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     52
+    ],
+    [
+     "reentrancy_bug",
+     55
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     52
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     52
+    ],
+    [
+     "SOLIDITY_TX_ORIGIN",
+     19
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     43
+    ],
+    [
+     "Reentrancy",
+     52
+    ],
+    [
+     "Reentrancy",
+     55
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "PrivateDeposit"
+  ]
+ },
+ "dataset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     32
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     32
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     32
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "W_WALLET"
+  ]
+ },
+ "dataset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     41
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     41
+    ],
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     41
+    ],
+    [
+     "DAO",
+     7
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     41
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     41
+    ],
+    [
+     "Reentrancy",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ETH_VAULT",
+   "Log"
+  ]
+ },
+ "dataset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     32
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     32
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     32
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "X_WALLET"
+  ]
+ },
+ "dataset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     44
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     44
+    ],
+    [
+     "reentrancy_bug",
+     47
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     11
+    ],
+    [
+     "DAO",
+     44
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     32
+    ],
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Reentrancy",
+     47
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ETH_FUND",
+   "Log"
+  ]
+ },
+ "dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     53
+    ],
+    [
+     "Message call to external contract",
+     65
+    ],
+    [
+     "Message call to external contract",
+     68
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     63
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     63
+    ],
+    [
+     "reentrancy_bug",
+     66
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     63
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     63
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     52
+    ],
+    [
+     "Reentrancy",
+     63
+    ],
+    [
+     "Reentrancy",
+     66
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "LogFile",
+   "PENNY_BY_PENNY"
+  ]
+ },
+ "dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     54
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     54
+    ],
+    [
+     "reentrancy_bug",
+     57
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     54
+    ],
+    [
+     "DAO",
+     82
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     54
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Reentrancy",
+     54
+    ],
+    [
+     "Reentrancy",
+     57
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "DEP_BANK",
+   "LogFile"
+  ]
+ },
+ "dataset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     41
+    ],
+    [
+     "Message call to external contract",
+     43
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     40
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     40
+    ],
+    [
+     "reentrancy_bug",
+     43
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     40
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     40
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     40
+    ],
+    [
+     "Reentrancy",
+     43
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "Private_Bank"
+  ]
+ },
+ "dataset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     39
+    ],
+    [
+     "Message call to external contract",
+     41
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     38
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     38
+    ],
+    [
+     "reentrancy_bug",
+     41
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     38
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     38
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     38
+    ],
+    [
+     "Reentrancy",
+     41
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "PrivateBank"
+  ]
+ },
+ "dataset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     41
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     41
+    ],
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     41
+    ],
+    [
+     "DAO",
+     7
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     41
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     41
+    ],
+    [
+     "Reentrancy",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ETH_VAULT",
+   "Log"
+  ]
+ },
+ "dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     52
+    ],
+    [
+     "Message call to external contract",
+     65
+    ],
+    [
+     "Message call to external contract",
+     67
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     63
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     63
+    ],
+    [
+     "reentrancy_bug",
+     66
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     63
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     63
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     52
+    ],
+    [
+     "Reentrancy",
+     63
+    ],
+    [
+     "Reentrancy",
+     66
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "MONEY_BOX"
+  ]
+ },
+ "dataset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     32
+    ]
+   ],
+   "oyente": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     29
+    ]
+   ],
+   "manticore": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     32
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "WALLET"
+  ]
+ },
+ "dataset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Message call to external contract",
+     32
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     29
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     32
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Log",
+   "MY_BANK"
+  ]
+ },
+ "dataset/reentrancy/etherbank.sol": {
+  "tools": {
+   "conkas": [
+    [
+     "Reentrancy",
+     21
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EtherBank"
+  ]
+ },
+ "dataset/reentrancy/etherstore.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     27
+    ],
+    [
+     "State change after external call",
+     28
+    ],
+    [
+     "State change after external call",
+     29
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     27
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     27
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     27
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     27
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     27
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EtherStore"
+  ]
+ },
+ "dataset/reentrancy/modifier_reentrancy.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     42
+    ],
+    [
+     "Message call to external contract",
+     47
+    ]
+   ],
+   "oyente": [],
+   "securify": [],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     21
+    ],
+    [
+     "Reentrancy",
+     47
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Bank",
+   "ModifierEntrancy",
+   "attack"
+  ]
+ },
+ "dataset/reentrancy/reentrance.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     24
+    ],
+    [
+     "State change after external call",
+     27
+    ],
+    [
+     "Unchecked CALL return value",
+     24
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     24
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     24
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     24
+    ],
+    [
+     "UnhandledException",
+     24
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     24
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     24
+    ],
+    [
+     "Unchecked Low Level Call",
+     24
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Reentrance"
+  ]
+ },
+ "dataset/reentrancy/reentrancy_dao.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "State change after external call",
+     20
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     18
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     18
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     18
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     18
+    ]
+   ],
+   "manticore": [
+    [
+     "Potential reentrancy vulnerability",
+     18
+    ],
+    [
+     "Reachable ether leak to sender",
+     18
+    ],
+    [
+     "Reentrancy multi-million ether bug",
+     18
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ReentrancyDAO"
+  ]
+ },
+ "dataset/reentrancy/reentrancy_insecure.sol": {
+  "tools": {
+   "conkas": [
+    [
+     "Reentrancy",
+     17
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Reentrancy_insecure"
+  ]
+ },
+ "dataset/reentrancy/reentrancy_simple.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     24
+    ],
+    [
+     "Message call to external contract",
+     24
+    ],
+    [
+     "State change after external call",
+     27
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     24
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     24
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     24
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     24
+    ]
+   ],
+   "manticore": [
+    [
+     "Potential reentrancy vulnerability",
+     24
+    ],
+    [
+     "Reachable ether leak to sender",
+     24
+    ],
+    [
+     "Reentrancy multi-million ether bug",
+     24
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     24
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Reentrance"
+  ]
+ },
+ "dataset/reentrancy/simple_dao.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     19
+    ],
+    [
+     "State change after external call",
+     20
+    ],
+    [
+     "Unchecked CALL return value",
+     19
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     19
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     19
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     19
+    ],
+    [
+     "UnhandledException",
+     19
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     19
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     19
+    ],
+    [
+     "Unchecked Low Level Call",
+     19
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SimpleDAO"
+  ]
+ },
+ "dataset/reentrancy/spank_chain_payment.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "securify": [],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     259
+    ]
+   ]
+  },
+  "skipped": {
+   "oyente": [
+    "LedgerChannel"
+   ]
+  },
+  "conkas_contracts": [
+   "ECTools",
+   "HumanStandardToken",
+   "StandardToken"
+  ]
+ },
+ "dataset/time_manipulation/ether_lotto.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     49
+    ],
+    [
+     "DAOConstantGas",
+     52
+    ],
+    [
+     "UnrestrictedEtherFlow",
+     49
+    ]
+   ],
+   "smartcheck": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     52
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EtherLotto"
+  ]
+ },
+ "dataset/time_manipulation/governmental_survey.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     34
+    ],
+    [
+     "Unchecked CALL return value",
+     34
+    ],
+    [
+     "Unchecked CALL return value",
+     35
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     34
+    ],
+    [
+     "DAOConstantGas",
+     35
+    ],
+    [
+     "UnhandledException",
+     34
+    ],
+    [
+     "UnhandledException",
+     35
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     34
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     35
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     34
+    ],
+    [
+     "Reentrancy",
+     35
+    ],
+    [
+     "Reentrancy",
+     47
+    ],
+    [
+     "Reentrancy",
+     50
+    ],
+    [
+     "Unchecked Low Level Call",
+     34
+    ],
+    [
+     "Unchecked Low Level Call",
+     35
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Attacker",
+   "Governmental"
+  ]
+ },
+ "dataset/time_manipulation/lottopollo.sol": {
+  "tools": {
+   "conkas": [
+    [
+     "Reentrancy",
+     17
+    ],
+    [
+     "Unchecked Low Level Call",
+     14
+    ],
+    [
+     "Unchecked Low Level Call",
+     17
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "lottopollo"
+  ]
+ },
+ "dataset/time_manipulation/roulette.sol": {
+  "tools": {
+   "mythril": [],
+   "oyente": [],
+   "smartcheck": [],
+   "manticore": [],
+   "maian": [],
+   "conkas": []
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Roulette"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     208
+    ],
+    [
+     "Message call to external contract",
+     222
+    ],
+    [
+     "Message call to external contract",
+     297
+    ],
+    [
+     "State change after external call",
+     211
+    ],
+    [
+     "State change after external call",
+     227
+    ],
+    [
+     "Unchecked CALL return value",
+     208
+    ],
+    [
+     "Unchecked CALL return value",
+     222
+    ],
+    [
+     "Use of tx.origin",
+     32
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "DAO",
+     201
+    ],
+    [
+     "DAO",
+     213
+    ],
+    [
+     "UnhandledException",
+     201
+    ],
+    [
+     "UnhandledException",
+     213
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     201
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     213
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     201
+    ],
+    [
+     "Reentrancy",
+     289
+    ],
+    [
+     "Unchecked Low Level Call",
+     201
+    ],
+    [
+     "Unchecked Low Level Call",
+     213
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "PoCGame"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     12
+    ],
+    [
+     "Unchecked CALL return value",
+     12
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     12
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     12
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     12
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     12
+    ],
+    [
+     "Unchecked Low Level Call",
+     12
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Caller"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Unchecked CALL return value",
+     455
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     439
+    ],
+    [
+     "UnhandledException",
+     465
+    ],
+    [
+     "UnhandledException",
+     null
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     439
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     433
+    ],
+    [
+     "Reentrancy",
+     439
+    ],
+    [
+     "Reentrancy",
+     465
+    ],
+    [
+     "Unchecked Low Level Call",
+     439
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SafeMath",
+   "StandardToken",
+   "daoPOLSKAtokens"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     14
+    ],
+    [
+     "Unchecked CALL return value",
+     14
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     14
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     14
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     14
+    ],
+    [
+     "Unchecked Low Level Call",
+     14
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "demo"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     44
+    ],
+    [
+     "Unchecked CALL return value",
+     44
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ],
+    [
+     "UnhandledException",
+     51
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Ownable",
+   "Token",
+   "TokenBank"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     44
+    ],
+    [
+     "Unchecked CALL return value",
+     44
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ],
+    [
+     "UnhandledException",
+     7
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Ownable",
+   "Token",
+   "TokenBank"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Unchecked CALL return value",
+     29
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     29
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     29
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     20
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     38
+    ],
+    [
+     "Unchecked Low Level Call",
+     29
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "MultiplicatorX4"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     27
+    ],
+    [
+     "Message call to external contract",
+     46
+    ],
+    [
+     "Unchecked CALL return value",
+     46
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     45
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     45
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     45
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     27
+    ],
+    [
+     "Reentrancy",
+     36
+    ],
+    [
+     "Reentrancy",
+     45
+    ],
+    [
+     "Unchecked Low Level Call",
+     45
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "WhaleGiveaway2"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     16
+    ],
+    [
+     "Unchecked CALL return value",
+     16
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     16
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     16
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     16
+    ],
+    [
+     "Unchecked Low Level Call",
+     16
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "airdrop"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     19
+    ],
+    [
+     "Unchecked CALL return value",
+     19
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     19
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     19
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     19
+    ],
+    [
+     "Unchecked Low Level Call",
+     19
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EBU"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     17
+    ],
+    [
+     "Unchecked CALL return value",
+     17
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     17
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     17
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     17
+    ],
+    [
+     "Unchecked Low Level Call",
+     17
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "airPort"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x524960d55174d912768678d8c606b4d50b79d7b1.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     21
+    ],
+    [
+     "Message call to external contract",
+     22
+    ],
+    [
+     "Unchecked CALL return value",
+     21
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     21
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     21
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     22
+    ],
+    [
+     "Unchecked Low Level Call",
+     21
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Centra4"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     19
+    ],
+    [
+     "Message call to external contract",
+     27
+    ],
+    [
+     "Unchecked CALL return value",
+     27
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     27
+    ],
+    [
+     "UnhandledException",
+     null
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     27
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     27
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     19
+    ],
+    [
+     "Reentrancy",
+     22
+    ],
+    [
+     "Reentrancy",
+     27
+    ],
+    [
+     "Unchecked Low Level Call",
+     27
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EtherGet"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Unchecked CALL return value",
+     29
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     29
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     29
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     20
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Reentrancy",
+     38
+    ],
+    [
+     "Unchecked Low Level Call",
+     29
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "MultiplicatorX3"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     33
+    ],
+    [
+     "Unchecked CALL return value",
+     33
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     33
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     33
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     28
+    ],
+    [
+     "Reentrancy",
+     33
+    ],
+    [
+     "Unchecked Low Level Call",
+     33
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SimpleWallet"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     44
+    ],
+    [
+     "Message call to external contract",
+     97
+    ],
+    [
+     "Unchecked CALL return value",
+     44
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     94
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     94
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     94
+    ],
+    [
+     "UnhandledException",
+     44
+    ],
+    [
+     "UnhandledException",
+     51
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     94
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Reentrancy",
+     94
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Ownable",
+   "Token",
+   "TokenBank"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     1245
+    ],
+    [
+     "State change after external call",
+     1269
+    ],
+    [
+     "Unchecked CALL return value",
+     1536
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     1237
+    ],
+    [
+     "DAOConstantGas",
+     1307
+    ],
+    [
+     "DAOConstantGas",
+     null
+    ],
+    [
+     "UnhandledException",
+     1214
+    ],
+    [
+     "UnhandledException",
+     1235
+    ],
+    [
+     "UnhandledException",
+     1488
+    ],
+    [
+     "UnhandledException",
+     1496
+    ],
+    [
+     "UnhandledException",
+     1591
+    ],
+    [
+     "UnhandledException",
+     1746
+    ],
+    [
+     "UnhandledException",
+     1874
+    ],
+    [
+     "UnhandledException",
+     null
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     1152
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     1205
+    ],
+    [
+     "Reentrancy",
+     1214
+    ],
+    [
+     "Reentrancy",
+     1223
+    ],
+    [
+     "Reentrancy",
+     1496
+    ],
+    [
+     "Reentrancy",
+     2058
+    ],
+    [
+     "Reentrancy",
+     2199
+    ],
+    [
+     "Reentrancy",
+     819
+    ],
+    [
+     "Unchecked Low Level Call",
+     1496
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ClockAuction",
+   "ClockAuctionBase",
+   "ERC721Metadata",
+   "Ownable",
+   "PandaAccessControl",
+   "PandaAuction",
+   "PandaBase"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     17
+    ],
+    [
+     "Message call to external contract",
+     29
+    ],
+    [
+     "Unchecked CALL return value",
+     29
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     29
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     29
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     29
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     17
+    ],
+    [
+     "Reentrancy",
+     23
+    ],
+    [
+     "Reentrancy",
+     29
+    ],
+    [
+     "Unchecked Low Level Call",
+     29
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "HomeyJar"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     27
+    ],
+    [
+     "Message call to external contract",
+     46
+    ],
+    [
+     "Unchecked CALL return value",
+     46
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     45
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     45
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     45
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     27
+    ],
+    [
+     "Reentrancy",
+     36
+    ],
+    [
+     "Reentrancy",
+     45
+    ],
+    [
+     "Unchecked Low Level Call",
+     45
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "WhaleGiveaway1"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     26
+    ],
+    [
+     "Message call to external contract",
+     45
+    ],
+    [
+     "Unchecked CALL return value",
+     45
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     26
+    ],
+    [
+     "Reentrancy",
+     35
+    ],
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "WhaleGiveaway1"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     204
+    ],
+    [
+     "Message call to external contract",
+     219
+    ],
+    [
+     "Message call to external contract",
+     294
+    ],
+    [
+     "State change after external call",
+     208
+    ],
+    [
+     "State change after external call",
+     224
+    ],
+    [
+     "Unchecked CALL return value",
+     204
+    ],
+    [
+     "Unchecked CALL return value",
+     219
+    ],
+    [
+     "Use of tx.origin",
+     32
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "DAO",
+     198
+    ],
+    [
+     "DAO",
+     210
+    ],
+    [
+     "UnhandledException",
+     198
+    ],
+    [
+     "UnhandledException",
+     210
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     198
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     210
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     198
+    ],
+    [
+     "Reentrancy",
+     286
+    ],
+    [
+     "Unchecked Low Level Call",
+     198
+    ],
+    [
+     "Unchecked Low Level Call",
+     210
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "PoCGame"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     26
+    ],
+    [
+     "Message call to external contract",
+     45
+    ],
+    [
+     "Unchecked CALL return value",
+     45
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     26
+    ],
+    [
+     "Reentrancy",
+     35
+    ],
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Pie"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     60
+    ],
+    [
+     "Unchecked CALL return value",
+     60
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     56
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     56
+    ],
+    [
+     "UnhandledException",
+     65
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     56
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     56
+    ],
+    [
+     "Unchecked Low Level Call",
+     56
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Owned",
+   "WedIndex"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     110
+    ],
+    [
+     "Message call to external contract",
+     121
+    ],
+    [
+     "Message call to external contract",
+     215
+    ],
+    [
+     "Message call to external contract",
+     96
+    ],
+    [
+     "State change after external call",
+     115
+    ],
+    [
+     "State change after external call",
+     125
+    ],
+    [
+     "State change after external call",
+     218
+    ],
+    [
+     "Unchecked CALL return value",
+     167
+    ],
+    [
+     "Unchecked CALL return value",
+     180
+    ],
+    [
+     "Unchecked CALL return value",
+     184
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     94
+    ]
+   ],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     94
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     107
+    ],
+    [
+     "DAO",
+     118
+    ],
+    [
+     "DAO",
+     211
+    ],
+    [
+     "DAOConstantGas",
+     162
+    ],
+    [
+     "DAOConstantGas",
+     175
+    ],
+    [
+     "DAOConstantGas",
+     180
+    ],
+    [
+     "UnhandledException",
+     162
+    ],
+    [
+     "UnhandledException",
+     175
+    ],
+    [
+     "UnhandledException",
+     180
+    ],
+    [
+     "UnhandledException",
+     192
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     107
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     118
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     180
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     211
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     94
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     192
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     162
+    ],
+    [
+     "Reentrancy",
+     94
+    ],
+    [
+     "Unchecked Low Level Call",
+     162
+    ],
+    [
+     "Unchecked Low Level Call",
+     175
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "TownCrier"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     44
+    ],
+    [
+     "Unchecked CALL return value",
+     44
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ],
+    [
+     "UnhandledException",
+     7
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Ownable",
+   "Token",
+   "TokenBank"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     60
+    ],
+    [
+     "Unchecked CALL return value",
+     60
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     55
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     55
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     55
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     55
+    ],
+    [
+     "Unchecked Low Level Call",
+     55
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Owned"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     48
+    ],
+    [
+     "Unchecked CALL return value",
+     57
+    ],
+    [
+     "Unchecked CALL return value",
+     69
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     54
+    ],
+    [
+     "UnhandledException",
+     65
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     54
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     65
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     65
+    ],
+    [
+     "Unchecked Low Level Call",
+     54
+    ],
+    [
+     "Unchecked Low Level Call",
+     65
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Delta"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xa1fceeff3acc57d257b917e30c4df661401d6431.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     31
+    ],
+    [
+     "Unchecked CALL return value",
+     31
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     31
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     31
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     31
+    ],
+    [
+     "Unchecked Low Level Call",
+     31
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "AirDropContract"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     16
+    ],
+    [
+     "Unchecked CALL return value",
+     16
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     16
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     16
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     16
+    ],
+    [
+     "Unchecked Low Level Call",
+     16
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "EBU"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     71
+    ],
+    [
+     "Message call to external contract",
+     73
+    ],
+    [
+     "Message call to external contract",
+     75
+    ],
+    [
+     "Message call to external contract",
+     78
+    ],
+    [
+     "Unchecked CALL return value",
+     71
+    ],
+    [
+     "Unchecked CALL return value",
+     73
+    ],
+    [
+     "Unchecked CALL return value",
+     75
+    ],
+    [
+     "Unchecked CALL return value",
+     78
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     71
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     69
+    ],
+    [
+     "UnhandledException",
+     71
+    ],
+    [
+     "UnhandledException",
+     73
+    ],
+    [
+     "UnhandledException",
+     75
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     102
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     69
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     71
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     73
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     75
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     69
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     71
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     73
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     75
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     102
+    ],
+    [
+     "Reentrancy",
+     109
+    ],
+    [
+     "Reentrancy",
+     37
+    ],
+    [
+     "Reentrancy",
+     69
+    ],
+    [
+     "Reentrancy",
+     71
+    ],
+    [
+     "Reentrancy",
+     73
+    ],
+    [
+     "Reentrancy",
+     75
+    ],
+    [
+     "Unchecked Low Level Call",
+     102
+    ],
+    [
+     "Unchecked Low Level Call",
+     69
+    ],
+    [
+     "Unchecked Low Level Call",
+     71
+    ],
+    [
+     "Unchecked Low Level Call",
+     73
+    ],
+    [
+     "Unchecked Low Level Call",
+     75
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Puppet",
+   "SafeMath",
+   "Splitter"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     14
+    ],
+    [
+     "Unchecked CALL return value",
+     14
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     14
+    ],
+    [
+     "UnhandledException",
+     null
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     14
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     14
+    ],
+    [
+     "Reentrancy",
+     39
+    ],
+    [
+     "Unchecked Low Level Call",
+     14
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "DepositProxy",
+   "Proxy"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     33
+    ],
+    [
+     "Unchecked CALL return value",
+     33
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     33
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     33
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     33
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     33
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     28
+    ],
+    [
+     "Reentrancy",
+     33
+    ],
+    [
+     "Unchecked Low Level Call",
+     33
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SimpleWallet"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     139
+    ],
+    [
+     "Message call to external contract",
+     103
+    ],
+    [
+     "Message call to external contract",
+     109
+    ],
+    [
+     "Message call to external contract",
+     139
+    ],
+    [
+     "Unchecked CALL return value",
+     103
+    ],
+    [
+     "Unchecked CALL return value",
+     109
+    ],
+    [
+     "Unchecked CALL return value",
+     139
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     133
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     100
+    ],
+    [
+     "UnhandledException",
+     106
+    ],
+    [
+     "UnhandledException",
+     133
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     114
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     100
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     106
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     133
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     100
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     106
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     133
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     100
+    ],
+    [
+     "Reentrancy",
+     106
+    ],
+    [
+     "Reentrancy",
+     133
+    ],
+    [
+     "Reentrancy",
+     137
+    ],
+    [
+     "Reentrancy",
+     81
+    ],
+    [
+     "Unchecked Low Level Call",
+     100
+    ],
+    [
+     "Unchecked Low Level Call",
+     106
+    ],
+    [
+     "Unchecked Low Level Call",
+     133
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "DrainMe"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     25
+    ],
+    [
+     "Message call to external contract",
+     25
+    ],
+    [
+     "State change after external call",
+     26
+    ],
+    [
+     "Unchecked CALL return value",
+     25
+    ]
+   ],
+   "oyente": [
+    [
+     "Re-Entrancy Vulnerability.",
+     25
+    ]
+   ],
+   "securify": [
+    [
+     "DAO",
+     25
+    ],
+    [
+     "UnhandledException",
+     25
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     25
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     25
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     25
+    ],
+    [
+     "Unchecked Low Level Call",
+     25
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "keepMyEther"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     14
+    ],
+    [
+     "Unchecked CALL return value",
+     14
+    ],
+    [
+     "Use of tx.origin",
+     26
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     12
+    ],
+    [
+     "UnhandledException",
+     14
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     14
+    ]
+   ],
+   "manticore": [
+    [
+     "Warning ORIGIN instruction used",
+     26
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     14
+    ],
+    [
+     "Reentrancy",
+     39
+    ],
+    [
+     "Unchecked Low Level Call",
+     14
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Proxy",
+   "VaultProxy"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     14
+    ],
+    [
+     "Unchecked CALL return value",
+     14
+    ],
+    [
+     "Use of tx.origin",
+     26
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     12
+    ],
+    [
+     "UnhandledException",
+     14
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     14
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     14
+    ],
+    [
+     "Reentrancy",
+     39
+    ],
+    [
+     "Unchecked Low Level Call",
+     14
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Proxy",
+   "VaultProxy"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     26
+    ],
+    [
+     "Message call to external contract",
+     45
+    ],
+    [
+     "Unchecked CALL return value",
+     45
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     26
+    ],
+    [
+     "Reentrancy",
+     35
+    ],
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Pie"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     16
+    ],
+    [
+     "Unchecked CALL return value",
+     16
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     16
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     16
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     16
+    ],
+    [
+     "Unchecked Low Level Call",
+     16
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "demo"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     21
+    ],
+    [
+     "Message call to external contract",
+     39
+    ],
+    [
+     "Unchecked CALL return value",
+     39
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     39
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     39
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     39
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     21
+    ],
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     39
+    ],
+    [
+     "Unchecked Low Level Call",
+     39
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "FreeEth"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Unchecked CALL return value",
+     145
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "DAO",
+     150
+    ],
+    [
+     "DAOConstantGas",
+     302
+    ],
+    [
+     "DAOConstantGas",
+     313
+    ],
+    [
+     "DAOConstantGas",
+     324
+    ],
+    [
+     "UnhandledException",
+     150
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     150
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     235
+    ]
+   ],
+   "manticore": [],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     142
+    ],
+    [
+     "Reentrancy",
+     313
+    ],
+    [
+     "Reentrancy",
+     324
+    ],
+    [
+     "Reentrancy",
+     369
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "FiftyFlip"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     26
+    ],
+    [
+     "Message call to external contract",
+     45
+    ],
+    [
+     "Unchecked CALL return value",
+     45
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     26
+    ],
+    [
+     "Reentrancy",
+     35
+    ],
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Honey"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     21
+    ],
+    [
+     "Message call to external contract",
+     39
+    ],
+    [
+     "Unchecked CALL return value",
+     39
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     39
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     39
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     39
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     21
+    ],
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     39
+    ],
+    [
+     "Unchecked Low Level Call",
+     39
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Freebie"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     17
+    ],
+    [
+     "Unchecked CALL return value",
+     17
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     17
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     17
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     17
+    ],
+    [
+     "Unchecked Low Level Call",
+     17
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "airDrop"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     30
+    ],
+    [
+     "Message call to external contract",
+     98
+    ],
+    [
+     "State change after external call",
+     114
+    ],
+    [
+     "Unchecked CALL return value",
+     30
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     30
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     30
+    ],
+    [
+     "UnhandledException",
+     51
+    ],
+    [
+     "UnhandledException",
+     null
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     73
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     30
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     30
+    ],
+    [
+     "Reentrancy",
+     96
+    ],
+    [
+     "Unchecked Low Level Call",
+     30
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Owned",
+   "TokenSender"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     18
+    ],
+    [
+     "Unchecked CALL return value",
+     18
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "UnhandledException",
+     18
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     18
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     18
+    ],
+    [
+     "Unchecked Low Level Call",
+     18
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "RealOldFuckMaker"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xf29ebe930a539a60279ace72c707cba851a57707.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     16
+    ],
+    [
+     "Unchecked CALL return value",
+     16
+    ]
+   ],
+   "oyente": [],
+   "securify": [
+    [
+     "UnhandledException",
+     16
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     16
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     16
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     17
+    ],
+    [
+     "Unchecked Low Level Call",
+     16
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "B"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     26
+    ],
+    [
+     "Message call to external contract",
+     45
+    ],
+    [
+     "Unchecked CALL return value",
+     45
+    ]
+   ],
+   "oyente": [],
+   "osiris": [
+    [
+     "reentrancy_bug",
+     44
+    ]
+   ],
+   "securify": [
+    [
+     "UnhandledException",
+     44
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     44
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     26
+    ],
+    [
+     "Reentrancy",
+     35
+    ],
+    [
+     "Reentrancy",
+     44
+    ],
+    [
+     "Unchecked Low Level Call",
+     44
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "WhaleGiveaway2"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/etherpot_lotto.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Unchecked CALL return value",
+     141
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+     149
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     109
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     141
+    ],
+    [
+     "Unchecked Low Level Call",
+     141
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Lotto"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/king_of_the_ether_throne.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Unchecked CALL return value",
+     110
+    ],
+    [
+     "Unchecked CALL return value",
+     118
+    ],
+    [
+     "Unchecked CALL return value",
+     132
+    ],
+    [
+     "Unchecked CALL return value",
+     174
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     132
+    ],
+    [
+     "UnhandledException",
+     110
+    ],
+    [
+     "UnhandledException",
+     118
+    ],
+    [
+     "UnhandledException",
+     132
+    ],
+    [
+     "UnhandledException",
+     174
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     174
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     110
+    ],
+    [
+     "Reentrancy",
+     118
+    ],
+    [
+     "Reentrancy",
+     132
+    ],
+    [
+     "Reentrancy",
+     174
+    ],
+    [
+     "Unchecked Low Level Call",
+     110
+    ],
+    [
+     "Unchecked Low Level Call",
+     174
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "KingOfTheEtherThrone"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/lotto.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Ether send",
+     20
+    ],
+    [
+     "Ether send",
+     27
+    ],
+    [
+     "Unchecked CALL return value",
+     20
+    ],
+    [
+     "Unchecked CALL return value",
+     27
+    ]
+   ],
+   "oyente": [],
+   "osiris": [],
+   "securify": [
+    [
+     "DAOConstantGas",
+     20
+    ],
+    [
+     "UnhandledException",
+     20
+    ],
+    [
+     "UnhandledException",
+     27
+    ]
+   ],
+   "smartcheck": [
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     20
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     27
+    ]
+   ],
+   "manticore": [
+    [
+     "Returned value at CALL instruction is not used",
+     20
+    ],
+    [
+     "Returned value at CALL instruction is not used",
+     27
+    ]
+   ],
+   "maian": [
+    [
+     "is_prodigal_vulnerable",
+     null
+    ]
+   ],
+   "conkas": [
+    [
+     "Reentrancy",
+     20
+    ],
+    [
+     "Reentrancy",
+     27
+    ],
+    [
+     "Unchecked Low Level Call",
+     20
+    ],
+    [
+     "Unchecked Low Level Call",
+     27
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "Lotto"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/mishandled.sol": {
+  "tools": {
+   "conkas": [
+    [
+     "Unchecked Low Level Call",
+     14
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "SendBack"
+  ]
+ },
+ "dataset/unchecked_low_level_calls/unchecked_return_value.sol": {
+  "tools": {
+   "mythril": [
+    [
+     "Message call to external contract",
+     12
+    ],
+    [
+     "Message call to external contract",
+     17
+    ],
+    [
+     "Unchecked CALL return value",
+     17
+    ]
+   ],
+   "oyente": [],
+   "smartcheck": [
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     12
+    ],
+    [
+     "SOLIDITY_CALL_WITHOUT_DATA",
+     17
+    ],
+    [
+     "SOLIDITY_UNCHECKED_CALL",
+     17
+    ]
+   ],
+   "maian": [],
+   "conkas": [
+    [
+     "Reentrancy",
+     12
+    ],
+    [
+     "Reentrancy",
+     17
+    ],
+    [
+     "Unchecked Low Level Call",
+     17
+    ]
+   ]
+  },
+  "skipped": {},
+  "conkas_contracts": [
+   "ReturnValue"
+  ]
+ }
+}

@@ -17,9 +17,14 @@ KEEP_PREFIXES = (
     "scripts/",
     "configs/",
     "data/sft/",
+    "data/retrain/",
     "notebooks/",
 )
 KEEP_FILES = {
+    "data/labels/holdout_sources.json",
+    "data/labels/labels_v1.jsonl",
+    "data/labels/labels_v2.jsonl",
+    "data/labels/v2/lock.json",
     "pyproject.toml",
     "requirements-train.txt",
     "README.md",

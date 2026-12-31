@@ -1,0 +1,343 @@
+{"n": 0, "label": "drop", "conf": "high", "reason": "Lệnh push ở dòng 22 chỉ là thao tác thêm phần tử thông thường, không kiểm soát tùy ý độ dài mảng."}
+{"n": 1, "label": "keep", "conf": "high", "reason": "Hàm withdraw ở dòng 26 không có kiểm soát truy cập cho phép người gọi bất kỳ rút ETH ở dòng 32."}
+{"n": 2, "label": "drop", "conf": "high", "reason": "Giá trị trả về của delegatecall đã được kiểm tra bằng require ở dòng 38 nên theo tiêu chí C phải drop."}
+{"n": 3, "label": "drop", "conf": "high", "reason": "Giá trị trả về của delegatecall đã được kiểm tra bằng require ở dòng 31 nên theo tiêu chí C phải drop."}
+{"n": 4, "label": "keep", "conf": "high", "reason": "Người dùng kiểm soát tham số key cho phép gán trực tiếp độ dài mảng map ở dòng 17."}
+{"n": 5, "label": "keep", "conf": "high", "reason": "Hàm sendTo gửi ETH tới địa chỉ tùy ý ở dòng 21 và chỉ được bảo vệ bởi tx.origin không an toàn ở dòng 20."}
+{"n": 6, "label": "keep", "conf": "high", "reason": "Hợp đồng sử dụng tx.origin để kiểm tra quyền sở hữu tại dòng 20."}
+{"n": 7, "label": "drop", "conf": "high", "reason": "Trạng thái m_pending đã được giải quyết trước khi gọi ở dòng 279 và việc xóa m_txs ở dòng 284 không thể bị khai thác reentrancy."}
+{"n": 8, "label": "keep", "conf": "high", "reason": "Hàm initWallet ở dòng 223 thiếu kiểm soát truy cập cho phép bất kỳ ai trở thành chủ sở hữu và gọi kill ở dòng 229 để tự hủy hợp đồng."}
+{"n": 9, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi delegatecall ở dòng 437 hoàn toàn bị bỏ qua và không được kiểm tra."}
+{"n": 10, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi external call ở dòng 279 chỉ có sự kiện MultiTransact được phát ra ở dòng 283."}
+{"n": 11, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi external call ở dòng 245 chỉ có sự kiện SingleTransact được phát ra ở dòng 248."}
+{"n": 12, "label": "drop", "conf": "high", "reason": "Hàm confirm được bảo vệ bởi modifier onlymanyowners nên callee không thể tái thâm nhập để trục lợi."}
+{"n": 13, "label": "keep", "conf": "high", "reason": "Hợp đồng chưa được khởi tạo cho phép bất kỳ ai gọi initWallet làm chủ sở hữu và tự hủy qua kill tại dòng 233-235."}
+{"n": 14, "label": "drop", "conf": "high", "reason": "Sau lời gọi external call tại dòng 249 chỉ có sự kiện SingleTransact được phát ra ở dòng 252."}
+{"n": 15, "label": "drop", "conf": "high", "reason": "Sau lời gọi external call tại dòng 285 chỉ có sự kiện MultiTransact được phát ra ở dòng 289."}
+{"n": 16, "label": "keep", "conf": "high", "reason": "Kiểm tra quyền bằng tx.origin ở dòng 20 có thể bị vượt qua để gửi toàn bộ ETH tới địa chỉ bất kỳ ở dòng 21."}
+{"n": 17, "label": "keep", "conf": "high", "reason": "tx.origin được sử dụng để xác thực quyền hạn tại dòng 20."}
+{"n": 18, "label": "drop", "conf": "high", "reason": "controlled-delegatecall có kết quả được kiểm tra bằng require ở dòng 19 nên rơi vào trường hợp drop theo tiêu chí SWC-104."}
+{"n": 19, "label": "drop", "conf": "high", "reason": "Lệnh participants.push tại dòng 61 chỉ là thao tác thêm phần tử thông thường chứ không kiểm soát trực tiếp độ dài mảng."}
+{"n": 20, "label": "keep", "conf": "high", "reason": "Giá trị trả về của creator.send tại dòng 85 không được kiểm tra."}
+{"n": 21, "label": "keep", "conf": "high", "reason": "Giá trị trả về của creator.send tại dòng 103 không được kiểm tra."}
+{"n": 22, "label": "keep", "conf": "high", "reason": "Giá trị trả về của creator.send tại dòng 95 bị bỏ qua và không được kiểm tra."}
+{"n": 23, "label": "keep", "conf": "high", "reason": "Giá trị trả về của participants[payoutOrder].etherAddress.send tại dòng 74 bị bỏ qua."}
+{"n": 24, "label": "drop", "conf": "high", "reason": "Các lệnh send tại dòng 85 và 95 chỉ chuyển 2300 gas nên không đủ gas để thực hiện reentrancy."}
+{"n": 25, "label": "drop", "conf": "high", "reason": "Lệnh creator.send tại dòng 85 chỉ chuyển 2300 gas nên không thể thực hiện reentrancy."}
+{"n": 26, "label": "drop", "conf": "high", "reason": "Lệnh creator.send tại dòng 103 bị giới hạn 2300 gas nên không đủ điều kiện reentrancy."}
+{"n": 27, "label": "drop", "conf": "high", "reason": "Lệnh send tại dòng 74 bị giới hạn 2300 gas nên không thể re-enter."}
+{"n": 28, "label": "keep", "conf": "high", "reason": "Hàm sudicideAnyone không có kiểm soát truy cập cho phép bất kỳ ai kích hoạt selfdestruct ở dòng 13."}
+{"n": 29, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 30 chỉ cung cấp 2300 gas nên không thể xảy ra reentrancy."}
+{"n": 30, "label": "drop", "conf": "high", "reason": "Dòng 30 chỉ sử dụng transfer với giới hạn 2300 gas nên không thể thực hiện reentrancy."}
+{"n": 31, "label": "drop", "conf": "high", "reason": "Hàm sử dụng transfer tại dòng 31 chỉ chuyển tiếp 2300 gas nên không đủ gas để reentrancy."}
+{"n": 32, "label": "drop", "conf": "high", "reason": "Phương thức push ở dòng 135 chỉ thêm phần tử thông thường chứ không kiểm soát độ dài mảng tùy ý."}
+{"n": 33, "label": "drop", "conf": "high", "reason": "Phương thức push ở dòng 149 chỉ thêm phần tử thông thường vào mảng."}
+{"n": 34, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 236 chỉ cấp 2300 gas nên không thể thực hiện reentrancy."}
+{"n": 35, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 223 chỉ cấp 2300 gas nên không thể thực hiện reentrancy."}
+{"n": 36, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 240 chỉ cấp 2300 gas nên không thể thực hiện reentrancy."}
+{"n": 37, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 170 chỉ giới hạn trong 2300 gas nên không thể reentrancy."}
+{"n": 38, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 183 và 186 chỉ cấp 2300 gas nên không thể reentrancy."}
+{"n": 39, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 150 chỉ cấp 2300 gas, ngăn chặn khả năng reentrancy."}
+{"n": 40, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 26 là trả thưởng hợp lệ theo luật chơi của game khi đoán đúng đáp án."}
+{"n": 41, "label": "drop", "conf": "high", "reason": "bets.push là thao tác push thông thường chứ không trực tiếp gán độ dài mảng tại dòng 42."}
+{"n": 42, "label": "drop", "conf": "high", "reason": "Thao tác unpaidEntries.push tại dòng 89 chỉ là thêm phần tử thông thường vào mảng."}
+{"n": 43, "label": "drop", "conf": "high", "reason": "Thao tác entries.push tại dòng 87 chỉ là thêm phần tử thông thường vào mảng."}
+{"n": 44, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh owner.send tại dòng 119 không được kiểm tra."}
+{"n": 45, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh theEntry.entryAddress.send tại dòng 102 không được kiểm tra."}
+{"n": 46, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh msg.sender.send tại dòng 60 không được kiểm tra."}
+{"n": 47, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh msg.sender.send tại dòng 74 không được kiểm tra."}
+{"n": 48, "label": "drop", "conf": "high", "reason": "Các lời gọi ở dòng 74 và 102 sử dụng send bị giới hạn 2300 gas nên không thể reentrancy."}
+{"n": 49, "label": "drop", "conf": "high", "reason": "Lời gọi ở dòng 74 sử dụng send bị giới hạn 2300 gas nên không thể tái thâm nhập."}
+{"n": 50, "label": "drop", "conf": "high", "reason": "Lệnh push ở dòng 346 chỉ tăng kích thước mảng bình thường chứ không gán giá trị tùy ý vào length."}
+{"n": 51, "label": "drop", "conf": "high", "reason": "Lệnh push ở dòng 187 trong constructor là thao tác tăng mảng thông thường, không phải lỗ hổng mảng."}
+{"n": 52, "label": "drop", "conf": "high", "reason": "Lệnh push ở dòng 186 trong constructor là thao tác tăng mảng thông thường, không phải lỗ hổng mảng."}
+{"n": 53, "label": "drop", "conf": "high", "reason": "Lệnh gọi ở dòng 372 sử dụng transfer chỉ chuyển tiếp 2300 gas nên không thể tái vào."}
+{"n": 54, "label": "drop", "conf": "high", "reason": "Lệnh gọi ở dòng 407 sử dụng transfer chỉ giới hạn 2300 gas nên không thể khai thác reentrancy."}
+{"n": 55, "label": "drop", "conf": "high", "reason": "Lệnh gọi ở dòng 322 chỉ sử dụng transfer với 2300 gas không đủ để thực hiện reentrancy."}
+{"n": 56, "label": "drop", "conf": "high", "reason": "Lệnh gọi trong won() và pay() chỉ dùng transfer chuyển tiếp 2300 gas nên không thể reentrancy."}
+{"n": 57, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 23 chỉ chuyển tiếp tối đa 2300 gas không đủ để thực hiện tái nhập."}
+{"n": 58, "label": "drop", "conf": "high", "reason": "Thao tác push ở dòng 24 chỉ là thêm phần tử thông thường, không kiểm soát trực tiếp độ dài mảng."}
+{"n": 59, "label": "drop", "conf": "high", "reason": "Hàm chỉ sử dụng push thông thường tại dòng 59 chứ không trực tiếp gán length của mảng."}
+{"n": 60, "label": "drop", "conf": "high", "reason": "Hàm chỉ sử dụng push thông thường tại dòng 58 chứ không trực tiếp gán length của mảng."}
+{"n": 61, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 75 không được kiểm tra."}
+{"n": 62, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 39 không được kiểm tra."}
+{"n": 63, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 62 không được kiểm tra."}
+{"n": 64, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 37 không được kiểm tra."}
+{"n": 65, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 82 không được kiểm tra."}
+{"n": 66, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 70 không được kiểm tra."}
+{"n": 67, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 40 không được kiểm tra."}
+{"n": 68, "label": "drop", "conf": "high", "reason": "Lệnh send tại dòng 62 chỉ chuyển tiếp tối đa 2300 gas nên không thể thực hiện reentrancy."}
+{"n": 69, "label": "drop", "conf": "high", "reason": "Các lệnh send tại dòng 62 và 70 chỉ chuyển tiếp 2300 gas nên không thể reentrancy."}
+{"n": 70, "label": "drop", "conf": "high", "reason": "Các cuộc gọi external qua send tại dòng 62, 70 và 75 chỉ cấp 2300 gas không đủ để tái vào."}
+{"n": 71, "label": "drop", "conf": "high", "reason": "Các lệnh send tại dòng 37, 39 và 40 bị giới hạn 2300 gas nên không thể xảy ra reentrancy."}
+{"n": 72, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 23 chỉ chuyển 2300 gas nên không thể khai thác reentrancy."}
+{"n": 73, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 31 chỉ chuyển 2300 gas nên không thể khai thác reentrancy."}
+{"n": 74, "label": "drop", "conf": "high", "reason": "Lệnh chuyển tiền tại dòng 18 là phần thưởng hợp lệ theo luật chơi khi cung cấp đúng preimage của hash."}
+{"n": 75, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 38 và 41 là trả thưởng theo luật chơi của hợp đồng chứ không phải gửi tiền tùy ý."}
+{"n": 76, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 38 và 41 chỉ chuyển tiếp 2300 gas nên không thể khai thác reentrancy."}
+{"n": 77, "label": "drop", "conf": "high", "reason": "Thao tác push tại dòng 43 chỉ là thao tác thêm phần tử thông thường vào mảng."}
+{"n": 78, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 47 bị giới hạn 2300 gas nên không thể thực hiện tái vào."}
+{"n": 79, "label": "drop", "conf": "high", "reason": "Chỉ sử dụng transfer với 2300 gas ở dòng 60 và biến winner đã được cập nhật trước đó ở dòng 54."}
+{"n": 80, "label": "drop", "conf": "high", "reason": "Dòng 94 chỉ thực hiện thao tác push thông thường vào mảng thay vì cho phép thao túng trực tiếp độ dài mảng."}
+{"n": 81, "label": "keep", "conf": "high", "reason": "Hàm Collect thực hiện gọi external call ở dòng 54 trước khi cập nhật số dư tại dòng 56 mà không có cơ chế chống reentrancy."}
+{"n": 82, "label": "drop", "conf": "high", "reason": "Lệnh History.push tại dòng 72 chỉ thêm phần tử bình thường, không thao túng độ dài mảng tùy ý."}
+{"n": 83, "label": "keep", "conf": "high", "reason": "msg.sender có thể re-enter hàm CashOut trước khi balances được cập nhật tại dòng 40 để rút cạn tiền."}
+{"n": 84, "label": "drop", "conf": "high", "reason": "Dòng 95 chỉ là thao tác push thông thường vào mảng động chứ không gán trực tiếp độ dài mảng."}
+{"n": 85, "label": "keep", "conf": "high", "reason": "Lệnh call.value ở dòng 55 chuyển tiền cho msg.sender trước khi cập nhật balances ở dòng 57 và không có guard."}
+{"n": 86, "label": "drop", "conf": "high", "reason": "Thao tác push thông thường tại dòng 94 không cho phép người dùng tùy ý kiểm soát độ dài mảng."}
+{"n": 87, "label": "keep", "conf": "high", "reason": "Lệnh gọi msg.sender.call.value tại dòng 54 xảy ra trước khi cập nhật balances tại dòng 56 mà không có guard."}
+{"n": 88, "label": "drop", "conf": "high", "reason": "Lệnh push thông thường ở dòng 94 không cho phép người dùng kiểm soát trực tiếp độ dài mảng."}
+{"n": 89, "label": "keep", "conf": "high", "reason": "Hàm gọi msg.sender.call.value ở dòng 54 trước khi trừ số dư balances ở dòng 56 mà không có reentrancy guard."}
+{"n": 90, "label": "keep", "conf": "high", "reason": "Lời gọi call.value ở dòng 94 chuyển toàn bộ gas trước khi biến trạng thái Holders được cập nhật ở dòng 96."}
+{"n": 91, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi call ở dòng 43 không được kiểm tra."}
+{"n": 92, "label": "drop", "conf": "high", "reason": "Dòng 83 chỉ là thao tác push thông thường chứ không phải ghi đè trực tiếp độ dài mảng."}
+{"n": 93, "label": "keep", "conf": "high", "reason": "Dòng 29 thực hiện call.value chuyển ether trước khi cập nhật số dư acc.balance tại dòng 31 mà không có guard."}
+{"n": 94, "label": "drop", "conf": "high", "reason": "Dòng 86 chỉ là thao tác push thông thường vào mảng, không thay đổi trực tiếp độ dài mảng."}
+{"n": 95, "label": "keep", "conf": "high", "reason": "Lệnh msg.sender.call.value ở dòng 52 chuyển tiền trước khi trừ balances ở dòng 54 mà không có reentrancy guard."}
+{"n": 96, "label": "drop", "conf": "high", "reason": "Thao tác History.push ở dòng 83 chỉ là thêm phần tử thông thường, không làm thay đổi độ dài mảng tùy ý."}
+{"n": 97, "label": "keep", "conf": "high", "reason": "Lời gọi call.value ở dòng 29 thực hiện trước khi cập nhật số dư acc.balance ở dòng 31 mà không có reentrancy guard."}
+{"n": 98, "label": "drop", "conf": "high", "reason": "Thao tác History.push ở dòng 75 là thao tác thêm phần tử thông thường, không kiểm soát tùy ý độ dài mảng."}
+{"n": 99, "label": "keep", "conf": "high", "reason": "msg.sender.call.value ở dòng 41 được gọi trước khi trừ balances ở dòng 43 mà không có cơ chế chống reentrancy."}
+{"n": 100, "label": "drop", "conf": "high", "reason": "Thao tác History.push tại dòng 83 chỉ là thêm phần tử thông thường, không kiểm soát tùy ý độ dài mảng."}
+{"n": 101, "label": "keep", "conf": "high", "reason": "Hàm Collect gửi ETH qua call tại dòng 29 trước khi trừ số dư acc.balance tại dòng 31."}
+{"n": 102, "label": "drop", "conf": "high", "reason": "Thao tác History.push ở dòng 78 là hàm push mảng thông thường không thể thao túng độ dài mảng."}
+{"n": 103, "label": "keep", "conf": "high", "reason": "Lệnh call.value ở dòng 44 chuyển quyền điều khiển trước khi trừ số dư balances ở dòng 46."}
+{"n": 104, "label": "drop", "conf": "high", "reason": "TransferLog là địa chỉ cố định do deployer chỉ định và biến lastBlock cập nhật sau ở dòng 33 là vô hại."}
+{"n": 105, "label": "drop", "conf": "high", "reason": "Thao tác push ở dòng 102 chỉ là thêm phần tử thông thường chứ không gán trực tiếp độ dài mảng."}
+{"n": 106, "label": "keep", "conf": "high", "reason": "Hàm gọi call.value tại dòng 63 trước khi trừ số dư acc.balance tại dòng 65 dẫn đến lỗ hổng reentrancy."}
+{"n": 107, "label": "drop", "conf": "high", "reason": "History.push là thao tác thêm phần tử thông thường chứ không gán tùy ý độ dài mảng tại dòng 93."}
+{"n": 108, "label": "keep", "conf": "high", "reason": "msg.sender.call.value chuyển toàn bộ gas tới người gọi và số dư balances chỉ được trừ sau đó tại dòng 54-56."}
+{"n": 109, "label": "drop", "conf": "high", "reason": "Lệnh History.push tại dòng 74 chỉ là phép push thông thường chứ không cho phép gán tùy ý độ dài mảng."}
+{"n": 110, "label": "keep", "conf": "high", "reason": "Hàm CashOut chuyển ETH qua call.value tại dòng 40 trước khi trừ số dư balances tại dòng 42 mà không có reentrancy guard."}
+{"n": 111, "label": "drop", "conf": "high", "reason": "Thao tác History.push ở dòng 72 chỉ là push mảng thông thường chứ không kiểm soát độ dài mảng."}
+{"n": 112, "label": "keep", "conf": "high", "reason": "Lệnh call.value ở dòng 38 chuyển toàn bộ gas trước khi trừ số dư balances ở dòng 40 mà không có guard."}
+{"n": 113, "label": "drop", "conf": "high", "reason": "Dòng 75 là thao tác push thông thường, không cho phép can thiệp trực tiếp độ dài mảng."}
+{"n": 114, "label": "keep", "conf": "high", "reason": "Lệnh call.value chuyển tiền ở dòng 41 trước khi cập nhật balances ở dòng 43 mà không có cơ chế chống reentrancy."}
+{"n": 115, "label": "drop", "conf": "high", "reason": "Dòng 102 chỉ là lệnh push phần tử vào mảng thông thường, không kiểm soát trực tiếp array length."}
+{"n": 116, "label": "keep", "conf": "high", "reason": "Dòng 63 gửi ETH cho msg.sender trước khi cập nhật acc.balance ở dòng 65 và thiếu cơ chế chống reentrancy."}
+{"n": 117, "label": "drop", "conf": "high", "reason": "Thao tác push ở dòng 83 chỉ tăng độ dài mảng bình thường chứ không gán giá trị độ dài mảng tùy ý."}
+{"n": 118, "label": "keep", "conf": "high", "reason": "Lời gọi call.value ở dòng 29 chuyển ETH trước khi cập nhật acc.balance ở dòng 31 và thiếu reentrancy guard."}
+{"n": 119, "label": "drop", "conf": "high", "reason": "Thao tác History.push ở dòng 83 chỉ là thêm phần tử thông thường chứ không cho phép người dùng kiểm soát độ dài mảng tùy ý."}
+{"n": 120, "label": "keep", "conf": "high", "reason": "Hàm Collect thực hiện gọi ngoài msg.sender.call.value ở dòng 29 trước khi trừ acc.balance ở dòng 31 mà không có reentrancy guard."}
+{"n": 121, "label": "keep", "conf": "high", "reason": "Hàm gọi call.value tại dòng 21 trước khi cập nhật userBalances tại dòng 22 cho phép tấn công reentrancy."}
+{"n": 122, "label": "keep", "conf": "high", "reason": "Lệnh gọi call.value tới msg.sender ở dòng 27 diễn ra trước khi trừ balances ở dòng 28 mà không có guard."}
+{"n": 123, "label": "keep", "conf": "high", "reason": "Lệnh gọi ngoài ở dòng 21 trong modifier xảy ra trước khi cập nhật tokenBalance ở dòng 16, cho phép reentrancy."}
+{"n": 124, "label": "keep", "conf": "high", "reason": "Lệnh call.value ở dòng 24 chuyển tiếp toàn bộ gas và balances bị trừ sau lệnh gọi ở dòng 27 mà không có guard."}
+{"n": 125, "label": "keep", "conf": "high", "reason": "Lệnh call.value tại dòng 18 thực hiện trước khi đặt credit về 0 tại dòng 20 gây lỗi tái vào."}
+{"n": 126, "label": "keep", "conf": "high", "reason": "Lời gọi call.value tại dòng 17 được thực hiện trước khi cập nhật userBalances tại dòng 19."}
+{"n": 127, "label": "keep", "conf": "high", "reason": "Lệnh msg.sender.call.value tại dòng 24 chuyển toàn bộ gas trước khi cập nhật userBalance tại dòng 27 mà không có reentrancy guard."}
+{"n": 128, "label": "keep", "conf": "high", "reason": "Lệnh gọi call.value tại dòng 19 xảy ra trước khi trừ credit tại dòng 20 và không có reentrancy guard."}
+{"n": 129, "label": "drop", "conf": "high", "reason": "consensusCloseChannel yêu cầu chữ ký hợp lệ của cả hai bên kênh trước khi gửi ETH về địa chỉ của họ ở dòng 534-535."}
+{"n": 130, "label": "keep", "conf": "high", "reason": "Gọi channel.token.transfer ở dòng 804-808 trước khi cập nhật channel.isOpen = false ở dòng 813 cho phép reentrancy để rút thêm tiền."}
+{"n": 131, "label": "keep", "conf": "high", "reason": "Gọi token.transfer ở dòng 430 trước khi xóa kênh delete Channels[_lcID] ở dòng 436 cho phép reentrancy gọi lại hàm để rút cạn ETH."}
+{"n": 132, "label": "drop", "conf": "high", "reason": "Hàm deposit chuyển token vào hợp đồng rồi mới ghi nhận số dư ở dòng 484, việc reentrancy không mang lại lợi thế cho kẻ tấn công."}
+{"n": 133, "label": "drop", "conf": "high", "reason": "Cập nhật erc20Balances ở dòng 474 sau khi nhận token qua transferFrom ở dòng 473 không gây ra rủi ro khai thác reentrancy."}
+{"n": 134, "label": "drop", "conf": "high", "reason": "Trạng thái partyAddresses[0] đã được gán trước lời gọi ở dòng 406 nên không thể reenter tạo lại kênh, cập nhật số dư ở dòng 407 là an toàn."}
+{"n": 135, "label": "drop", "conf": "high", "reason": "Việc cập nhật erc20Balances ở dòng 450 sau khi nạp token từ transferFrom ở dòng 449 không tạo ra lợi thế tấn công."}
+{"n": 136, "label": "drop", "conf": "high", "reason": "Biến numChannels bị giảm ở dòng 814 chỉ là biến đếm thống kê vô hại, không ảnh hưởng tới logic bảo mật."}
+{"n": 137, "label": "drop", "conf": "high", "reason": "Giảm numChannels ở dòng 543 chỉ là biến đếm trạng thái vô hại."}
+{"n": 138, "label": "drop", "conf": "high", "reason": "Tăng numChannels ở dòng 457 chỉ là biến đếm số lượng kênh, không tác động tới bảo mật."}
+{"n": 139, "label": "drop", "conf": "high", "reason": "Sự kiện DidLCOpen phát ra ở dòng 417 sau lệnh gọi token không làm thay đổi trạng thái hợp đồng."}
+{"n": 140, "label": "drop", "conf": "high", "reason": "Sự kiện DidLCJoin phát ra ở dòng 459 sau lệnh gọi token không gây rủi ro bảo mật."}
+{"n": 141, "label": "drop", "conf": "high", "reason": "Sự kiện DidLCClose phát ra ở dòng 816 sau các lời gọi chuyển tiền chỉ ghi log mà không thay đổi trạng thái."}
+{"n": 142, "label": "drop", "conf": "high", "reason": "Sự kiện DidLCClose được emit ở dòng 545 sau các lời gọi bên ngoài chỉ ghi nhận nhật ký."}
+{"n": 143, "label": "drop", "conf": "high", "reason": "Phát ra sự kiện DidLCClose ở dòng 433 sau lời gọi transfer không gây ra rủi ro reentrancy."}
+{"n": 144, "label": "drop", "conf": "high", "reason": "Sự kiện DidLCDeposit phát ra ở dòng 491 sau lời gọi transferFrom chỉ ghi log sự kiện."}
+{"n": 145, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 534-535 giới hạn 2300 gas và biến thay đổi sau đó chỉ là numChannels vô hại."}
+{"n": 146, "label": "drop", "conf": "high", "reason": "Lệnh transfer ETH ở dòng 798-799 bị giới hạn 2300 gas nên không đủ gas để reenter."}
+{"n": 147, "label": "drop", "conf": "high", "reason": "Lệnh transfer ETH ở dòng 426 chỉ cung cấp 2300 gas nên không thể thực hiện reentrancy qua call này."}
+{"n": 148, "label": "drop", "conf": "high", "reason": "Tiền được gửi tới địa chỉ bank cố định và trả thưởng theo đúng quy tắc trò chơi ở các dòng 49 và 52."}
+{"n": 149, "label": "drop", "conf": "high", "reason": "Hàm chỉ sử dụng transfer với giới hạn 2300 gas ở dòng 49 và 52 nên không thể reentrancy."}
+{"n": 150, "label": "drop", "conf": "high", "reason": "Tiền chỉ được gửi về cho owner ở dòng 35 nên không vi phạm arbitrary-send-eth."}
+{"n": 151, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh owner.send ở dòng 35 bị bỏ qua không được kiểm tra."}
+{"n": 152, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh lastInvestor.send ở dòng 34 không được kiểm tra."}
+{"n": 153, "label": "drop", "conf": "high", "reason": "Các lệnh gửi ETH ở dòng 34 và 35 chỉ sử dụng send với giới hạn 2300 gas."}
+{"n": 154, "label": "drop", "conf": "high", "reason": "Nhánh gọi send tại dòng 17 không thể xảy ra do điều kiện thời gian dòng 13 không thể thỏa mãn."}
+{"n": 155, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send tại dòng 14 không được kiểm tra."}
+{"n": 156, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send tại dòng 17 không được kiểm tra."}
+{"n": 157, "label": "drop", "conf": "high", "reason": "Lệnh chuyển tiền ở dòng 22 là phần thưởng thắng cuộc theo luật định sẵn của trò chơi roulette."}
+{"n": 158, "label": "drop", "conf": "high", "reason": "Hàm payout() tại dòng 190 chuyển ETH trả thưởng hợp lệ theo luật chơi trò chơi."}
+{"n": 159, "label": "drop", "conf": "high", "reason": "ETH chỉ được gửi tới địa chỉ whale cố định được thiết lập từ hàm tạo tại dòng 213."}
+{"n": 160, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của lệnh gọi cấp thấp whale.call tại dòng 213."}
+{"n": 161, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của lệnh gọi cấp thấp whale.call tại dòng 201."}
+{"n": 162, "label": "drop", "conf": "high", "reason": "Địa chỉ whale là cố định và biến totalDonated được cập nhật sau lệnh gọi tại dòng 202 không gây rủi ro an ninh."}
+{"n": 163, "label": "drop", "conf": "high", "reason": "Địa chỉ whale là cố định và biến totalDonated được cập nhật sau lệnh gọi tại dòng 214 không gây rủi ro an ninh."}
+{"n": 164, "label": "drop", "conf": "high", "reason": "Địa chỉ whale là cố định và phía sau lệnh gọi chỉ phát ra sự kiện Lose tại dòng 215."}
+{"n": 165, "label": "drop", "conf": "high", "reason": "Địa chỉ whale là cố định và phía sau lệnh gọi chỉ phát ra sự kiện Donate tại dòng 203."}
+{"n": 166, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 190 chỉ cấp 2300 gas và chỉ có sự kiện Win được phát ra sau đó."}
+{"n": 167, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi call ở dòng 12 không được kiểm tra."}
+{"n": 168, "label": "drop", "conf": "high", "reason": "Tiền chỉ được gửi về địa chỉ của owner tại dòng 433."}
+{"n": 169, "label": "drop", "conf": "high", "reason": "Lệnh gọi transfer của ERC20 nằm ngoài định nghĩa kiểm tra giá trị trả về của call/send."}
+{"n": 170, "label": "drop", "conf": "high", "reason": "Biến numTransfers tăng tại dòng 375 là vô hại và hàm chỉ có thể được gọi bởi owner."}
+{"n": 171, "label": "keep", "conf": "high", "reason": "Giá trị trả về của hàm send tại dòng 439 bị bỏ qua không kiểm tra."}
+{"n": 172, "label": "keep", "conf": "high", "reason": "Giá trị trả về của hàm send tại dòng 465 không được kiểm tra."}
+{"n": 173, "label": "drop", "conf": "high", "reason": "Sau lời gọi ngoài chỉ phát ra sự kiện Migrate tại dòng 480 mà không thay đổi trạng thái."}
+{"n": 174, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp caddress.call ở dòng 14 hoàn toàn bị bỏ qua."}
+{"n": 175, "label": "keep", "conf": "high", "reason": "Giá trị trả về của hàm token.call tại dòng 44 hoàn toàn không được kiểm tra."}
+{"n": 176, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi low-level token.call ở dòng 44 không được kiểm tra."}
+{"n": 177, "label": "keep", "conf": "high", "reason": "Giá trị trả về của adr.call.value ở dòng 29 không được kiểm tra."}
+{"n": 178, "label": "drop", "conf": "high", "reason": "Toàn bộ số dư được chuyển hết cho Owner ở dòng 26 nên msg.sender chỉ nhận 0 wei ở dòng 27 (dạng bẫy honeypot)."}
+{"n": 179, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi low-level adr.call ở dòng 45 không được kiểm tra."}
+{"n": 180, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi cấp thấp call không được kiểm tra ở dòng 16."}
+{"n": 181, "label": "keep", "conf": "high", "reason": "Giá trị trả về của hàm caddress.call(...) tại dòng 19 hoàn toàn bị bỏ qua không được kiểm tra"}
+{"n": 182, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp call tại dòng 17 bị bỏ qua."}
+{"n": 183, "label": "keep", "conf": "high", "reason": "Giá trị trả về của contract_address.call tại dòng 21 không được kiểm tra."}
+{"n": 184, "label": "drop", "conf": "high", "reason": "Tiền chỉ được chuyển về cho owner tại dòng 22."}
+{"n": 185, "label": "drop", "conf": "high", "reason": "Lệnh gọi tại dòng 27 chỉ gửi 0 wei ETH."}
+{"n": 186, "label": "drop", "conf": "high", "reason": "Lệnh gọi transfer của ERC20 tại dòng 19 không thuộc định nghĩa unchecked low-level call."}
+{"n": 187, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp call tại dòng 27 không được kiểm tra."}
+{"n": 188, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call tại dòng 29 không được kiểm tra."}
+{"n": 189, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp _target.call.value tại dòng 33 bị bỏ qua mà không được kiểm tra."}
+{"n": 190, "label": "keep", "conf": "high", "reason": "Dòng 94 thực hiện external call tới _addr trước khi trừ số dư Holders[_addr] tại dòng 96 và không có guard."}
+{"n": 191, "label": "keep", "conf": "high", "reason": "Dòng 44 thực hiện low-level call mà không kiểm tra kết quả trả về."}
+{"n": 192, "label": "drop", "conf": "high", "reason": "msg.sender.transfer tại dòng 1307 chỉ là hoàn trả tiền thừa đấu giá theo đúng logic thiết kế"}
+{"n": 193, "label": "drop", "conf": "high", "reason": "Đây là thao tác push thông thường vào mảng động, không phải thao tác gán trực tiếp length."}
+{"n": 194, "label": "drop", "conf": "high", "reason": "RarePanda.push tại dòng 1800 chỉ là thao tác thêm phần tử thông thường, không kiểm soát trực tiếp array length"}
+{"n": 195, "label": "drop", "conf": "high", "reason": "siringAuction là hợp đồng tin cậy do CEO thiết lập và các lệnh chuyển ETH trong bid chỉ dùng transfer (2300 gas)."}
+{"n": 196, "label": "drop", "conf": "high", "reason": "msg.sender.send tại dòng 1152 chỉ giới hạn 2300 gas không đủ để tái nhập gây hại"}
+{"n": 197, "label": "drop", "conf": "high", "reason": "Detector unchecked-transfer đối với hàm ERC20 transfer nằm ngoài tiêu chuẩn đánh giá SWC-104."}
+{"n": 198, "label": "drop", "conf": "high", "reason": "geneScience tại các dòng 439, 453, 455 là hợp đồng tin cậy do CEO thiết lập"}
+{"n": 199, "label": "drop", "conf": "high", "reason": "Hợp đồng geneScience được chỉ định bởi CEO là địa chỉ tin cậy, không bị kẻ tấn công kiểm soát."}
+{"n": 200, "label": "drop", "conf": "high", "reason": "geneScience tại các dòng 953, 991 là hợp đồng tin cậy do CEO thiết lập"}
+{"n": 201, "label": "drop", "conf": "high", "reason": "geneScience là hợp đồng tin cậy được thiết lập bởi CEO, không có khả năng bị kiểm soát bởi kẻ tấn công."}
+{"n": 202, "label": "drop", "conf": "high", "reason": "Trạng thái đấu giá đã được xóa tại dòng 1993 trước khi chuyển token và địa chỉ ERC20 phải qua danh sách hợp lệ"}
+{"n": 203, "label": "drop", "conf": "high", "reason": "geneScience là hợp đồng tin cậy được thiết lập bởi CEO, không có nguy cơ reentrancy."}
+{"n": 204, "label": "drop", "conf": "high", "reason": "geneScience tại dòng 991 là hợp đồng tin cậy do CEO thiết lập"}
+{"n": 205, "label": "drop", "conf": "high", "reason": "geneScience là hợp đồng tin cậy được cấu hình bởi CEO."}
+{"n": 206, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh cfoAddress.send tại dòng 2467 không được kiểm tra"}
+{"n": 207, "label": "keep", "conf": "high", "reason": "Giá trị trả về của msg.sender.send(autoBirthFee) tại dòng 1152 bị bỏ qua hoàn toàn không được kiểm tra."}
+{"n": 208, "label": "drop", "conf": "high", "reason": "nonFungibleContract tại dòng 1214 là hợp đồng tin cậy được thiết lập trong constructor"}
+{"n": 209, "label": "drop", "conf": "high", "reason": "Các lệnh chuyển ETH chỉ dùng transfer giới hạn ở 2300 gas, không thể reentrancy."}
+{"n": 210, "label": "drop", "conf": "high", "reason": "geneScience tại các dòng 439, 453, 455 là hợp đồng tin cậy do CEO thiết lập"}
+{"n": 211, "label": "drop", "conf": "high", "reason": "nonFungibleContract là hợp đồng NFT tin cậy được cấu hình từ đầu."}
+{"n": 212, "label": "drop", "conf": "high", "reason": "geneScience tại các dòng 1122, 439, 453, 455 là hợp đồng tin cậy do CEO quản lý"}
+{"n": 213, "label": "drop", "conf": "high", "reason": "nonFungibleContract là hợp đồng NFT tin cậy được truyền vào constructor."}
+{"n": 214, "label": "drop", "conf": "high", "reason": "geneScience tại dòng 953 là hợp đồng tin cậy do CEO chỉ định"}
+{"n": 215, "label": "drop", "conf": "high", "reason": "Trạng thái phiên đấu giá đã được xóa trước lệnh transferFrom và không có lợi thế khai thác reentrancy."}
+{"n": 216, "label": "drop", "conf": "high", "reason": "nonFungibleContract tại dòng 1214 là hợp đồng tin cậy do quản trị viên thiết lập"}
+{"n": 217, "label": "drop", "conf": "high", "reason": "Hàm chỉ có thể gọi bởi CEO (onlyCEO) để thiết lập địa chỉ đấu giá."}
+{"n": 218, "label": "drop", "conf": "high", "reason": "nonFungibleContract tại dòng 1223 là hợp đồng tin cậy được thiết lập trong constructor"}
+{"n": 219, "label": "drop", "conf": "high", "reason": "geneScience là hợp đồng tin cậy được chỉ định bởi CEO."}
+{"n": 220, "label": "drop", "conf": "high", "reason": "nonFungibleContract tại dòng 1214 là hợp đồng tin cậy"}
+{"n": 221, "label": "drop", "conf": "high", "reason": "Hàm có modifier onlyCEO nên chỉ CEO mới có thể thực hiện gọi hàm này."}
+{"n": 222, "label": "drop", "conf": "high", "reason": "Hàm chỉ có thể được gọi bởi CEO tại dòng 2042 và gọi đến địa chỉ do CEO chỉ định"}
+{"n": 223, "label": "drop", "conf": "high", "reason": "Hàm có modifier onlyCEO, chỉ CEO mới có quyền gọi."}
+{"n": 224, "label": "drop", "conf": "high", "reason": "siringAuction và geneScience tại các dòng 2180, 2184, 953 là các hợp đồng tin cậy do CEO cấu hình"}
+{"n": 225, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi chỉ phát sinh sự kiện Abortion, không có thay đổi trạng thái quan trọng."}
+{"n": 226, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi bên ngoài chỉ phát ra event tại dòng 1025 và callee là hợp đồng tin cậy"}
+{"n": 227, "label": "drop", "conf": "high", "reason": "Chỉ phát sinh sự kiện AuctionCreated sau lệnh gọi external."}
+{"n": 228, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi nonFungibleContract chỉ phát sinh sự kiện AuctionCancelled tại dòng 1249"}
+{"n": 229, "label": "drop", "conf": "high", "reason": "Chỉ phát sinh sự kiện Pregnant sau lệnh gọi external."}
+{"n": 230, "label": "drop", "conf": "high", "reason": "nonFungibleContract là hợp đồng tin cậy và sau lời gọi chỉ phát sinh event AuctionCreated tại dòng 1237"}
+{"n": 231, "label": "drop", "conf": "high", "reason": "Chỉ phát sinh sự kiện sau lệnh gọi external."}
+{"n": 232, "label": "drop", "conf": "high", "reason": "Sau các lời gọi tới hợp đồng tin cậy geneScience chỉ phát sinh các event tại dòng 491 và 404"}
+{"n": 233, "label": "drop", "conf": "high", "reason": "Chỉ phát sinh sự kiện Pregnant sau lệnh gọi."}
+{"n": 234, "label": "drop", "conf": "high", "reason": "nonFungibleContract là hợp đồng tin cậy và sau lời gọi chỉ phát sinh event AuctionCreated tại dòng 1237"}
+{"n": 235, "label": "drop", "conf": "high", "reason": "Chỉ phát sinh sự kiện Birth và Transfer sau các lệnh gọi."}
+{"n": 236, "label": "drop", "conf": "high", "reason": "Sau các lệnh transferFrom chỉ phát sinh event AuctionSuccessful tại dòng 2013"}
+{"n": 237, "label": "drop", "conf": "high", "reason": "Chỉ phát sinh sự kiện AuctionERC20Created sau lệnh gọi external."}
+{"n": 238, "label": "drop", "conf": "high", "reason": "Các lệnh transfer tại dòng 1295 và 1307 chỉ chuyển 2300 gas và chỉ có event sau đó"}
+{"n": 239, "label": "drop", "conf": "high", "reason": "Lệnh chuyển ETH dùng transfer với gas cố định 2300 gas, không phải unlimited gas."}
+{"n": 240, "label": "drop", "conf": "high", "reason": "Lệnh msg.sender.send tại dòng 1152 chỉ cấp tối đa 2300 gas"}
+{"n": 241, "label": "drop", "conf": "high", "reason": "Toàn bộ số dư đã bị rút về Owner ở dòng 16 trước khi gửi cho msg.sender ở dòng 17 (dạng honeypot)."}
+{"n": 242, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi adr.call ở dòng 29 không được kiểm tra."}
+{"n": 243, "label": "drop", "conf": "high", "reason": "Hợp đồng chuyển hết số dư cho Owner ở dòng 26 nên lệnh transfer ở dòng 27 chỉ gửi 0 wei."}
+{"n": 244, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp ở dòng 45 không được kiểm tra."}
+{"n": 245, "label": "drop", "conf": "high", "reason": "Toàn bộ balance đã bị rút về Owner ở dòng 25 nên lệnh gửi cho msg.sender ở dòng 26 chỉ chuyển 0 wei."}
+{"n": 246, "label": "keep", "conf": "high", "reason": "Giá trị trả về của low-level call tại dòng 44 không được kiểm tra."}
+{"n": 247, "label": "drop", "conf": "high", "reason": "ETH chỉ được chuyển đến địa chỉ whale cố định được thiết lập trong hàm khởi tạo tại dòng 73 và 210."}
+{"n": 248, "label": "drop", "conf": "high", "reason": "Chuyển ETH tại dòng 187 là khoản trả thưởng theo đúng luật chơi của trò chơi khi đoán trúng số."}
+{"n": 249, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi whale.call.value tại dòng 210 không được kiểm tra."}
+{"n": 250, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi whale.call.value tại dòng 198 không được kiểm tra."}
+{"n": 251, "label": "drop", "conf": "high", "reason": "Callee là whale cố định và biến totalDonated cập nhật ở dòng 199 không ảnh hưởng đến an ninh."}
+{"n": 252, "label": "drop", "conf": "high", "reason": "Callee là whale cố định và biến totalDonated cập nhật ở dòng 211 không ảnh hưởng đến an ninh."}
+{"n": 253, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi chỉ phát ra sự kiện và callee là địa chỉ whale cố định tại dòng 198-200."}
+{"n": 254, "label": "drop", "conf": "high", "reason": "Sau lệnh gọi chỉ phát ra sự kiện và callee là địa chỉ whale cố định tại dòng 210-212."}
+{"n": 255, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 187 bị giới hạn 2300 gas và chỉ có sự kiện được phát ra sau đó."}
+{"n": 256, "label": "drop", "conf": "high", "reason": "Toàn bộ số dư đã chuyển hết cho Owner ở dòng 25 khiến lệnh chuyển tại dòng 26 chỉ gửi 0 wei."}
+{"n": 257, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp call tại dòng 44 không được kiểm tra."}
+{"n": 258, "label": "drop", "conf": "high", "reason": "Thao tác push phần tử vào mảng tại dòng 88 là tăng dần thông thường chứ không kiểm soát độ dài mảng tùy ý."}
+{"n": 259, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call tại dòng 56 không được kiểm tra."}
+{"n": 260, "label": "drop", "conf": "high", "reason": "Có cơ chế chống reentrancy qua externalCallFlag và biến ghi sau lệnh gọi chỉ là cờ bảo vệ ở dòng 121."}
+{"n": 261, "label": "drop", "conf": "high", "reason": "Trạng thái requests[requestId].fee đã được cập nhật trước lệnh gọi và có cờ externalCallFlag bảo vệ ở dòng 209-214."}
+{"n": 262, "label": "drop", "conf": "high", "reason": "Có cờ externalCallFlag bảo vệ và biến trạng thái ghi sau lệnh gọi chỉ là cờ bảo vệ ở dòng 110."}
+{"n": 263, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call ở dòng 180 bị bỏ qua hoàn toàn không kiểm tra."}
+{"n": 264, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call ở dòng 192 bị bỏ qua hoàn toàn không kiểm tra."}
+{"n": 265, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send ở dòng 175 không được kiểm tra."}
+{"n": 266, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send ở dòng 162 không được kiểm tra."}
+{"n": 267, "label": "drop", "conf": "high", "reason": "Biến externalCallFlag ở dòng 193 chỉ là cờ bảo vệ reentrancy và không gây rủi ro bảo mật."}
+{"n": 268, "label": "drop", "conf": "high", "reason": "Biến externalCallFlag ở dòng 190 chỉ là cờ bảo vệ reentrancy và không gây rủi ro bảo mật."}
+{"n": 269, "label": "drop", "conf": "high", "reason": "Biến externalCallFlag ở dòng 181 chỉ là cờ bảo vệ reentrancy và không gây rủi ro bảo mật."}
+{"n": 270, "label": "drop", "conf": "high", "reason": "Chỉ phát sự kiện Cancel ở dòng 215 sau lệnh gọi ngoài."}
+{"n": 271, "label": "drop", "conf": "high", "reason": "Chỉ phát sự kiện DeliverInfo ở dòng 185 sau lệnh gọi ngoài."}
+{"n": 272, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 162 chỉ cấp 2300 gas và gửi tới địa chỉ SGX_ADDRESS cố định."}
+{"n": 273, "label": "drop", "conf": "high", "reason": "Các lệnh send và call ở dòng 175 và 180 chỉ cấp 2300 gas và chỉ phát sự kiện sau đó."}
+{"n": 274, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi token.call tại dòng 44 không được kiểm tra."}
+{"n": 275, "label": "drop", "conf": "high", "reason": "Tiền chỉ được chuyển cố định về địa chỉ owner tại dòng 138."}
+{"n": 276, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call tại dòng 55 không được kiểm tra."}
+{"n": 277, "label": "drop", "conf": "high", "reason": "Lệnh chuyển tiền dùng transfer tại dòng 138 chỉ cấp 2300 gas nên không gây reentrancy."}
+{"n": 278, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh owner2.send tại dòng 54 không được kiểm tra."}
+{"n": 279, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh owner.send tại dòng 65 không được kiểm tra."}
+{"n": 280, "label": "keep", "conf": "high", "reason": "Kết quả của lệnh gọi cấp thấp call tại dòng 31 không được kiểm tra."}
+{"n": 281, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp tại dòng 16 không được kiểm tra."}
+{"n": 282, "label": "keep", "conf": "high", "reason": "Giá trị trả về của low-level call tại dòng 75 không được kiểm tra."}
+{"n": 283, "label": "keep", "conf": "high", "reason": "Giá trị trả về của low-level call tại dòng 69 không được kiểm tra."}
+{"n": 284, "label": "keep", "conf": "high", "reason": "Giá trị trả về của low-level call tại dòng 71 không được kiểm tra."}
+{"n": 285, "label": "keep", "conf": "high", "reason": "Giá trị trả về của low-level call tại dòng 73 không được kiểm tra."}
+{"n": 286, "label": "keep", "conf": "high", "reason": "Giá trị trả về của low-level call tại dòng 102 không được kiểm tra."}
+{"n": 287, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp target.call tại dòng 14 bị bỏ qua hoàn toàn."}
+{"n": 288, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp tại dòng 33 bị bỏ qua và không được kiểm tra."}
+{"n": 289, "label": "keep", "conf": "high", "reason": "Người chơi có thể gọi addSeed() tại dòng 114 để thay đổi tùy ý độ dài của mảng seed."}
+{"n": 290, "label": "drop", "conf": "high", "reason": "Lệnh push() tại dòng 73 chỉ là thao tác thêm phần tử thông thường, không kiểm soát trực tiếp độ dài mảng."}
+{"n": 291, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của lệnh gọi cấp thấp secondTarget.call tại dòng 106."}
+{"n": 292, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của lệnh gọi cấp thấp owner.call tại dòng 133."}
+{"n": 293, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của lệnh gọi cấp thấp firstTarget.call tại dòng 100."}
+{"n": 294, "label": "keep", "conf": "high", "reason": "Lệnh call ở dòng 25 chuyển toàn bộ gas trước khi cập nhật biến balances ở dòng 26 mà không có guard."}
+{"n": 295, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp ở dòng 25 không được kiểm tra."}
+{"n": 296, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi cấp thấp target.call tại dòng 14 không được kiểm tra."}
+{"n": 297, "label": "keep", "conf": "high", "reason": "Lệnh gọi cấp thấp target.call.value bỏ qua giá trị trả về tại dòng 14."}
+{"n": 298, "label": "drop", "conf": "high", "reason": "Toàn bộ số dư được chuyển về Owner tại dòng 25 trước khi transfer cho msg.sender tại dòng 26."}
+{"n": 299, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp call tại dòng 44 không được kiểm tra."}
+{"n": 300, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi low-level caddress.call ở dòng 16 hoàn toàn bị bỏ qua."}
+{"n": 301, "label": "drop", "conf": "high", "reason": "Hợp đồng chuyển toàn bộ số dư cho Owner ở dòng 20 trước nên msg.sender chỉ nhận 0 wei ở dòng 21."}
+{"n": 302, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp call.value tại dòng 39 không được kiểm tra."}
+{"n": 303, "label": "drop", "conf": "high", "reason": "Hàm sendFunds là private và chỉ được gọi để hoàn trả hoặc rút phí theo đúng quyền hạn tại dòng 323-331."}
+{"n": 304, "label": "drop", "conf": "high", "reason": "Địa chỉ whale là hợp đồng cố định được chỉ định tại constructor nên kẻ tấn công không kiểm soát được tại dòng 150."}
+{"n": 305, "label": "keep", "conf": "high", "reason": "Lệnh gọi cấp thấp whale.call.value tại dòng 150 bỏ qua giá trị trả về."}
+{"n": 306, "label": "drop", "conf": "high", "reason": "Địa chỉ whale được ấn định cố định và biến đếm totalAmountToWhale không mang tính rủi ro an ninh tại dòng 150-151."}
+{"n": 307, "label": "drop", "conf": "high", "reason": "Địa chỉ whale cố định và chỉ có sự kiện Wager được phát ra sau lệnh gọi tại dòng 150-158."}
+{"n": 308, "label": "drop", "conf": "high", "reason": "Lệnh gọi sendFunds sử dụng send chỉ giới hạn 2300 gas tại dòng 259 và 324."}
+{"n": 309, "label": "drop", "conf": "high", "reason": "Lệnh gọi requester.transfer chỉ chuyển 2300 gas tại dòng 313."}
+{"n": 310, "label": "drop", "conf": "high", "reason": "Lệnh gọi chuyển tiền qua winner.transfer chỉ cung cấp 2300 gas tại dòng 194 và 302."}
+{"n": 311, "label": "drop", "conf": "high", "reason": "Lệnh gọi winner.transfer chỉ có 2300 gas và chỉ phát sự kiện Win sau đó tại dòng 302-303."}
+{"n": 312, "label": "drop", "conf": "high", "reason": "Lệnh gọi paidUser.send chỉ chuyển 2300 gas và chỉ có sự kiện sau đó tại dòng 324-328."}
+{"n": 313, "label": "drop", "conf": "high", "reason": "Lệnh gọi sendFunds sử dụng send chỉ giới hạn 2300 gas tại dòng 246 và 324."}
+{"n": 314, "label": "drop", "conf": "high", "reason": "Lệnh gọi sendFunds sử dụng send chỉ giới hạn 2300 gas tại dòng 222 và 324."}
+{"n": 315, "label": "drop", "conf": "high", "reason": "Hợp đồng bẫy chuyển toàn bộ số dư cho Owner trước tại dòng 25 khiến msg.sender không nhận được ETH tại dòng 26."}
+{"n": 316, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp call tại dòng 44 không được kiểm tra."}
+{"n": 317, "label": "drop", "conf": "high", "reason": "Dòng 20 đã chuyển toàn bộ số dư cho Owner trước, dòng 21 chỉ chuyển 0 wei cho msg.sender."}
+{"n": 318, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi adr.call tại dòng 39 bị bỏ qua và không được kiểm tra."}
+{"n": 319, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi call ở dòng 17 không được kiểm tra."}
+{"n": 320, "label": "drop", "conf": "high", "reason": "Hàm fill có modifier onlyOwner ở dòng 66 và chỉ tăng kích thước mảng bình thường ở dòng 73."}
+{"n": 321, "label": "drop", "conf": "high", "reason": "Hợp đồng token được deployer chỉ định cố định ở dòng 54 và hàm run có modifier onlyOwner ở dòng 87."}
+{"n": 322, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp ở dòng 30 không được kiểm tra."}
+{"n": 323, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi call ở dòng 18 không được kiểm tra."}
+{"n": 324, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi call không được kiểm tra ở dòng 16."}
+{"n": 325, "label": "drop", "conf": "high", "reason": "Hợp đồng chuyển toàn bộ số dư cho Owner ở dòng 25 trước khi gọi tới msg.sender ở dòng 26."}
+{"n": 326, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp adr.call không được kiểm tra ở dòng 44."}
+{"n": 327, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 141 không được kiểm tra."}
+{"n": 328, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 109 không được kiểm tra."}
+{"n": 329, "label": "drop", "conf": "high", "reason": "Lệnh send tại dòng 141 chỉ giới hạn 2300 gas nên không thể reentrancy."}
+{"n": 330, "label": "drop", "conf": "high", "reason": "Lệnh send tại dòng 109 chỉ giới hạn 2300 gas nên không thể reentrancy."}
+{"n": 331, "label": "drop", "conf": "high", "reason": "Lệnh push ở dòng 138 là thao tác thêm phần tử thông thường chứ không gán độ dài mảng tùy ý."}
+{"n": 332, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send ở dòng 118 không được kiểm tra."}
+{"n": 333, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send ở dòng 132 không được kiểm tra."}
+{"n": 334, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send ở dòng 174 không được kiểm tra."}
+{"n": 335, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send ở dòng 110 không được kiểm tra."}
+{"n": 336, "label": "drop", "conf": "high", "reason": "Các lời gọi ở dòng 118 và 132 chỉ dùng send với giới hạn 2300 gas nên không đủ gas để reentrancy."}
+{"n": 337, "label": "keep", "conf": "high", "reason": "Bất kỳ ai cũng có thể gọi withdrawLeftOver để rút toàn bộ số dư hợp đồng về msg.sender tại dòng 27."}
+{"n": 338, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 27 không được kiểm tra."}
+{"n": 339, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh send tại dòng 20 không được kiểm tra."}
+{"n": 340, "label": "drop", "conf": "high", "reason": "Lệnh chuyển tiền dùng send tại dòng 20 chỉ giới hạn 2300 gas."}
+{"n": 341, "label": "keep", "conf": "high", "reason": "Lệnh send ở dòng 14 không kiểm tra giá trị trả về boolean."}
+{"n": 342, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi call ở dòng 17 không được kiểm tra."}

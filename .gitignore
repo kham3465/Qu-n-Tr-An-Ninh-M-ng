@@ -23,6 +23,8 @@ data/labels/*.jsonl
 !data/labels/schema.example.jsonl
 !data/labels/demo_labels.jsonl
 !data/labels/labels_v1.jsonl
+!data/labels/labels_v2.jsonl
+data/labels/v2_multi/inputs/
 !data/labels/holdout_sources.json
 !data/sft/
 !data/sft/**/*.jsonl
@@ -59,3 +61,6 @@ Desktop.ini
 # Kaggle bundle
 slatriage_kaggle.zip
 slatriage_adapters.zip
+
+# Retrain runs (adapters + predictions)
+runs/

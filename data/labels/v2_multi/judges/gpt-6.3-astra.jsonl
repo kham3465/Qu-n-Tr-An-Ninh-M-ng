@@ -1,0 +1,28 @@
+{"n": 0, "label": "keep", "conf": "high", "reason": "Điều kiện dòng 27 luôn đúng nên bất kỳ ai cũng có thể làm tràn dưới độ dài mảng ở dòng 28 và ghi đè storage qua dòng 32–33."}
+{"n": 1, "label": "keep", "conf": "high", "reason": "Dòng 36–38 cho phép bất kỳ ai dùng setStart ở dòng 49–50 để ghi đè địa chỉ thư viện, từ đó kiểm soát số ETH nhận qua dòng 31–32."}
+{"n": 7, "label": "keep", "conf": "high", "reason": "Bên nhận ở dòng 279 có thể gọi initMultiowned (dòng 113–122) để tự cấp quyền và đặt ngưỡng xác nhận bằng 1, rồi tái nhập confirm trước khi giao dịch bị xóa ở dòng 284."}
+{"n": 12, "label": "drop", "conf": "high", "reason": "Dòng 299–323 kiểm tra chủ ví và xóa xác nhận trước lời gọi ở dòng 285, nên tái nhập vẫn phải đạt đủ ngưỡng xác nhận mới."}
+{"n": 13, "label": "keep", "conf": "high", "reason": "Bất kỳ ai cũng có thể khởi tạo thư viện chưa có chủ qua dòng 113–122 và 226–229 rồi tự hủy hợp đồng ở dòng 233–234."}
+{"n": 15, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 289 không tạo lợi thế tái nhập vì dòng 299–323 đã kiểm tra và xóa xác nhận trước lời gọi ở dòng 285."}
+{"n": 90, "label": "drop", "conf": "high", "reason": "Modifier ở dòng 30–32 và 88 kiểm tra Ownable.owner dòng 12, còn initTokenBank dòng 53–56 chỉ đổi biến owner che khuất ở dòng 38 nên người nhận không thể tái nhập để rút tiền trái phép."}
+{"n": 126, "label": "drop", "conf": "high", "reason": "Không có đường ghi số dư dương vào userBalances (dòng 12–19), nên lời gọi ở dòng 17 luôn gửi 0 wei và tái nhập không mang lại lợi ích."}
+{"n": 130, "label": "keep", "conf": "high", "reason": "Token ở dòng 804–808 có thể gọi lại trước khi đóng kênh ở dòng 813 để cộng và rút lại tiền nạp bổ sung ở dòng 772–781."}
+{"n": 132, "label": "keep", "conf": "high", "reason": "Token giả ở dòng 473/483 có thể phối hợp với A dùng EIP-7702 để đóng, xóa và tạo lại kênh bằng token thật (495–545, 420–436, 380–415), khiến dòng 474/484 ghi khống số dư."}
+{"n": 133, "label": "drop", "conf": "high", "reason": "Dòng 474 chỉ cộng khoản nạp sau transferFrom ở dòng 473 nên gọi lại không cho phép rút khoản tiền chưa được ghi nhận."}
+{"n": 134, "label": "keep", "conf": "high", "reason": "Token kiêm A ở dòng 406 có thể xóa kênh chưa đặt thời hạn (420–436), tạo lại bằng token thật rồi rút số dư giả được ghi đè ở dòng 407 và 415."}
+{"n": 135, "label": "keep", "conf": "high", "reason": "Token đồng thời là bên A có thể gọi LCOpenTimeout ở dòng 420–436 trong lúc xử lý dòng 449 để xóa kênh trước khi dòng 453–456 mở lại kênh thiếu thông tin các bên."}
+{"n": 136, "label": "keep", "conf": "high", "reason": "Token ở dòng 804–808 có thể gọi lại trước khi kênh đóng ở dòng 813 để thanh toán lặp khoản ETH bổ sung vì dòng 792–795 không xóa các ô 2 và 3."}
+{"n": 137, "label": "drop", "conf": "high", "reason": "Kênh đã được đóng ở dòng 531 trước khi gọi token ở dòng 539–540 và việc giảm bộ đếm ở dòng 543 không tạo lợi thế tái nhập."}
+{"n": 138, "label": "keep", "conf": "high", "reason": "Khi token giả gọi lại ở dòng 449, A có thể xóa kênh hết hạn (420–436) và tạo lại bằng token thật trước khi dòng 450–456 ghi nhận khoản nạp giả."}
+{"n": 139, "label": "keep", "conf": "high", "reason": "Token đồng thời là bên A có thể tái nhập ở dòng 406 để xóa rồi tạo lại kênh với token thật qua dòng 420–436, sau đó dòng 407 ghi số dư giả dùng để rút ở dòng 430."}
+{"n": 140, "label": "keep", "conf": "high", "reason": "Khi token giả gọi lại ở dòng 449, A có thể xóa kênh hết hạn (420–436) và tạo lại bằng token thật trước khi dòng 450–456 ghi nhận khoản nạp giả."}
+{"n": 141, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 816, token ở dòng 804–808 có thể tái nhập trước dòng 813 để nhận lại khoản nạp chưa bị xóa ở dòng 772–781."}
+{"n": 142, "label": "keep", "conf": "high", "reason": "Sau dòng 531, token giả ở dòng 539 có thể phối hợp với A dùng EIP-7702 để xóa và tạo lại kênh (420–436, 380–415), khiến dòng 540 chuyển token thật theo số dư giả."}
+{"n": 143, "label": "keep", "conf": "high", "reason": "Token đồng thời là bên A có thể tái nhập tại dòng 430 để nhận ETH nhiều lần ở dòng 426 trước khi kênh bị xóa ở dòng 436."}
+{"n": 144, "label": "keep", "conf": "high", "reason": "Token giả ở dòng 473/483 có thể phối hợp với A dùng EIP-7702 để đóng, xóa và tạo lại kênh bằng token thật (495–545, 420–436, 380–415), khiến dòng 474/484 ghi khống số dư."}
+{"n": 154, "label": "drop", "conf": "high", "reason": "Dòng 27–31 truyền block.timestamp làm rand nên điều kiện now - rand > 24 hours ở dòng 13 luôn sai và dòng 17 không thể thực thi."}
+{"n": 190, "label": "drop", "conf": "high", "reason": "Dòng 89 dùng onlyOwner kiểm tra Ownable.owner ở dòng 12, 30–33, còn dòng 57 chỉ sửa biến owner bị che ở dòng 38 nên người nhận không thể tái nhập để rút tiền."}
+{"n": 243, "label": "drop", "conf": "high", "reason": "Dòng 26 chuyển toàn bộ số dư cho Owner nên dòng 27 chỉ gửi 0 wei cho người gọi."}
+{"n": 245, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển toàn bộ số dư cho Owner nên dòng 26 chỉ gửi 0 wei cho người gọi."}
+{"n": 317, "label": "drop", "conf": "high", "reason": "Dòng 20 chuyển toàn bộ số dư cho Owner nên dòng 21 chỉ chuyển 0 wei cho người gọi."}
+{"n": 325, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển toàn bộ số dư cho Owner nên dòng 26 chỉ gửi 0 wei cho người gọi."}

@@ -1,0 +1,343 @@
+{"n": 0, "label": "keep", "conf": "high", "reason": "Ngoài push ở dòng 22, hàm công khai ở dòng 25 có kiểm tra luôn đúng ở dòng 27, nên phép giảm ở dòng 28 có thể làm tràn dưới độ dài và cho phép ghi ở dòng 32–33."}
+{"n": 1, "label": "keep", "conf": "high", "reason": "Bất kỳ ai cũng có thể gọi withdraw ở dòng 26–32 để nhận ETH từ hợp đồng mà không cần chứng minh quyền nhận."}
+{"n": 2, "label": "drop", "conf": "high", "reason": "Giá trị trả về của delegatecall được kiểm tra bằng require ở dòng 38."}
+{"n": 3, "label": "drop", "conf": "high", "reason": "Giá trị trả về của delegatecall được kiểm tra bằng require ở dòng 31."}
+{"n": 4, "label": "keep", "conf": "high", "reason": "Hàm công khai ở dòng 15 cho phép người gọi đặt độ dài tùy ý qua key ở dòng 17 rồi ghi vào chỉ số tương ứng ở dòng 20."}
+{"n": 5, "label": "keep", "conf": "high", "reason": "Dòng 20 chỉ kiểm tra tx.origin nên bên trung gian có thể chỉ định người nhận và số tiền chuyển ở dòng 21."}
+{"n": 6, "label": "keep", "conf": "high", "reason": "Dòng 20 dùng tx.origin để kiểm tra quyền thực hiện lệnh chuyển tiền ở dòng 21."}
+{"n": 7, "label": "keep", "conf": "high", "reason": "Bên nhận có thể tự cấp quyền chủ ví qua dòng 113–122 và tái nhập confirm khi giao dịch vẫn chưa bị xóa ở dòng 284 sau lời gọi dòng 279."}
+{"n": 8, "label": "keep", "conf": "high", "reason": "Bất kỳ ai cũng có thể tự đặt mình làm chủ ví với ngưỡng một chữ ký ở dòng 113–122 rồi gọi kill ở dòng 229–230."}
+{"n": 9, "label": "keep", "conf": "high", "reason": "Fallback ở dòng 431–438 bỏ qua giá trị trả về của delegatecall tại dòng 437."}
+{"n": 10, "label": "drop", "conf": "high", "reason": "Cảnh báo này chỉ nêu sự kiện MultiTransact ở dòng 283 sau lời gọi dòng 279, không phải việc xóa giao dịch ở dòng 284."}
+{"n": 11, "label": "drop", "conf": "high", "reason": "Nhánh gọi ở dòng 245 chỉ phát sự kiện ở dòng 248 sau lời gọi, còn khoản chi theo hạn mức đã được ghi trước ở dòng 239 và 353–355."}
+{"n": 12, "label": "keep", "conf": "high", "reason": "Với ngưỡng 0 được phép ở dòng 122, bên nhận là chủ ví có thể tái nhập confirm trong lúc giao dịch chưa bị xóa ở dòng 285–290, dù vẫn phải qua kiểm tra ở dòng 299–323."}
+{"n": 13, "label": "keep", "conf": "high", "reason": "Khi thư viện chưa khởi tạo, bất kỳ ai cũng có thể tự trở thành chủ qua dòng 113–122 và 221 rồi vượt kiểm tra của kill ở dòng 233–234."}
+{"n": 14, "label": "drop", "conf": "high", "reason": "Hạn mức được cập nhật trước lời gọi ở dòng 243 và 359–361, còn sau lời gọi ở dòng 249 chỉ có sự kiện ở dòng 252."}
+{"n": 15, "label": "keep", "conf": "high", "reason": "Với ngưỡng 0 được phép ở dòng 122 và bên nhận là chủ ví, lần confirm tái nhập có thể xóa giao dịch ở dòng 290 trước khi lần gọi ngoài đọc nó để phát sự kiện ở dòng 289."}
+{"n": 16, "label": "keep", "conf": "high", "reason": "Kiểm tra tx.origin ở dòng 20 không xác thực người gọi trực tiếp, còn dòng 21 chuyển toàn bộ số dư đến địa chỉ do người gọi chọn."}
+{"n": 17, "label": "keep", "conf": "high", "reason": "Dòng 20 dùng tx.origin để kiểm tra quyền rút tiền."}
+{"n": 18, "label": "drop", "conf": "high", "reason": "Dòng 19 dùng require để kiểm tra trực tiếp kết quả trả về của delegatecall."}
+{"n": 19, "label": "drop", "conf": "high", "reason": "Dòng 61 là nơi duy nhất thay đổi độ dài mảng và mỗi lần chỉ thêm một phần tử."}
+{"n": 20, "label": "keep", "conf": "high", "reason": "Dòng 85 bỏ qua giá trị trả về của creator.send(collectedFees)."}
+{"n": 21, "label": "keep", "conf": "high", "reason": "Dòng 103 bỏ qua giá trị trả về của creator.send(feesToCollect)."}
+{"n": 22, "label": "keep", "conf": "high", "reason": "Dòng 95 bỏ qua giá trị trả về của creator.send(_amt)."}
+{"n": 23, "label": "keep", "conf": "high", "reason": "Dòng 74 bỏ qua giá trị trả về của send khi chi trả cho người tham gia."}
+{"n": 24, "label": "drop", "conf": "high", "reason": "Cả send ở dòng 95 và send ở dòng 85 qua lời gọi tại dòng 91 đều chỉ cấp 2300 gas."}
+{"n": 25, "label": "drop", "conf": "high", "reason": "Lời gọi send ở dòng 85 chỉ cấp 2300 gas, dù collectedFees được đặt về 0 sau đó ở dòng 86."}
+{"n": 26, "label": "drop", "conf": "high", "reason": "Lời gọi send ở dòng 103 chỉ cấp 2300 gas, dù collectedFees được cập nhật sau đó ở dòng 104."}
+{"n": 27, "label": "drop", "conf": "high", "reason": "Lời gọi send ở dòng 74 chỉ cấp 2300 gas, dù balance và payoutOrder được cập nhật sau đó ở dòng 76–77."}
+{"n": 28, "label": "keep", "conf": "high", "reason": "Hàm ở dòng 12 mặc định là public và gọi selfdestruct ở dòng 13 mà không kiểm tra quyền."}
+{"n": 29, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 30 chỉ cấp 2.300 gas dù số dư được cập nhật sau đó ở dòng 31."}
+{"n": 30, "label": "drop", "conf": "high", "reason": "Dù số dư chỉ giảm ở dòng 31, transfer ở dòng 30 chỉ cấp 2300 gas."}
+{"n": 31, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 31 chỉ cấp 2300 gas, dù số dư được cập nhật sau đó ở dòng 32."}
+{"n": 32, "label": "drop", "conf": "high", "reason": "Mảng bài người chơi được khởi tạo với hai phần tử ở dòng 109–124 và mỗi lần hit chỉ thêm một lá ở dòng 135."}
+{"n": 33, "label": "drop", "conf": "high", "reason": "Mảng bài nhà cái được khởi tạo với một phần tử ở dòng 109–123 và chỉ tăng từng lá trong vòng lặp ở dòng 146–151."}
+{"n": 34, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 236 chỉ cấp 2.300 gas trước khi trạng thái hòa được ghi ở dòng 237."}
+{"n": 35, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 223 chỉ cấp 2.300 gas trước khi trạng thái thắng được ghi ở dòng 224."}
+{"n": 36, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 240 chỉ cấp 2.300 gas trước khi trạng thái thắng được ghi ở dòng 241."}
+{"n": 37, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 170 chỉ cấp 2.300 gas trước khi trạng thái hòa được ghi ở dòng 171."}
+{"n": 38, "label": "drop", "conf": "high", "reason": "Cả hai lệnh send ở dòng 183 và 186 đều chỉ cấp 2.300 gas trước khi trạng thái được cập nhật ở dòng 188."}
+{"n": 39, "label": "drop", "conf": "high", "reason": "Lệnh hoàn tiền bằng `transfer` ở dòng 150 chỉ cấp 2.300 gas, dù trạng thái vòng xổ số được cập nhật sau đó ở dòng 155–159."}
+{"n": 40, "label": "drop", "conf": "high", "reason": "Khoản chuyển 2 ether ở dòng 26 là tiền thưởng theo luật chơi cho người đặt cược và đoán đúng ở dòng 23–25."}
+{"n": 41, "label": "drop", "conf": "high", "reason": "Mảng bets (21) chỉ tăng thêm một phần tử qua push ở dòng 42, còn dòng 57 chỉ đọc độ dài."}
+{"n": 42, "label": "drop", "conf": "high", "reason": "unpaidEntries chỉ được thêm một phần tử ở dòng 89 và giảm một phần tử ở dòng 111 sau khi đã truy cập hợp lệ ở dòng 94–95."}
+{"n": 43, "label": "drop", "conf": "high", "reason": "Độ dài entries chỉ tăng thêm một phần tử qua push ở dòng 87."}
+{"n": 44, "label": "keep", "conf": "high", "reason": "Dòng 119 bỏ qua giá trị trả về của owner.send."}
+{"n": 45, "label": "keep", "conf": "high", "reason": "Dòng 102 bỏ qua giá trị trả về của send khi trả thưởng."}
+{"n": 46, "label": "keep", "conf": "high", "reason": "Dòng 60 hoàn tiền bằng send mà không kiểm tra giá trị trả về."}
+{"n": 47, "label": "keep", "conf": "high", "reason": "Dòng 74 hoàn phần tiền dư bằng send mà không kiểm tra giá trị trả về."}
+{"n": 48, "label": "drop", "conf": "high", "reason": "Hai lời gọi send ở dòng 74 và 102 chỉ cấp 2.300 gas."}
+{"n": 49, "label": "drop", "conf": "high", "reason": "Lời gọi send ở dòng 74 chỉ cấp 2.300 gas dù trạng thái được cập nhật sau đó."}
+{"n": 50, "label": "drop", "conf": "high", "reason": "Độ dài dividends chỉ tăng hai phần tử trong hàm khởi tạo (dòng 182–188) và tăng từng phần tử theo kỳ tính từ số khối (dòng 343–346), nên người gọi không thể đặt độ dài tùy ý."}
+{"n": 51, "label": "drop", "conf": "high", "reason": "Lệnh ở dòng 187 nằm trong hàm khởi tạo; sau khi triển khai, độ dài dividends chỉ tăng từng phần tử theo điều kiện ở dòng 343–346."}
+{"n": 52, "label": "drop", "conf": "high", "reason": "Lệnh ở dòng 186 nằm trong hàm khởi tạo; sau khi triển khai, độ dài dividends chỉ tăng từng phần tử theo điều kiện ở dòng 343–346."}
+{"n": 53, "label": "drop", "conf": "high", "reason": "Cả hai lệnh transfer trong pay (dòng 372 và 382) chỉ cấp 2300 gas cho bên nhận, kể cả khi houseKeeping chạy sau lần chuyển ở dòng 372."}
+{"n": 54, "label": "drop", "conf": "high", "reason": "Lệnh transfer hoàn tiền ở dòng 407 chỉ cấp 2300 gas cho bên nhận, dù các số dư được cập nhật sau đó ở dòng 413–426."}
+{"n": 55, "label": "drop", "conf": "high", "reason": "Chỉ chủ sở hữu được gọi coldStore (dòng 171–174, 316), và lệnh transfer ở dòng 322 chỉ cấp 2300 gas trước khi cập nhật coldStoreLast ở dòng 323."}
+{"n": 56, "label": "drop", "conf": "high", "reason": "Lệnh gọi won() ở dòng 634 chỉ có thể chuyển ETH qua transfer với 2300 gas (dòng 372, 382), dù cược mới được ghi sau đó ở dòng 659."}
+{"n": 57, "label": "drop", "conf": "high", "reason": "Dù trạng thái đấu giá chỉ được cập nhật ở dòng 26–27, lệnh send ở dòng 23 chỉ cấp 2300 gas."}
+{"n": 58, "label": "drop", "conf": "high", "reason": "Mảng chỉ được đặt về độ dài 0 ở dòng 17 hoặc tăng thêm 350 phần tử mỗi lần gọi ở dòng 23–24."}
+{"n": 59, "label": "drop", "conf": "high", "reason": "Dòng 59 chỉ thêm một phần tử vào creditorAmounts, còn dòng 48 đặt độ dài về 0."}
+{"n": 60, "label": "drop", "conf": "high", "reason": "Dòng 58 chỉ thêm một phần tử vào creditorAddresses, còn dòng 46 đặt độ dài về 0."}
+{"n": 61, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send ở dòng 75 bị bỏ qua trước khi cập nhật trạng thái ở dòng 76–77."}
+{"n": 62, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send trả profitFromCrash ở dòng 39 không được kiểm tra."}
+{"n": 63, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send cho corruptElite ở dòng 62 không được kiểm tra."}
+{"n": 64, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send hoàn tiền ở dòng 37 không được kiểm tra."}
+{"n": 65, "label": "keep", "conf": "high", "reason": "Dòng 82 bỏ qua giá trị trả về của send rồi dòng 83 trả về false."}
+{"n": 66, "label": "keep", "conf": "high", "reason": "Điều kiện ở dòng 69 kiểm tra số dư của buddy, không kiểm tra kết quả send ở dòng 70."}
+{"n": 67, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send chuyển toàn bộ số dư ở dòng 40 không được kiểm tra."}
+{"n": 68, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 62 chỉ cấp 2300 gas dù profitFromCrash được cập nhật sau đó ở dòng 65."}
+{"n": 69, "label": "drop", "conf": "high", "reason": "Các lệnh send ở dòng 62 và 70 chỉ cấp 2300 gas trước khi buddies được cập nhật ở dòng 72."}
+{"n": 70, "label": "drop", "conf": "high", "reason": "Các lệnh send ở dòng 62, 70 và 75 chỉ cấp 2300 gas trước các cập nhật ở dòng 76–77."}
+{"n": 71, "label": "drop", "conf": "high", "reason": "Các lệnh send ở dòng 37, 39 và 40 chỉ cấp 2300 gas trước khi trạng thái vòng được đặt lại hoặc cập nhật ở dòng 42–49."}
+{"n": 72, "label": "drop", "conf": "high", "reason": "Chỉ chủ sở hữu được gọi qua kiểm tra ở dòng 21 và lệnh transfer ở dòng 23 chỉ cấp 2.300 gas."}
+{"n": 73, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 31 chỉ cấp 2.300 gas, dù cờ claimed được cập nhật sau đó ở dòng 32."}
+{"n": 74, "label": "drop", "conf": "high", "reason": "Khoản thưởng ở dòng 18 chỉ được trả khi lời giải thỏa điều kiện của trò chơi ở dòng 17."}
+{"n": 75, "label": "drop", "conf": "high", "reason": "Dòng 25–31 nhận cược từ hai người chơi và dòng 36–41 chỉ trả thưởng cho người thắng theo luật chẵn lẻ."}
+{"n": 76, "label": "drop", "conf": "high", "reason": "Hai lệnh send ở dòng 38 và 41 chỉ cấp 2.300 gas, dù trạng thái được đặt lại ở dòng 44–45."}
+{"n": 77, "label": "drop", "conf": "high", "reason": "Độ dài của gamesPlayed khai báo tại dòng 25 chỉ thay đổi qua push tại dòng 43, mỗi lần thêm đúng một phần tử."}
+{"n": 78, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 47 chỉ cấp 2300 gas, nên các cập nhật ở dòng 50–51 không làm cảnh báo tái nhập này hợp lệ."}
+{"n": 79, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 60 chỉ cấp 2300 gas, dù việc cập nhật seed diễn ra sau đó ở dòng 63–64."}
+{"n": 80, "label": "drop", "conf": "high", "reason": "History được khai báo ở dòng 83 và chỉ tăng từng phần tử bằng push ở dòng 94."}
+{"n": 81, "label": "keep", "conf": "high", "reason": "Collect công khai gọi msg.sender ở dòng 54 trước khi trừ số dư ở dòng 56, nên có thể bị tái nhập mà không có khóa."}
+{"n": 82, "label": "drop", "conf": "high", "reason": "Sau khai báo ở dòng 61, độ dài History chỉ thay đổi qua push ở dòng 72, mỗi lần thêm đúng một phần tử."}
+{"n": 83, "label": "keep", "conf": "high", "reason": "CashOut gọi hợp đồng của người rút ở dòng 38 trước khi trừ số dư ở dòng 40 và không có khóa chống tái nhập."}
+{"n": 84, "label": "drop", "conf": "high", "reason": "Lệnh push ở dòng 95 là thao tác duy nhất đổi độ dài History và chỉ thêm một phần tử mỗi lần."}
+{"n": 85, "label": "keep", "conf": "high", "reason": "Lệnh call tới msg.sender ở dòng 55 cho phép tái nhập khi số dư ở dòng 57 chưa bị trừ."}
+{"n": 86, "label": "drop", "conf": "high", "reason": "Thao tác duy nhất đổi độ dài History là push ở dòng 94, mỗi lần chỉ thêm một phần tử."}
+{"n": 87, "label": "keep", "conf": "high", "reason": "Dòng 54 gọi msg.sender trước khi trừ balances ở dòng 56, nên bên nhận có thể gọi lại Collect mà không bị chặn."}
+{"n": 88, "label": "drop", "conf": "high", "reason": "Mảng History khai báo ở dòng 83 chỉ tăng thêm một phần tử qua push ở dòng 94."}
+{"n": 89, "label": "keep", "conf": "high", "reason": "Collect công khai ở dòng 47–49 không có khóa chống tái nhập và gọi msg.sender ở dòng 54 trước khi trừ số dư ở dòng 56."}
+{"n": 90, "label": "drop", "conf": "high", "reason": "Hàm rút ở dòng 86–88 kiểm tra owner của Ownable ở dòng 12 và 30–32, còn hàm khởi tạo công khai ở dòng 53–56 chỉ đổi biến owner che khuất ở dòng 38."}
+{"n": 91, "label": "keep", "conf": "high", "reason": "Dù có onlyOwner ở dòng 41, lệnh call ở dòng 43 vẫn bỏ qua giá trị trả về."}
+{"n": 92, "label": "drop", "conf": "high", "reason": "Dòng 83 là nơi duy nhất thay đổi độ dài History và mỗi lần push chỉ thêm một phần tử."}
+{"n": 93, "label": "keep", "conf": "high", "reason": "Collect công khai ở dòng 21–23 cho phép hợp đồng gọi tái nhập qua dòng 29 trước khi số dư bị trừ ở dòng 31."}
+{"n": 94, "label": "drop", "conf": "high", "reason": "Độ dài History chỉ thay đổi qua push ở dòng 86, mỗi lần thêm đúng một phần tử."}
+{"n": 95, "label": "keep", "conf": "high", "reason": "Hàm CashOut ở dòng 47 mở cho mọi người gọi và lệnh call ở dòng 52 cho phép tái nhập trước khi trừ số dư ở dòng 54."}
+{"n": 96, "label": "drop", "conf": "high", "reason": "Mảng History khai báo ở dòng 72 chỉ tăng thêm một phần tử qua push ở dòng 83."}
+{"n": 97, "label": "keep", "conf": "high", "reason": "Collect công khai ở dòng 21–23 không có khóa chống tái nhập và gọi msg.sender ở dòng 29 trước khi trừ số dư ở dòng 31."}
+{"n": 98, "label": "drop", "conf": "high", "reason": "Mảng History khai báo ở dòng 64 chỉ tăng thêm một phần tử qua push ở dòng 75."}
+{"n": 99, "label": "keep", "conf": "high", "reason": "CashOut công khai ở dòng 34–36 không có khóa chống tái nhập và gọi msg.sender ở dòng 41 trước khi trừ số dư ở dòng 43."}
+{"n": 100, "label": "drop", "conf": "high", "reason": "History chỉ tăng thêm một phần tử mỗi lần gọi push ở dòng 83."}
+{"n": 101, "label": "keep", "conf": "high", "reason": "Collect gọi msg.sender mà không có khóa ở dòng 29 khi số dư vẫn chưa bị trừ ở dòng 31."}
+{"n": 102, "label": "drop", "conf": "high", "reason": "Thao tác duy nhất đổi độ dài History là push ở dòng 78, mỗi lần chỉ thêm một phần tử."}
+{"n": 103, "label": "keep", "conf": "high", "reason": "Lệnh gọi msg.sender ở dòng 44 xảy ra trước khi trừ số dư ở dòng 46, và điều kiện lastBlock ở dòng 41 không chặn tái nhập."}
+{"n": 104, "label": "drop", "conf": "high", "reason": "Lệnh gọi ở dòng 32 chỉ đến logger do bên triển khai ấn định ở dòng 19–22, không phải địa chỉ do người gửi tiền chọn."}
+{"n": 105, "label": "drop", "conf": "high", "reason": "Dòng 98–101 chỉ gán nội dung bản ghi, còn dòng 102 chỉ thêm một phần tử vào History mà không cho đặt độ dài tùy ý."}
+{"n": 106, "label": "keep", "conf": "high", "reason": "Lời gọi ở dòng 63 chuyển đủ gas cho bên gọi tái nhập qua kiểm tra số dư ở dòng 60 vì số dư chỉ bị trừ ở dòng 65 và không có khóa."}
+{"n": 107, "label": "drop", "conf": "high", "reason": "Độ dài History (82) chỉ tăng thêm một phần tử qua push ở dòng 93 và không thể bị gán tùy ý."}
+{"n": 108, "label": "keep", "conf": "high", "reason": "Collect là hàm công khai (47–48) gọi người gửi với đủ gas trước khi trừ số dư (51–56), nên có thể bị tái nhập khi số dư chưa cập nhật."}
+{"n": 109, "label": "drop", "conf": "high", "reason": "Mảng History (dòng 63) chỉ tăng từng phần tử qua push (dòng 74), không cho người gọi đặt độ dài tùy ý."}
+{"n": 110, "label": "keep", "conf": "high", "reason": "CashOut công khai (dòng 33–34) gọi hợp đồng của người gọi (dòng 40) trước khi trừ số dư (dòng 42), cho phép tái nhập mà không có khóa bảo vệ."}
+{"n": 111, "label": "drop", "conf": "high", "reason": "Thao tác duy nhất đổi độ dài History là push ở dòng 72, mỗi lần chỉ thêm một phần tử."}
+{"n": 112, "label": "keep", "conf": "high", "reason": "CashOut công khai ở dòng 33 không có khóa tái nhập và gọi msg.sender ở dòng 38 trước khi trừ số dư ở dòng 40."}
+{"n": 113, "label": "drop", "conf": "high", "reason": "Độ dài History chỉ thay đổi qua push ở dòng 75, mỗi lần thêm đúng một phần tử."}
+{"n": 114, "label": "keep", "conf": "high", "reason": "Hàm CashOut công khai ở dòng 34–35 gọi msg.sender ở dòng 41 trước khi trừ số dư ở dòng 43, cho phép tái nhập."}
+{"n": 115, "label": "drop", "conf": "high", "reason": "Dòng 102 là nơi duy nhất thay đổi độ dài History và mỗi lần push chỉ thêm một phần tử."}
+{"n": 116, "label": "keep", "conf": "high", "reason": "Collect công khai ở dòng 55–57 cho phép hợp đồng gọi tái nhập qua dòng 63 trước khi số dư bị trừ ở dòng 65."}
+{"n": 117, "label": "drop", "conf": "high", "reason": "Mảng History khai báo ở dòng 72 chỉ tăng thêm một phần tử qua push ở dòng 83."}
+{"n": 118, "label": "keep", "conf": "high", "reason": "Collect công khai ở dòng 21–23 không có khóa chống tái nhập và gọi msg.sender ở dòng 29 trước khi trừ số dư ở dòng 31."}
+{"n": 119, "label": "drop", "conf": "high", "reason": "History được khai báo ở dòng 72 và chỉ tăng từng phần tử bằng push ở dòng 83."}
+{"n": 120, "label": "keep", "conf": "high", "reason": "Collect công khai gọi msg.sender ở dòng 29 trước khi trừ số dư ở dòng 31, nên có thể bị tái nhập mà không có khóa."}
+{"n": 121, "label": "keep", "conf": "high", "reason": "Lời gọi ở dòng 21 chuyển đủ gas cho bên gọi, còn số dư chưa bị xóa cho tới dòng 22 và không có khóa chống tái nhập."}
+{"n": 122, "label": "keep", "conf": "high", "reason": "Lệnh call tới msg.sender ở dòng 27 cho phép tái nhập trước khi số dư và thời điểm rút được cập nhật ở dòng 28–29."}
+{"n": 123, "label": "keep", "conf": "high", "reason": "Với cấu hình Solidity ở dòng 7, lời gọi tới hợp đồng của msg.sender ở dòng 21 có thể tái nhập sau kiểm tra dòng 26 nhưng trước cập nhật dòng 16."}
+{"n": 124, "label": "keep", "conf": "high", "reason": "Người rút tiền kiểm soát bên nhận ở dòng 24, còn số dư chỉ bị trừ ở dòng 27 và hàm không có khóa chống gọi lại."}
+{"n": 125, "label": "keep", "conf": "high", "reason": "Tiền nạp tạo số dư tại dòng 24–26, còn lời gọi ở dòng 18 cho phép tái nhập khi số dư chưa bị xóa tại dòng 20 và không có khóa bảo vệ."}
+{"n": 126, "label": "drop", "conf": "high", "reason": "Ánh xạ ở dòng 12 không có đường ghi số dư dương, nên lời gọi ở dòng 17 chỉ gửi 0 wei và dòng 19 chỉ ghi lại số 0."}
+{"n": 127, "label": "keep", "conf": "high", "reason": "Dòng 24 gọi msg.sender với đủ gas để tái nhập, trong khi số dư chỉ được đặt về 0 ở dòng 27 và không có khóa chống tái nhập."}
+{"n": 128, "label": "keep", "conf": "high", "reason": "Dòng 19 gọi msg.sender trước khi trừ credit ở dòng 20, nên bên nhận có thể gọi lại hàm rút tiền mà không bị chặn."}
+{"n": 129, "label": "drop", "conf": "high", "reason": "Hai khoản ETH ở dòng 534–535 chỉ trả cho các bên của kênh theo số dư đã được cả hai ký ở dòng 519–529."}
+{"n": 130, "label": "keep", "conf": "high", "reason": "Token do người tạo chọn ở dòng 405 có thể gọi lại lúc kênh còn mở ở dòng 804–813, khi tiền nạp bổ sung vẫn có thể được cộng lại ở dòng 766–781."}
+{"n": 131, "label": "keep", "conf": "high", "reason": "Token ở dòng 430 có thể gọi lại với tư cách bên A, lặp khoản hoàn ETH ở dòng 426 trước khi kênh bị xóa ở dòng 436."}
+{"n": 132, "label": "keep", "conf": "high", "reason": "Token do người tạo chọn ở dòng 405 có thể gọi sang hàm đóng kênh ở dòng 756–767 trước khi khoản nạp tại dòng 483 được ghi ở dòng 484."}
+{"n": 133, "label": "keep", "conf": "high", "reason": "Token do người tạo chọn ở dòng 405 có thể gọi sang hàm đóng kênh ở dòng 756–767 trước khi khoản nạp tại dòng 473 được ghi ở dòng 474."}
+{"n": 134, "label": "keep", "conf": "high", "reason": "Token do người tạo chọn có thể gọi lại lúc thiết lập kênh ở dòng 397–406, cho phép tham gia ở dòng 439–456 trước khi khoản nạp ban đầu được ghi ở dòng 415."}
+{"n": 135, "label": "keep", "conf": "high", "reason": "Token có thể gọi lại với tư cách bên I tại dòng 449 vì điều kiện ở dòng 441–442 vẫn thỏa cho đến khi kênh được đánh dấu mở ở dòng 456."}
+{"n": 136, "label": "keep", "conf": "high", "reason": "Vấn đề không chỉ là bộ đếm ở dòng 814: token ở dòng 804–808 có thể gọi lại khi kênh chưa đóng ở dòng 813 và khoản nạp bổ sung chưa bị xóa ở dòng 792–795."}
+{"n": 137, "label": "keep", "conf": "high", "reason": "Việc đóng cờ ở dòng 531 lại thỏa điều kiện hoàn tiền ở dòng 421–422, nên token ở dòng 539–540 có thể gọi sang hàm hoàn tiền với tư cách bên A."}
+{"n": 138, "label": "keep", "conf": "high", "reason": "Không chỉ bộ đếm ở dòng 457 bị cập nhật muộn: bên I có thể tham gia lại qua lời gọi token ở dòng 449 trước khi số dư và cờ mở được chốt ở dòng 450–456."}
+{"n": 139, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 417, lời gọi token ở dòng 406 cho phép bên I gọi hàm tham gia ở dòng 439–456 trước khi kênh được khởi tạo xong ở dòng 414–415."}
+{"n": 140, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 459, lời gọi token ở dòng 449 cho phép bên I tham gia lại trước khi số dư và cờ mở được chốt ở dòng 450–456."}
+{"n": 141, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 816, token ở dòng 804–808 có thể gọi lại trước khi cờ đóng được ghi ở dòng 813, trong khi tiền nạp bổ sung vẫn được tính ở dòng 766–781."}
+{"n": 142, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 545, token ở dòng 539–540 có thể gọi hoàn tiền với tư cách bên A vì dòng 531 đã đặt cờ đóng mà dòng 421 yêu cầu."}
+{"n": 143, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 433, token ở dòng 430 có thể gọi lại với tư cách bên A để lặp khoản hoàn ở dòng 426 trước khi kênh bị xóa ở dòng 436."}
+{"n": 144, "label": "keep", "conf": "high", "reason": "Ngoài sự kiện ở dòng 491, token ở dòng 473 hoặc 483 có thể gọi đóng kênh ở dòng 756–767 trước khi khoản nạp tương ứng được ghi ở dòng 474 hoặc 484."}
+{"n": 145, "label": "drop", "conf": "high", "reason": "Hai lời gọi ETH được báo ở dòng 534–535 đều dùng transfer với giới hạn 2300 gas."}
+{"n": 146, "label": "drop", "conf": "high", "reason": "Hai lời gọi ETH được báo ở dòng 798–799 đều dùng transfer với giới hạn 2300 gas."}
+{"n": 147, "label": "drop", "conf": "high", "reason": "Lời gọi ETH được báo ở dòng 426 dùng transfer với giới hạn 2300 gas."}
+{"n": 148, "label": "drop", "conf": "high", "reason": "Phí chỉ được chuyển cho bank do bên triển khai ấn định (dòng 27–28, 49), còn dòng 52 trả thưởng theo luật xổ số ở dòng 43–46."}
+{"n": 149, "label": "drop", "conf": "high", "reason": "Cả hai lệnh transfer ở dòng 49 và 52 chỉ cấp 2300 gas, dù pot được đặt lại sau đó ở dòng 55."}
+{"n": 150, "label": "drop", "conf": "high", "reason": "Lệnh gửi ở dòng 35 chỉ chuyển ETH cho owner, được gán khi triển khai ở dòng 17–18."}
+{"n": 151, "label": "keep", "conf": "high", "reason": "Giá trị trả về của owner.send ở dòng 35 bị bỏ qua."}
+{"n": 152, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lastInvestor.send ở dòng 34 bị bỏ qua."}
+{"n": 153, "label": "drop", "conf": "high", "reason": "Cả hai lệnh send ở dòng 34–35 chỉ cấp 2300 gas, dù trạng thái được cập nhật sau đó ở dòng 37–39."}
+{"n": 154, "label": "drop", "conf": "high", "reason": "Dòng 27–31 luôn truyền thời gian khối hiện tại làm rand, nên điều kiện ở dòng 13 không thể dẫn tới lệnh gửi ở dòng 17."}
+{"n": 155, "label": "keep", "conf": "high", "reason": "Dòng 14 bỏ qua giá trị trả về của send khi gửi lại msg.value."}
+{"n": 156, "label": "keep", "conf": "high", "reason": "Dòng 17 bỏ qua giá trị trả về của send khi gửi số dư cho leader."}
+{"n": 157, "label": "drop", "conf": "high", "reason": "Khoản chuyển ở dòng 22 là tiền thưởng theo luật roulette tại các dòng 16–21."}
+{"n": 158, "label": "drop", "conf": "high", "reason": "Hàm nội bộ ở dòng 185–190 chỉ trả thưởng cho người thắng theo điều kiện ở dòng 153–157."}
+{"n": 159, "label": "drop", "conf": "high", "reason": "Khoản thua ở dòng 162 và 213 chỉ được gửi đến địa chỉ `whale` cố định khi triển khai ở dòng 67–74."}
+{"n": 160, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp ở dòng 213 không được kiểm tra."}
+{"n": 161, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp ở dòng 201 không được kiểm tra."}
+{"n": 162, "label": "drop", "conf": "high", "reason": "Lệnh gọi ở dòng 201 nhắm đến `whale` do người triển khai chọn ở dòng 73 và chỉ cập nhật bộ đếm ở dòng 202."}
+{"n": 163, "label": "drop", "conf": "high", "reason": "Tiền cược đã được xóa ở dòng 150–151 trước khi gọi `whale` cố định ở dòng 73 và 213, rồi chỉ cập nhật bộ đếm ở dòng 214."}
+{"n": 164, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 215 không tạo lợi thế tái nhập sau lệnh gọi đến `whale` cố định ở dòng 73 và 213."}
+{"n": 165, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 203 không tạo lợi thế tái nhập sau lệnh gọi đến `whale` cố định ở dòng 73 và 201."}
+{"n": 166, "label": "drop", "conf": "high", "reason": "Lệnh `transfer` ở dòng 190 chỉ cấp 2.300 gas và sau đó chỉ phát sự kiện ở dòng 191."}
+{"n": 167, "label": "keep", "conf": "high", "reason": "Lệnh gọi cấp thấp a.call() ở dòng 12 bỏ qua giá trị trả về."}
+{"n": 168, "label": "drop", "conf": "high", "reason": "Dòng 431–433 cho phép gọi công khai nhưng ETH chỉ được gửi đến chủ sở hữu xác lập tại dòng 204–206."}
+{"n": 169, "label": "drop", "conf": "high", "reason": "Lệnh transfer tại dòng 374 là lời gọi ERC20 cấp cao, không thuộc SWC-104 theo tiêu chí đã cho."}
+{"n": 170, "label": "drop", "conf": "high", "reason": "Chỉ chủ sở hữu được gọi hàm và chọn hợp đồng token tại dòng 366–374, còn bộ đếm tăng tại dòng 375 chỉ dùng để đánh chỉ mục bản ghi ở dòng 370."}
+{"n": 171, "label": "keep", "conf": "high", "reason": "Dòng 439 bỏ qua giá trị trả về của send dù hàm giới hạn người gọi ở dòng 437."}
+{"n": 172, "label": "keep", "conf": "high", "reason": "Điều kiện tại dòng 463 chỉ kiểm tra người gọi, còn kết quả của send tại dòng 465 bị bỏ qua."}
+{"n": 173, "label": "drop", "conf": "high", "reason": "Địa chỉ migrationAgent cố định tại dòng 172, và trạng thái được cập nhật ở dòng 476–478 trước lời gọi ở dòng 479, sau đó chỉ phát sự kiện ở dòng 480."}
+{"n": 174, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của call ở dòng 14 và vẫn trả true ở dòng 16."}
+{"n": 175, "label": "keep", "conf": "high", "reason": "Lệnh token.call ở dòng 44 bỏ qua giá trị trả về dù hàm có onlyOwner ở dòng 41."}
+{"n": 176, "label": "keep", "conf": "high", "reason": "Dòng 44 bỏ qua giá trị trả về của lời gọi cấp thấp token.call."}
+{"n": 177, "label": "keep", "conf": "high", "reason": "Kiểm tra chủ sở hữu ở dòng 27 không thay thế việc kiểm tra kết quả của call ở dòng 29."}
+{"n": 178, "label": "drop", "conf": "high", "reason": "Dòng 26 chuyển toàn bộ số dư cho Owner nên dòng 27 chỉ có thể chuyển 0 wei cho người gọi."}
+{"n": 179, "label": "keep", "conf": "high", "reason": "Dòng 45 bỏ qua giá trị trả về của lời gọi cấp thấp adr.call."}
+{"n": 180, "label": "keep", "conf": "high", "reason": "Giá trị trả về của call ở dòng 16 bị bỏ qua và hàm luôn trả về true ở dòng 18."}
+{"n": 181, "label": "keep", "conf": "high", "reason": "Lệnh call ở dòng 19 bỏ qua giá trị trả về và hàm vẫn trả về true ở dòng 21 dù lệnh gọi thất bại."}
+{"n": 182, "label": "keep", "conf": "high", "reason": "Kết quả của lời gọi cấp thấp ở dòng 17 bị bỏ qua và hàm vẫn trả true ở dòng 19."}
+{"n": 183, "label": "keep", "conf": "high", "reason": "Dòng 21 bỏ qua kết quả của call, còn dòng 22 chỉ kiểm tra một lời gọi khác."}
+{"n": 184, "label": "drop", "conf": "high", "reason": "Dù hàm là công khai, dòng 22 chỉ chuyển ETH cho owner, được gán khi triển khai ở dòng 14–16."}
+{"n": 185, "label": "drop", "conf": "high", "reason": "Địa chỉ do người gọi chọn ở dòng 24 chỉ nhận 0 wei ở dòng 27."}
+{"n": 186, "label": "drop", "conf": "high", "reason": "Dòng 19 bỏ qua kết quả của lời gọi ERC20 cấp cao, không thuộc SWC-104."}
+{"n": 187, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi cấp thấp ở dòng 27 bị bỏ qua dù chỉ gửi 0 wei."}
+{"n": 188, "label": "keep", "conf": "high", "reason": "Dòng 29 bỏ qua giá trị trả về của lời gọi cấp thấp."}
+{"n": 189, "label": "keep", "conf": "high", "reason": "Lệnh call ở dòng 33 bỏ qua giá trị trả về dù sendMoney có onlyOwner ở dòng 31."}
+{"n": 190, "label": "drop", "conf": "high", "reason": "Dòng 89 dùng onlyOwner kiểm tra owner của Ownable ở dòng 12 và 30–33, còn dòng 54–58 chỉ đổi biến owner riêng của Token ở dòng 38."}
+{"n": 191, "label": "keep", "conf": "high", "reason": "Dòng 44 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới token."}
+{"n": 192, "label": "drop", "conf": "high", "reason": "Các dòng 1544, 1676 và 1782 truyền msg.value vào _bid, nên dòng 1307 chỉ hoàn phần tiền đặt giá vượt giá mua tính ở dòng 1302."}
+{"n": 193, "label": "drop", "conf": "high", "reason": "Chỉ NFT được thêm một phần tử vào CommonPanda (1793–1799); các dòng 1816–1824 chỉ đọc độ dài hoặc tăng chỉ số."}
+{"n": 194, "label": "drop", "conf": "high", "reason": "Chỉ hợp đồng NFT được thêm từng phần tử vào RarePanda ở dòng 1796–1800; dòng 1811–1813 chỉ đọc độ dài và tăng chỉ số."}
+{"n": 195, "label": "drop", "conf": "high", "reason": "Lệnh bid ở dòng 2184 gọi hợp đồng đấu giá do CEO chọn (2054–2061), còn các khoản trả ETH chỉ dùng transfer (1295, 1307)."}
+{"n": 196, "label": "drop", "conf": "high", "reason": "CEO chọn geneScience ở dòng 815–822, còn khoản gửi cho người gọi có quyền ở dòng 1094 và 1152 chỉ cấp 2300 gas."}
+{"n": 197, "label": "drop", "conf": "high", "reason": "Dòng 1961 bỏ qua kết quả của lời gọi ERC20.transfer cấp cao, không thuộc SWC-104."}
+{"n": 198, "label": "drop", "conf": "high", "reason": "Các lời gọi trước khi tạo panda ở dòng 439–455 chỉ tới geneScience do CEO cấu hình ở dòng 815–822."}
+{"n": 199, "label": "drop", "conf": "high", "reason": "giveBirth chỉ dành cho cấp quản lý (1091–1094), còn GeneScience được CEO cấu hình (815–822)."}
+{"n": 200, "label": "drop", "conf": "high", "reason": "Các lời gọi ở dòng 858, 953 và 991 chỉ tới geneScience do CEO chọn ở dòng 815–822."}
+{"n": 201, "label": "drop", "conf": "high", "reason": "Lời gọi trước khi tăng chỉ số hồi chiêu (858–859) chỉ tới GeneScience do CEO cấu hình (815–822)."}
+{"n": 202, "label": "drop", "conf": "high", "reason": "Token phải được COO cho phép ở dòng 1890–1892 và 2128–2129, còn phiên đấu giá đã bị xóa ở dòng 1993 trước các lời gọi ở dòng 2005–2007."}
+{"n": 203, "label": "drop", "conf": "high", "reason": "Các lời gọi trước khi cập nhật hồi chiêu của con mẹ (991, 1011–1012, 858) chỉ tới GeneScience do CEO chọn (815–822)."}
+{"n": 204, "label": "drop", "conf": "high", "reason": "Lời gọi ở dòng 991 qua dòng 1002 chỉ tới geneScience do CEO chọn ở dòng 815–822."}
+{"n": 205, "label": "drop", "conf": "high", "reason": "Các lời gọi trước và trong cập nhật hồi chiêu của con bố (991, 1011, 852–859) chỉ tới GeneScience do CEO chọn (815–822)."}
+{"n": 206, "label": "keep", "conf": "high", "reason": "Dòng 2467 bỏ qua giá trị bool trả về từ send nên không kiểm tra việc gửi tiền có thất bại hay không."}
+{"n": 207, "label": "keep", "conf": "high", "reason": "Dòng 1152 gọi send nhưng không kiểm tra giá trị trả về."}
+{"n": 208, "label": "drop", "conf": "high", "reason": "Dòng 1652 chỉ cho hợp đồng NFT gọi, và lời gọi ký quỹ ở dòng 1653 cũng tới chính hợp đồng NFT được cố định ở dòng 1474–1480."}
+{"n": 209, "label": "drop", "conf": "high", "reason": "Các khoản ETH dùng transfer (1295, 1307), còn lệnh chuyển NFT ở dòng 1783 gọi hợp đồng cố định từ lúc triển khai (1223, 1474–1480)."}
+{"n": 210, "label": "drop", "conf": "high", "reason": "Các lời gọi trước khi cập nhật bộ đếm và quyền sở hữu ở dòng 470 và 501 chỉ tới geneScience do CEO chọn ở dòng 815–822."}
+{"n": 211, "label": "drop", "conf": "high", "reason": "Chỉ NFT được tạo phiên (1890), và lệnh ký quỹ ở dòng 1894 gọi chính NFT đã cố định khi triển khai (1214, 1474–1480)."}
+{"n": 212, "label": "drop", "conf": "high", "reason": "giveBirth chỉ dành cho cấp quản lý ở dòng 1094 và các lời gọi ở dòng 1122–1134 chỉ tới geneScience do CEO chọn ở dòng 815–822."}
+{"n": 213, "label": "drop", "conf": "high", "reason": "Kiểm tra chủ sở hữu và ký quỹ (1522–1523) đều gọi NFT cố định từ lúc triển khai (1205, 1214, 1474–1480)."}
+{"n": 214, "label": "drop", "conf": "high", "reason": "Trước khi ghi childOwner ở dòng 1022, các lời gọi ở dòng 858, 953 và 991 chỉ tới geneScience do CEO chọn ở dòng 815–822."}
+{"n": 215, "label": "drop", "conf": "high", "reason": "Token phải được COO cho phép khi niêm yết (1861–1866, 1892, 2128–2129), và phiên đã bị xóa trước khi gọi token rồi cộng phí (1993–2008)."}
+{"n": 216, "label": "drop", "conf": "high", "reason": "Dòng 1733–1734 chỉ cho hợp đồng NFT cố định ở dòng 1474–1480 yêu cầu ký quỹ trên chính hợp đồng đó."}
+{"n": 217, "label": "drop", "conf": "high", "reason": "Chỉ CEO được chọn hợp đồng ứng viên và gọi kiểm tra trước khi gán saleAuction (2032–2039)."}
+{"n": 218, "label": "drop", "conf": "high", "reason": "Dòng 1247 xóa phiên trước khi trả NFT qua hợp đồng cố định ở dòng 1223 và 1480, nên việc dọn ánh xạ ở dòng 1955 không mở lại phiên."}
+{"n": 219, "label": "drop", "conf": "high", "reason": "Trước khi xóa quyền phối giống và ghi chủ con non (1016–1022), các lời gọi chỉ tới GeneScience do CEO chọn (815–822, 858, 991)."}
+{"n": 220, "label": "drop", "conf": "high", "reason": "Dòng 1761–1762 chỉ cho hợp đồng NFT cố định ở dòng 1474–1480 yêu cầu ký quỹ trên chính hợp đồng đó."}
+{"n": 221, "label": "drop", "conf": "high", "reason": "Chỉ CEO được chọn và gọi ứng viên GeneScience trước khi lưu địa chỉ (815–822)."}
+{"n": 222, "label": "drop", "conf": "high", "reason": "Chỉ CEO được chọn và kiểm tra hợp đồng ứng viên ở dòng 2042–2046 trước khi lưu địa chỉ ở dòng 2049."}
+{"n": 223, "label": "drop", "conf": "high", "reason": "Chỉ CEO được chọn hợp đồng ứng viên và gọi kiểm tra trước khi gán siringAuction (2054–2061)."}
+{"n": 224, "label": "drop", "conf": "high", "reason": "Lời gọi chuyển ETH ở dòng 2184 chỉ tới siringAuction do CEO chọn ở dòng 2054–2061."}
+{"n": 225, "label": "drop", "conf": "high", "reason": "Sự kiện Abortion (1136) theo sau lời gọi GeneScience ở dòng 1122, với địa chỉ chỉ CEO được cấu hình (815–822)."}
+{"n": 226, "label": "drop", "conf": "high", "reason": "Lời gọi ở dòng 2184 tới siringAuction do CEO chọn ở dòng 2054–2061, nên sự kiện ở dòng 1025 không cho thấy tái nhập."}
+{"n": 227, "label": "drop", "conf": "high", "reason": "Trước sự kiện AuctionCreated (1237–1242), lệnh ký quỹ ở dòng 1734 chỉ gọi NFT cố định khi triển khai (1214, 1474–1480)."}
+{"n": 228, "label": "drop", "conf": "high", "reason": "Phiên đã bị xóa ở dòng 1247 trước khi trả NFT ở dòng 1248 và phát sự kiện ở dòng 1249."}
+{"n": 229, "label": "drop", "conf": "high", "reason": "Trước sự kiện Pregnant (1025), các lời gọi trên đường phối giống (953, 991, 858, 1080) chỉ tới GeneScience do CEO chọn (815–822)."}
+{"n": 230, "label": "drop", "conf": "high", "reason": "Lời gọi ký quỹ ở dòng 1653 chỉ tới hợp đồng NFT cố định ở dòng 1474–1480, trước khi phát sự kiện ở dòng 1237."}
+{"n": 231, "label": "drop", "conf": "high", "reason": "Trước sự kiện AuctionCreated (1237–1242), lệnh ký quỹ ở dòng 1762 chỉ gọi NFT cố định khi triển khai (1214, 1474–1480)."}
+{"n": 232, "label": "drop", "conf": "high", "reason": "Các lời gọi trước khi phát sự kiện ở dòng 404 và 491 chỉ tới geneScience do CEO chọn ở dòng 815–822."}
+{"n": 233, "label": "drop", "conf": "high", "reason": "Các lời gọi trước sự kiện Pregnant (1025) chỉ tới GeneScience do CEO cấu hình (815–822, 858, 991)."}
+{"n": 234, "label": "drop", "conf": "high", "reason": "Các kiểm tra sở hữu và ký quỹ ở dòng 1522–1523 chỉ gọi hợp đồng NFT được cố định ở dòng 1474–1480."}
+{"n": 235, "label": "drop", "conf": "high", "reason": "Các lời gọi trước khi phát Birth và Transfer (491–501, 404) chỉ tới GeneScience do CEO chọn (815–822, 439–455)."}
+{"n": 236, "label": "drop", "conf": "high", "reason": "Phiên đã bị xóa ở dòng 1993 trước khi gọi token được phép ở dòng 1892 và 2005–2007, nên không thể đặt giá lại cho phiên đó."}
+{"n": 237, "label": "drop", "conf": "high", "reason": "Trước sự kiện AuctionERC20Created (1918–1924), lệnh ký quỹ ở dòng 1894 chỉ gọi NFT cố định khi triển khai (1214, 1474–1480)."}
+{"n": 238, "label": "drop", "conf": "high", "reason": "Cả hai lệnh transfer ở dòng 1295 và 1307 chỉ cấp 2300 gas, sau khi phiên đã bị xóa ở dòng 1277."}
+{"n": 239, "label": "drop", "conf": "high", "reason": "Các khoản ETH ở dòng 1295 và 1307 chỉ dùng transfer với 2300 gas, và phiên đã bị xóa ở dòng 1277."}
+{"n": 240, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 1152 chỉ cấp 2300 gas và trạng thái mang thai đã được xóa ở dòng 1145."}
+{"n": 241, "label": "drop", "conf": "high", "reason": "Dòng 16 chuyển toàn bộ số dư cho Owner nên dòng 17 chỉ có thể chuyển 0 wei cho người gọi."}
+{"n": 242, "label": "keep", "conf": "high", "reason": "Dòng 29 bỏ qua giá trị trả về của lời gọi cấp thấp adr.call."}
+{"n": 243, "label": "drop", "conf": "high", "reason": "Dòng 26 chuyển hết số dư cho Owner, nên dòng 27 chỉ chuyển 0 wei nếu được thực thi."}
+{"n": 244, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp ở dòng 45 bị bỏ qua."}
+{"n": 245, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển toàn bộ số dư cho Owner trước, nên dòng 26 chỉ có thể chuyển 0 wei."}
+{"n": 246, "label": "keep", "conf": "high", "reason": "Dòng 44 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới adr."}
+{"n": 247, "label": "drop", "conf": "high", "reason": "Khoản thua ở dòng 159 được chuyển tại dòng 210 đến whale cố định do người triển khai chọn ở dòng 73."}
+{"n": 248, "label": "drop", "conf": "high", "reason": "Khoản chuyển ở dòng 187 là tiền thưởng theo luật chơi, chỉ được gọi từ nhánh thắng ở dòng 152–154."}
+{"n": 249, "label": "keep", "conf": "high", "reason": "Dòng 210 bỏ qua kết quả của lời gọi cấp thấp đến whale."}
+{"n": 250, "label": "keep", "conf": "high", "reason": "Dòng 198 bỏ qua kết quả của lời gọi cấp thấp đến whale."}
+{"n": 251, "label": "drop", "conf": "high", "reason": "Lời gọi ở dòng 198 chỉ đến whale do người triển khai chọn ở dòng 73, và cập nhật ở dòng 199 chỉ ghi tổng tiền quyên góp."}
+{"n": 252, "label": "drop", "conf": "high", "reason": "Lời gọi ở dòng 210 đến whale cố định tại dòng 73, sau khi trạng thái cược đã được xóa ở dòng 147–148."}
+{"n": 253, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 200 theo sau lời gọi ở dòng 198 đến whale cố định tại dòng 73, còn dòng 199 chỉ cập nhật tổng tiền quyên góp."}
+{"n": 254, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 212 theo sau lời gọi ở dòng 210 đến whale cố định tại dòng 73, khi trạng thái cược đã được xóa ở dòng 147–148."}
+{"n": 255, "label": "drop", "conf": "high", "reason": "Lệnh transfer ở dòng 187 chỉ cấp 2300 gas và sau đó chỉ phát sự kiện ở dòng 188."}
+{"n": 256, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển hết số dư cho Owner trước, nên dòng 26 chỉ chuyển 0 wei cho người gọi."}
+{"n": 257, "label": "keep", "conf": "high", "reason": "Dòng 44 bỏ qua giá trị trả về của lệnh gọi cấp thấp."}
+{"n": 258, "label": "drop", "conf": "high", "reason": "Dòng 82 chỉ đọc độ dài, còn dòng 88 là nơi duy nhất thay đổi độ dài và chỉ thêm một phần tử."}
+{"n": 259, "label": "keep", "conf": "high", "reason": "Dòng 56 bỏ qua giá trị trả về của lời gọi cấp thấp."}
+{"n": 260, "label": "drop", "conf": "high", "reason": "Cờ khóa được bật trước hoàn tiền và chỉ hạ sau đó (dòng 115–121), chặn gọi lại request và cancel (dòng 101–103, 197–199)."}
+{"n": 261, "label": "drop", "conf": "high", "reason": "Phí được đánh dấu đã hủy và cờ khóa được bật trước khi hoàn tiền (dòng 209–214), chặn gọi lại request và cancel (dòng 101–103, 197–199)."}
+{"n": 262, "label": "drop", "conf": "high", "reason": "Nhánh tạm dừng giữ cờ khóa suốt cuộc gọi hoàn tiền (dòng 105–110), chặn gọi lại request và cancel (dòng 101–103, 197–199)."}
+{"n": 263, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi hoàn phí ở dòng 180 bị bỏ qua."}
+{"n": 264, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi callback ở dòng 192 bị bỏ qua."}
+{"n": 265, "label": "keep", "conf": "high", "reason": "Lệnh send chuyển phí ở dòng 175 không kiểm tra kết quả."}
+{"n": 266, "label": "keep", "conf": "high", "reason": "Lệnh send chuyển phí hủy ở dòng 162 không kiểm tra kết quả."}
+{"n": 267, "label": "drop", "conf": "high", "reason": "Yêu cầu đã được đánh dấu hoàn tất ở dòng 168–169 và cả hai cuộc gọi đều diễn ra khi cờ khóa đang bật (dòng 178–181, 190–193)."}
+{"n": 268, "label": "drop", "conf": "high", "reason": "Khoản phí đã được xử lý ở dòng 168–169 và cuộc gọi hoàn tiền diễn ra dưới cờ khóa riêng ở dòng 178–181."}
+{"n": 269, "label": "drop", "conf": "high", "reason": "Dòng 181 chỉ hạ cờ khóa sau cuộc gọi hoàn tiền ở dòng 180, khi trạng thái yêu cầu đã được cập nhật ở dòng 168–169."}
+{"n": 270, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 215 không tạo lợi thế gọi lại vì phí đã được đánh dấu đã hủy và cuộc gọi hoàn tiền có khóa (dòng 209–214)."}
+{"n": 271, "label": "drop", "conf": "high", "reason": "Sự kiện ở dòng 185 không làm trạng thái mất nhất quán vì yêu cầu đã hoàn tất ở dòng 168–169 và cuộc gọi hoàn tiền có khóa ở dòng 178–181."}
+{"n": 272, "label": "drop", "conf": "high", "reason": "Dòng 162 chỉ dùng send với 2300 gas để trả cho địa chỉ SGX cố định ở dòng 24."}
+{"n": 273, "label": "drop", "conf": "high", "reason": "Lệnh send ở dòng 175 chỉ cấp 2300 gas cho địa chỉ SGX cố định ở dòng 24, sau khi yêu cầu đã hoàn tất ở dòng 168–169."}
+{"n": 274, "label": "keep", "conf": "high", "reason": "Dòng 44 bỏ qua giá trị trả về của token.call."}
+{"n": 275, "label": "drop", "conf": "high", "reason": "Lệnh chuyển ETH ở dòng 138 chỉ trả cho owner, không cho người gọi chọn người nhận."}
+{"n": 276, "label": "keep", "conf": "high", "reason": "Dòng 55 bỏ qua giá trị trả về của lời gọi cấp thấp."}
+{"n": 277, "label": "drop", "conf": "high", "reason": "Dù mảng được cập nhật ở dòng 140, lệnh transfer ở dòng 138 chỉ cấp 2300 gas."}
+{"n": 278, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send ở dòng 54 bị bỏ qua và hàm vẫn trả về true ở dòng 56."}
+{"n": 279, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send ở dòng 65 bị bỏ qua và hàm vẫn trả về true ở dòng 66."}
+{"n": 280, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua kết quả call ở dòng 31 và luôn trả về true nếu chạy đến dòng 33."}
+{"n": 281, "label": "keep", "conf": "high", "reason": "Dòng 16 bỏ qua kết quả của call, còn dòng 18 luôn trả về true nếu vòng lặp kết thúc."}
+{"n": 282, "label": "keep", "conf": "high", "reason": "Dòng 75 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới extra[3]."}
+{"n": 283, "label": "keep", "conf": "high", "reason": "Dòng 69 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới extra[0]."}
+{"n": 284, "label": "keep", "conf": "high", "reason": "Dòng 71 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới extra[1]."}
+{"n": 285, "label": "keep", "conf": "high", "reason": "Dòng 73 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới extra[2]."}
+{"n": 286, "label": "keep", "conf": "high", "reason": "Dòng 102 bỏ qua giá trị trả về của lệnh gọi cấp thấp tới target[0]."}
+{"n": 287, "label": "keep", "conf": "high", "reason": "Dòng 14 bỏ qua giá trị trả về của lệnh gọi cấp thấp."}
+{"n": 288, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call ở dòng 33 không được kiểm tra."}
+{"n": 289, "label": "keep", "conf": "high", "reason": "Bất kỳ ai cũng có thể đăng ký ở dòng 71–74, đặt tùy ý độ dài `seed` ở dòng 113–114 rồi ghi ngoài vùng lưu trữ ban đầu qua dòng 109–110."}
+{"n": 290, "label": "drop", "conf": "high", "reason": "Độ dài `players` chỉ tăng từng phần tử qua `push` ở dòng 71–74, không có phép gán độ dài tùy ý."}
+{"n": 291, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp ở dòng 106 không được kiểm tra."}
+{"n": 292, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp ở dòng 133 không được kiểm tra."}
+{"n": 293, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh gọi cấp thấp ở dòng 100 không được kiểm tra."}
+{"n": 294, "label": "keep", "conf": "high", "reason": "Lệnh call ở dòng 25 cấp gas cho bên gọi tái nhập withdraw trước khi số dư của họ bị xóa ở dòng 26, và hàm không có khóa chống tái nhập."}
+{"n": 295, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp ở dòng 25 bị bỏ qua."}
+{"n": 296, "label": "keep", "conf": "high", "reason": "Dòng 14 bỏ qua giá trị trả về của lời gọi cấp thấp."}
+{"n": 297, "label": "keep", "conf": "high", "reason": "Dòng 14 gọi target bằng call cấp thấp nhưng bỏ qua giá trị trả về."}
+{"n": 298, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển hết số dư cho Owner trước, nên dòng 26 không còn ETH để trả cho người gọi."}
+{"n": 299, "label": "keep", "conf": "high", "reason": "Điều kiện ở dòng 42 chỉ kiểm tra quyền gọi, còn kết quả của lời gọi cấp thấp ở dòng 44 bị bỏ qua."}
+{"n": 300, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua kết quả caddress.call ở dòng 16 và luôn trả về true khi vòng lặp kết thúc ở dòng 18."}
+{"n": 301, "label": "drop", "conf": "high", "reason": "Dòng 20 chuyển hết số dư cho Owner, nên dòng 21 chỉ có thể gửi 0 wei nếu được thực thi."}
+{"n": 302, "label": "keep", "conf": "high", "reason": "Kiểm tra chủ sở hữu ở dòng 37 không kiểm tra giá trị trả về của call ở dòng 39."}
+{"n": 303, "label": "drop", "conf": "high", "reason": "Hàm gửi tiền ở dòng 323–324 chỉ phục vụ hoàn tiền quyên góp trong giới hạn đã đóng (217–223) hoặc rút phí bởi chủ hợp đồng hay bot (239–260)."}
+{"n": 304, "label": "drop", "conf": "high", "reason": "Dù vé chỉ được ghi sau lời gọi (150–156), địa chỉ whale do bên triển khai ấn định và người đặt cược không thể thay đổi (80–88)."}
+{"n": 305, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lời gọi cấp thấp ở dòng 150 bị bỏ qua, và dòng 151 vẫn cộng tiền vào tổng đã chuyển."}
+{"n": 306, "label": "drop", "conf": "high", "reason": "Bộ đếm tăng sau lời gọi ở dòng 150–151, nhưng địa chỉ whale do bên triển khai ấn định (80–88)."}
+{"n": 307, "label": "drop", "conf": "high", "reason": "Việc phát sự kiện ở dòng 158 không tự tạo lợi thế tái nhập, và đích gọi ở dòng 150 do bên triển khai ấn định (80–88)."}
+{"n": 308, "label": "drop", "conf": "high", "reason": "Phí bot được trừ sau khi gửi tiền (259–260), nhưng send ở dòng 324 chỉ cấp 2300 gas."}
+{"n": 309, "label": "drop", "conf": "high", "reason": "Dù trạng thái hoàn tiền được cập nhật sau đó (316–318), transfer ở dòng 313 chỉ cấp 2300 gas."}
+{"n": 310, "label": "drop", "conf": "high", "reason": "Khoản thắng ở dòng 194 được trả bằng transfer chỉ cấp 2300 gas (302), dù vé được tất toán sau đó (200–201)."}
+{"n": 311, "label": "drop", "conf": "high", "reason": "Transfer ở dòng 302 chỉ cấp 2300 gas và dòng 303 chỉ phát sự kiện."}
+{"n": 312, "label": "drop", "conf": "high", "reason": "Send ở dòng 324 chỉ cấp 2300 gas và các nhánh sau đó chỉ phát sự kiện rồi trả kết quả (325–330)."}
+{"n": 313, "label": "drop", "conf": "high", "reason": "Dù phí được trừ sau khi gửi (246–247), send ở dòng 324 chỉ cấp 2300 gas."}
+{"n": 314, "label": "drop", "conf": "high", "reason": "Dù số dư quyên góp được trừ sau khi gửi (222–223), send ở dòng 324 chỉ cấp 2300 gas."}
+{"n": 315, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển hết số dư cho Owner trước, nên dòng 26 không còn ETH để trả cho người gọi."}
+{"n": 316, "label": "keep", "conf": "high", "reason": "Điều kiện ở dòng 42 chỉ kiểm tra quyền gọi, còn kết quả của lời gọi cấp thấp ở dòng 44 bị bỏ qua."}
+{"n": 317, "label": "drop", "conf": "high", "reason": "Dòng 20 chuyển hết số dư cho Owner, nên dòng 21 chỉ có thể chuyển 0 wei cho người gọi."}
+{"n": 318, "label": "keep", "conf": "high", "reason": "Dòng 39 bỏ qua kết quả của lời gọi cấp thấp dù dòng 37 giới hạn người gọi là Owner."}
+{"n": 319, "label": "keep", "conf": "high", "reason": "Kết quả của call ở dòng 17 bị bỏ qua và hàm vẫn trả về true ở dòng 19."}
+{"n": 320, "label": "drop", "conf": "high", "reason": "Độ dài transfers chỉ thay đổi ở dòng 73 bằng cách cộng số phần tử đầu vào trong fill, hàm chỉ owner được gọi theo dòng 19 và 66."}
+{"n": 321, "label": "drop", "conf": "high", "reason": "Chỉ owner được gọi run và fill (dòng 19, 66, 87), và next được đặt bằng độ dài mảng ở dòng 94 để chặn xử lý lặp trước lệnh transfer ở dòng 102."}
+{"n": 322, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call cấp thấp ở dòng 30 bị bỏ qua."}
+{"n": 323, "label": "keep", "conf": "high", "reason": "Giá trị trả về của lệnh call trong vòng lặp ở dòng 18 bị bỏ qua."}
+{"n": 324, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua giá trị trả về của call ở dòng 16 rồi chuyển số dư cho chủ sở hữu ở dòng 17."}
+{"n": 325, "label": "drop", "conf": "high", "reason": "Dòng 25 chuyển hết số dư cho Owner trước nên dòng 26 chỉ có thể chuyển 0 wei."}
+{"n": 326, "label": "keep", "conf": "high", "reason": "Dòng 44 bỏ qua giá trị trả về của lệnh call, dù chỉ Owner được gọi hàm theo dòng 42."}
+{"n": 327, "label": "keep", "conf": "high", "reason": "Dòng 141 bỏ qua giá trị trả về của send."}
+{"n": 328, "label": "keep", "conf": "high", "reason": "Dòng 109 bỏ qua giá trị trả về của send."}
+{"n": 329, "label": "drop", "conf": "high", "reason": "Dù trạng thái được cập nhật ở các dòng 146–157, lệnh send ở dòng 141 chỉ cấp 2300 gas."}
+{"n": 330, "label": "drop", "conf": "high", "reason": "Dù cờ được đặt sau ở dòng 111, lệnh send ở dòng 109 chỉ cấp 2300 gas."}
+{"n": 331, "label": "drop", "conf": "high", "reason": "Độ dài pastMonarchs chỉ tăng một phần tử qua push ở dòng 138; dòng 85 chỉ đọc độ dài."}
+{"n": 332, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send ở dòng 118 bị bỏ qua trước khi cập nhật valuePaid ở dòng 119."}
+{"n": 333, "label": "keep", "conf": "high", "reason": "Lệnh send trả tiền bồi thường ở dòng 132 không được kiểm tra kết quả."}
+{"n": 334, "label": "keep", "conf": "high", "reason": "Dù hàm bị giới hạn bởi onlywizard ở dòng 172, kết quả send ở dòng 174 vẫn bị bỏ qua."}
+{"n": 335, "label": "keep", "conf": "high", "reason": "Hàm bỏ qua kết quả send ở dòng 110 và thoát ngay ở dòng 111."}
+{"n": 336, "label": "drop", "conf": "high", "reason": "Các lệnh send ở dòng 118 và 132 chỉ cấp 2.300 gas, dù trạng thái được cập nhật sau đó ở dòng 138–164."}
+{"n": 337, "label": "keep", "conf": "high", "reason": "Bất kỳ ai cũng có thể đặt cờ ở dòng 21 rồi rút toàn bộ số dư về mình ở các dòng 24–27."}
+{"n": 338, "label": "keep", "conf": "high", "reason": "Dòng 27 bỏ qua giá trị trả về của send."}
+{"n": 339, "label": "keep", "conf": "high", "reason": "Dòng 20 bỏ qua giá trị trả về của send."}
+{"n": 340, "label": "drop", "conf": "high", "reason": "Dù cờ được đặt sau ở dòng 21, lệnh send ở dòng 20 chỉ cấp 2300 gas."}
+{"n": 341, "label": "keep", "conf": "high", "reason": "Giá trị trả về của send ở dòng 14 bị bỏ qua."}
+{"n": 342, "label": "keep", "conf": "high", "reason": "Khác với lệnh call được kiểm tra ở dòng 12, lệnh call ở dòng 17 bỏ qua giá trị trả về."}

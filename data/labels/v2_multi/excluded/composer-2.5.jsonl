@@ -1,0 +1,343 @@
+{"n": 0, "label": "drop", "conf": "high", "reason": "PushBonusCode chỉ push mảng bonusCodes tại dòng 22, không gán length tùy ý."}
+{"n": 1, "label": "keep", "conf": "high", "reason": "withdraw() dòng 32 transfer ETH cho msg.sender không có kiểm soát truy cập."}
+{"n": 2, "label": "drop", "conf": "high", "reason": "controlled-delegatecall nằm ngoài định nghĩa SWC-104 unchecked call."}
+{"n": 3, "label": "drop", "conf": "high", "reason": "delegatecall dòng 31 không thuộc nhóm unchecked-lowlevel theo criteria."}
+{"n": 4, "label": "keep", "conf": "high", "reason": "set() dòng 17 cho phép đặt map.length = key+1 tùy ý."}
+{"n": 5, "label": "keep", "conf": "high", "reason": "Dòng 20 dùng tx.origin == owner nên kẻ tấn công qua contract có thể chuyển ETH tới receiver tùy ý."}
+{"n": 6, "label": "keep", "conf": "high", "reason": "Dòng 20 authorize bằng tx.origin thay vì msg.sender, dễ bị lừa qua ví trung gian."}
+{"n": 7, "label": "keep", "conf": "high", "reason": "Dong 279 goi call.value truoc khi delete m_txs o dong 284, cho phep reentrancy qua xac nhan da chu ky."}
+{"n": 8, "label": "drop", "conf": "high", "reason": "Ham kill dong 229-230 chi chay voi modifier onlymanyowners, khong phai bat ky ai."}
+{"n": 9, "label": "keep", "conf": "high", "reason": "Fallback dong 437 delegatecall msg.data ma khong kiem tra gia tri tra ve."}
+{"n": 10, "label": "drop", "conf": "high", "reason": "Sau call dong 279 chi phat su kien MultiTransact o dong 283, khong ghi state."}
+{"n": 11, "label": "drop", "conf": "high", "reason": "Sau call dong 245 chi emit SingleTransact o dong 248, khong ghi state bao mat."}
+{"n": 12, "label": "keep", "conf": "high", "reason": "Dong 285 call.value thuc thi truoc khi delete m_txs o dong 290."}
+{"n": 13, "label": "drop", "conf": "high", "reason": "kill dong 233-234 yeu cau onlymanyowners(sha3(msg.data)), khong cho nguoi la."}
+{"n": 14, "label": "drop", "conf": "high", "reason": "execute dong 249 chi emit event sau call, khong cap nhat state nhay cam."}
+{"n": 15, "label": "drop", "conf": "high", "reason": "confirm dong 285-290 ghi event roi xoa tx, khong phai loi reentrancy state."}
+{"n": 16, "label": "keep", "conf": "high", "reason": "Dòng 20–21 chỉ kiểm tra tx.origin nên có thể rút toàn bộ ETH sang _recipient bất kỳ."}
+{"n": 17, "label": "keep", "conf": "high", "reason": "Dòng 20 dùng tx.origin == owner cho withdrawAll, sai mô hình phân quyền."}
+{"n": 18, "label": "drop", "conf": "high", "reason": "Dong 19 require(bool)(callee.delegatecall(_data)) da kiem tra ket qua delegatecall."}
+{"n": 19, "label": "drop", "conf": "high", "reason": "Dòng 61 chỉ push phần tử participants theo tham gia pyramid, không gán length tùy ý."}
+{"n": 20, "label": "keep", "conf": "high", "reason": "Dòng 85 gọi creator.send(collectedFees) mà không kiểm tra giá trị trả về."}
+{"n": 21, "label": "keep", "conf": "high", "reason": "Dòng 103 gọi creator.send(feesToCollect) mà không kiểm tra giá trị trả về."}
+{"n": 22, "label": "keep", "conf": "high", "reason": "Dòng 95 gọi creator.send(_amt) mà không kiểm tra giá trị trả về."}
+{"n": 23, "label": "keep", "conf": "high", "reason": "Dòng 74 gọi send tới etherAddress mà không kiểm tra giá trị trả về."}
+{"n": 24, "label": "drop", "conf": "high", "reason": "Dòng 85–86 chỉ send 2300 gas tới owner onlyowner trước khi cập nhật collectedFees."}
+{"n": 25, "label": "drop", "conf": "high", "reason": "Dòng 85–86 send tới creator với gas hạn chế, không đủ reentrancy thực tế."}
+{"n": 26, "label": "drop", "conf": "high", "reason": "Dòng 103–104 send phí tới creator onlyowner, gas send giới hạn 2300."}
+{"n": 27, "label": "drop", "conf": "high", "reason": "Dòng 74–77 payout dùng send 2300 gas nên không đáp ứng reentrancy SWC-107."}
+{"n": 28, "label": "keep", "conf": "high", "reason": "sudicideAnyone dong 12-13 selfdestruct(msg.sender) khong co kiem tra quyen."}
+{"n": 29, "label": "keep", "conf": "high", "reason": "withdraw dong 30-31 transfer truoc khi tru balances o dong 31."}
+{"n": 30, "label": "drop", "conf": "high", "reason": "Dòng 30–31 dùng transfer 2300 gas trước khi trừ balances, khó tái nhập có lợi."}
+{"n": 31, "label": "drop", "conf": "high", "reason": "withdraw dòng 31 dùng transfer (2300 gas), không đủ gas tái nhập."}
+{"n": 32, "label": "drop", "conf": "high", "reason": "hit() dòng 135 chỉ push bài, tăng length có giới hạn luật chơi."}
+{"n": 33, "label": "drop", "conf": "high", "reason": "stand() dòng 149 push houseCards bình thường, không set length tùy ý."}
+{"n": 34, "label": "drop", "conf": "high", "reason": "checkGameResult dòng 236 dùng send 2300 gas trước cập nhật state."}
+{"n": 35, "label": "drop", "conf": "high", "reason": "send(game.bet*2) dòng 223 chỉ 2300 gas, không thỏa reentrancy R."}
+{"n": 36, "label": "drop", "conf": "high", "reason": "send tại dòng 240 là send/transfer giới hạn gas."}
+{"n": 37, "label": "drop", "conf": "high", "reason": "send game.bet dòng 170 không đủ gas để khai thác reentrancy."}
+{"n": 38, "label": "drop", "conf": "high", "reason": "Các send dòng 183-186 là payout send 2300 gas."}
+{"n": 39, "label": "drop", "conf": "high", "reason": "Dòng 150 refund bằng transfer trong endRaffle chỉ feeAddress, gas transfer giới hạn."}
+{"n": 40, "label": "drop", "conf": "high", "reason": "guess dong 25-26 chi tra thuong cho nguoi doan dung, khong phai gui ETH trai phep."}
+{"n": 41, "label": "drop", "conf": "high", "reason": "dong 42 bets.push la tang mang co gioi theo luot choi, khong dat length tuy y."}
+{"n": 42, "label": "drop", "conf": "high", "reason": "Dòng 89 push chỉ số unpaidEntries tương ứng entry mới, tăng độ dài có giới hạn."}
+{"n": 43, "label": "drop", "conf": "high", "reason": "Dòng 87 entries.push là thêm bản ghi giao dịch, không set length tùy ý."}
+{"n": 44, "label": "keep", "conf": "high", "reason": "Dòng 119 owner.send(fees) không kiểm tra giá trị trả về."}
+{"n": 45, "label": "keep", "conf": "high", "reason": "Dòng 102 theEntry.entryAddress.send(payout) bỏ qua kết quả send."}
+{"n": 46, "label": "keep", "conf": "high", "reason": "Dòng 60 msg.sender.send(msg.value) refund không được kiểm tra."}
+{"n": 47, "label": "keep", "conf": "high", "reason": "Dòng 74 msg.sender.send phần thừa ether không kiểm tra return."}
+{"n": 48, "label": "drop", "conf": "high", "reason": "Dòng 74–111 reentrancy qua send 2300 gas trong join, state khó khai thác."}
+{"n": 49, "label": "drop", "conf": "high", "reason": "Dòng 74 send trước khi ghi state nhưng gas send không đủ tái nhập join."}
+{"n": 50, "label": "drop", "conf": "high", "reason": "houseKeeping dong 345-346 push dividends theo chu ky tinh toan, khong do user dat length."}
+{"n": 51, "label": "drop", "conf": "high", "reason": "Cung logic dividends.push(0) o nhanh houseKeeping, tang co gioi."}
+{"n": 52, "label": "drop", "conf": "high", "reason": "dividends.push(0) o dong 186/187 la push bounded trong houseKeeping."}
+{"n": 53, "label": "drop", "conf": "high", "reason": "pay dong 372 dung transfer 2300 gas roi moi houseKeeping, khong du gas reenter."}
+{"n": 54, "label": "keep", "conf": "low", "reason": "invest dong 407 hoan tien transfer truoc khi cong balances dong 423-426."}
+{"n": 55, "label": "drop", "conf": "high", "reason": "coldStore dong 322-323 chi owner, transfer 2300 gas roi ghi coldStoreLast."}
+{"n": 56, "label": "keep", "conf": "low", "reason": "playSystem dong 634-660 goi won/transfer truoc khi gan bets[msg.sender]."}
+{"n": 57, "label": "drop", "conf": "high", "reason": "bid() dòng 23 send hoàn tiền frontrunner, không unlimited gas."}
+{"n": 58, "label": "drop", "conf": "high", "reason": "addCreditors dong 24 push trong vong lap co dinh 350 lan, khong dat length tuy y."}
+{"n": 59, "label": "drop", "conf": "high", "reason": "creditorAddresses.push dòng 58 là push thông thường."}
+{"n": 60, "label": "drop", "conf": "high", "reason": "creditorAmounts.push dòng 59 không phải gán length tùy ý."}
+{"n": 61, "label": "keep", "conf": "high", "reason": "send dòng 75 trong lendGovernmentMoney bỏ qua giá trị trả về."}
+{"n": 62, "label": "keep", "conf": "high", "reason": "send profitFromCrash dòng 39 không được kiểm tra."}
+{"n": 63, "label": "keep", "conf": "high", "reason": "corruptElite.send dòng 62 bỏ qua kết quả call."}
+{"n": 64, "label": "keep", "conf": "high", "reason": "msg.sender.send dòng 37 không kiểm tra success."}
+{"n": 65, "label": "keep", "conf": "high", "reason": "msg.sender.send dòng 82 hoàn tiền không được check."}
+{"n": 66, "label": "keep", "conf": "high", "reason": "buddy.send dòng 70 bỏ qua giá trị trả về."}
+{"n": 67, "label": "keep", "conf": "high", "reason": "corruptElite.send(this.balance) dòng 40 không được check."}
+{"n": 68, "label": "drop", "conf": "high", "reason": "Các send dòng 62-75 chỉ forward 2300 gas, không unlimited."}
+{"n": 69, "label": "drop", "conf": "high", "reason": "Luồng send dòng 62-70 dùng send, không đủ điều kiện R."}
+{"n": 70, "label": "drop", "conf": "high", "reason": "send creditor dòng 75 giới hạn gas, guard kiểu send."}
+{"n": 71, "label": "drop", "conf": "high", "reason": "msg.sender.send dòng 37 trong nhánh crash chỉ 2300 gas."}
+{"n": 72, "label": "drop", "conf": "high", "reason": "Dòng 23 owner.transfer phần thưởng cũ chỉ owner gọi, transfer 2300 gas."}
+{"n": 73, "label": "drop", "conf": "high", "reason": "Dòng 31 msg.sender.transfer(reward) rồi claimed=true, transfer gas hạn chế."}
+{"n": 74, "label": "drop", "conf": "high", "reason": "solve dong 17-18 chi tra giai cho nguoi giai dung hash, dung quy tac bai toan."}
+{"n": 75, "label": "drop", "conf": "high", "reason": "andTheWinnerIs dong 38-41 tra thuong cho players da tham gia game."}
+{"n": 76, "label": "drop", "conf": "high", "reason": "Dung send dong 38-41 (2300 gas) roi moi xoa players, khong reenter co loi."}
+{"n": 77, "label": "drop", "conf": "high", "reason": "Dòng 43 gamesPlayed.push khi chơi, là tăng mảng lịch sử bình thường."}
+{"n": 78, "label": "drop", "conf": "high", "reason": "Dòng 47–51 thắng dùng transfer 2300 gas rồi mới shuffle, khó reentrant."}
+{"n": 79, "label": "drop", "conf": "high", "reason": "participate dòng 60 transfer thưởng, không call unlimited gas."}
+{"n": 80, "label": "drop", "conf": "high", "reason": "LogFile dong 94 History.push(LastMsg) la ghi log, khong dat length bat ky."}
+{"n": 81, "label": "keep", "conf": "high", "reason": "Collect dong 54 call.value thanh cong moi tru balances dong 56."}
+{"n": 82, "label": "drop", "conf": "high", "reason": "History.push dòng 72 chỉ ghi log."}
+{"n": 83, "label": "keep", "conf": "high", "reason": "CashOut dòng 38 call.value trước khi trừ balances dòng 40."}
+{"n": 84, "label": "drop", "conf": "high", "reason": "LogFile.AddMessage push dòng 95, không phải array-length exploit."}
+{"n": 85, "label": "keep", "conf": "high", "reason": "Collect dòng 55 call.value trước balances[msg.sender]-= dòng 57."}
+{"n": 86, "label": "keep", "conf": "high", "reason": "Dòng 94 History.push trong AddMessage public không kiểm soát caller."}
+{"n": 87, "label": "keep", "conf": "high", "reason": "Dòng 54–56 call.value đủ gas rồi mới trừ balances[msg.sender], classic reentrancy."}
+{"n": 88, "label": "drop", "conf": "high", "reason": "History.push o dong 94 tuong tu LogFile, chi push mot phan tu."}
+{"n": 89, "label": "keep", "conf": "high", "reason": "BANK_SAFE Collect dong 54-56 ghi balances sau call.value thanh cong."}
+{"n": 90, "label": "drop", "conf": "high", "reason": "WithdrawToHolder dòng 94 chỉ owner, không phải lỗi truy cập công khai."}
+{"n": 91, "label": "keep", "conf": "high", "reason": "WithdrawToken dòng 43 bỏ qua return của token.call low-level."}
+{"n": 92, "label": "drop", "conf": "high", "reason": "History.push dòng 83 trong Log thông thường."}
+{"n": 93, "label": "keep", "conf": "high", "reason": "U_BANK Collect dòng 29 call trước acc.balance-= dòng 31."}
+{"n": 94, "label": "drop", "conf": "high", "reason": "Log dong 86 History.push la append log, khong loi controlled length."}
+{"n": 95, "label": "keep", "conf": "high", "reason": "CashOut dong 52 call.value roi moi giam balances dong 54 trong if."}
+{"n": 96, "label": "drop", "conf": "high", "reason": "W_WALLET Log push dòng 83 không phải controlled length."}
+{"n": 97, "label": "keep", "conf": "high", "reason": "W_WALLET Collect call.value dòng 29 trước trừ balance."}
+{"n": 98, "label": "keep", "conf": "high", "reason": "Dòng 75 History.push qua AddMessage public, user bất kỳ phình mảng."}
+{"n": 99, "label": "keep", "conf": "high", "reason": "Dòng 41–43 msg.sender.call.value rồi giảm balances sau if success."}
+{"n": 100, "label": "keep", "conf": "high", "reason": "Dòng 83 Log.AddMessage public cho phép push History không hạn chế."}
+{"n": 101, "label": "keep", "conf": "high", "reason": "Dòng 29–31 call.value trả ETH trước khi trừ acc.balance trong Collect."}
+{"n": 102, "label": "drop", "conf": "high", "reason": "Log History.push dòng 78 chỉ append."}
+{"n": 103, "label": "keep", "conf": "high", "reason": "ETH_FUND CashOut call dòng 44 trước trừ balances dòng 46."}
+{"n": 104, "label": "drop", "conf": "high", "reason": "Deposit dòng 32 gọi Log.AddMessage, không ghi state nhạy cảm sau call nguy hiểm."}
+{"n": 105, "label": "drop", "conf": "high", "reason": "History.push dong 102 chi them ban ghi log."}
+{"n": 106, "label": "keep", "conf": "high", "reason": "Collect dong 63-65 call.value truoc khi giam acc.balance."}
+{"n": 107, "label": "keep", "conf": "high", "reason": "Dòng 93 History.push từ hàm AddMessage không access control."}
+{"n": 108, "label": "keep", "conf": "high", "reason": "Dòng 54–56 pattern call.value rồi giảm balances, reentrancy thật."}
+{"n": 109, "label": "keep", "conf": "high", "reason": "Dòng 74 TransferLog.AddMessage public làm tăng History.push."}
+{"n": 110, "label": "keep", "conf": "high", "reason": "Dòng 40–42 call.value full gas trước khi trừ balances."}
+{"n": 111, "label": "drop", "conf": "high", "reason": "History.push dong 72 la push log thong thuong."}
+{"n": 112, "label": "keep", "conf": "high", "reason": "CashOut dong 38-40 goi call.value roi moi tru balances."}
+{"n": 113, "label": "drop", "conf": "high", "reason": "ETH_VAULT Log push dòng 75."}
+{"n": 114, "label": "keep", "conf": "high", "reason": "ETH_VAULT CashOut call dòng 41 trước balances-= dòng 43."}
+{"n": 115, "label": "keep", "conf": "high", "reason": "Dòng 102 History.push trong AddMessage callable không giới hạn."}
+{"n": 116, "label": "keep", "conf": "high", "reason": "Dòng 63–65 msg.sender.call.value rồi mới acc.balance -= _am."}
+{"n": 117, "label": "keep", "conf": "high", "reason": "Dòng 83 tương tự Log public push làm độ dài mảng do caller."}
+{"n": 118, "label": "keep", "conf": "high", "reason": "Dòng 29–31 Collect dùng call.value trước khi trừ số dư Acc."}
+{"n": 119, "label": "drop", "conf": "high", "reason": "History.push dong 83 append log, khong user-controlled length."}
+{"n": 120, "label": "keep", "conf": "high", "reason": "MY_BANK Collect dong 29-31 call.value roi moi tru acc.balance."}
+{"n": 121, "label": "keep", "conf": "high", "reason": "withdrawBalance dong 21 call.value truoc khi dat userBalances=0 dong 22."}
+{"n": 122, "label": "keep", "conf": "high", "reason": "Dòng 27–28 call.value _weiToWithdraw rồi mới giảm balances, lỗi kinh điển."}
+{"n": 123, "label": "keep", "conf": "high", "reason": "modifier supportsToken gọi ngoài trước khi cộng tokenBalance dòng 16."}
+{"n": 124, "label": "keep", "conf": "high", "reason": "withdraw dong 24 call.value truoc khi tru balances dong 27."}
+{"n": 125, "label": "keep", "conf": "high", "reason": "Dòng 18–20 msg.sender.call.value(oCredit) trước credit[msg.sender]=0."}
+{"n": 126, "label": "keep", "conf": "high", "reason": "Dòng 17–19 call.value amountToWithdraw rồi mới userBalances=0."}
+{"n": 127, "label": "keep", "conf": "high", "reason": "withdrawBalance dong 24 call.value truoc khi xoa userBalance dong 27."}
+{"n": 128, "label": "keep", "conf": "high", "reason": "Dòng 19–20 call.value amount không require success trước khi trừ credit."}
+{"n": 129, "label": "drop", "conf": "high", "reason": "consensusCloseChannel dong 528-535 chi tra cho partyAddresses sau xac minh chu ky."}
+{"n": 130, "label": "drop", "conf": "high", "reason": "byzantineCloseChannel dong 792-798 da zero balance truoc transfer 2300 gas."}
+{"n": 131, "label": "drop", "conf": "high", "reason": "LCOpenTimeout dong 426 transfer ETH toi party[0] (2300 gas) sau khi het timeout hop le."}
+{"n": 132, "label": "keep", "conf": "high", "reason": "deposit dong 473 transferFrom token truoc khi cong erc20Balances[3] dong 484."}
+{"n": 133, "label": "keep", "conf": "high", "reason": "deposit dong 473 transferFrom truoc khi cong erc20Balances[2] dong 474."}
+{"n": 134, "label": "keep", "conf": "high", "reason": "createChannel dong 406 transferFrom truoc khi gan erc20Balances[0] dong 407."}
+{"n": 135, "label": "keep", "conf": "high", "reason": "joinChannel dong 449 transferFrom truoc khi gan erc20Balances[1] dong 450."}
+{"n": 136, "label": "drop", "conf": "high", "reason": "Sau transfer chi giam numChannels dong 814, khong con state tan dung."}
+{"n": 137, "label": "drop", "conf": "high", "reason": "consensusClose chi giam numChannels dong 543 sau dong tien da dong."}
+{"n": 138, "label": "drop", "conf": "high", "reason": "joinChannel chi tang numChannels dong 457 sau transferFrom."}
+{"n": 139, "label": "drop", "conf": "high", "reason": "createChannel dong 417 chi emit DidLCOpen sau transferFrom."}
+{"n": 140, "label": "drop", "conf": "high", "reason": "joinChannel dong 459 chi emit DidLCJoin sau call."}
+{"n": 141, "label": "drop", "conf": "high", "reason": "byzantineCloseChannel dong 816 chi emit event sau chuyen tien."}
+{"n": 142, "label": "drop", "conf": "high", "reason": "consensusCloseChannel dong 545 chi emit DidLCClose sau transfer."}
+{"n": 143, "label": "drop", "conf": "high", "reason": "LCOpenTimeout dong 433 chi emit event sau transfer/refund."}
+{"n": 144, "label": "drop", "conf": "high", "reason": "deposit dong 491 chi emit DidLCDeposit sau transferFrom."}
+{"n": 145, "label": "drop", "conf": "high", "reason": "consensusClose dong 534-535 dung transfer 2300 gas, state sau la dem kenh."}
+{"n": 146, "label": "drop", "conf": "high", "reason": "byzantineClose eth transfer 2300 gas, isOpen=false sau khi da zero so du."}
+{"n": 147, "label": "drop", "conf": "high", "reason": "LCOpenTimeout transfer 2300 gas roi delete kenh, khong loi gas lon."}
+{"n": 148, "label": "drop", "conf": "high", "reason": "play dong 49 chuyen FEE_AMOUNT toi bank co dinh (deployer), dung luat lotto."}
+{"n": 149, "label": "drop", "conf": "high", "reason": "play dong 49-52 dung transfer 2300 gas truoc pot=0 dong 55."}
+{"n": 150, "label": "drop", "conf": "high", "reason": "resetInvestment dong 34-35 tra jackpot cho lastInvestor va owner theo luat ponzi."}
+{"n": 151, "label": "keep", "conf": "high", "reason": "resetInvestment dong 35 owner.send khong kiem tra gia tri tra ve."}
+{"n": 152, "label": "keep", "conf": "high", "reason": "resetInvestment dong 34 lastInvestor.send bi bo qua ket qua."}
+{"n": 153, "label": "drop", "conf": "low", "reason": "resetInvestment dung send 2300 gas, kho khai thac reentrancy nhu call day du."}
+{"n": 154, "label": "drop", "conf": "high", "reason": "payOut dòng 17 trả leader theo luật lottery, không trộm ETH bởi kẻ lạ."}
+{"n": 155, "label": "keep", "conf": "high", "reason": "msg.sender.send dòng 14 trong payOut không được kiểm tra."}
+{"n": 156, "label": "keep", "conf": "high", "reason": "leader.send(this.balance) dòng 17 bỏ qua return."}
+{"n": 157, "label": "drop", "conf": "high", "reason": "Roulette fallback dòng 22 trả thưởng theo quy tắc trò chơi."}
+{"n": 158, "label": "drop", "conf": "high", "reason": "payout nội bộ dòng 190 chỉ trả người thắng play()."}
+{"n": 159, "label": "drop", "conf": "high", "reason": "loseWager dòng 213 gửi ETH tới whale cố định, không tới địa chỉ tùy ý."}
+{"n": 160, "label": "keep", "conf": "high", "reason": "whale.call dòng 213 không kiểm tra giá trị trả về."}
+{"n": 161, "label": "keep", "conf": "high", "reason": "donateToWhale whale.call dòng 201 bỏ qua return."}
+{"n": 162, "label": "drop", "conf": "high", "reason": "totalDonated sau call whale là thống kê vô hại."}
+{"n": 163, "label": "drop", "conf": "high", "reason": "totalDonated dòng 214 không liên quan lợi ích reentrancy."}
+{"n": 164, "label": "drop", "conf": "high", "reason": "Chỉ emit Lose dòng 215 sau call."}
+{"n": 165, "label": "drop", "conf": "high", "reason": "Chỉ emit Donate dòng 203 sau call."}
+{"n": 166, "label": "drop", "conf": "high", "reason": "payout dùng transfer dòng 190, chỉ event sau call."}
+{"n": 167, "label": "keep", "conf": "high", "reason": "Dòng 12 a.call() hoàn toàn không kiểm tra return value."}
+{"n": 168, "label": "drop", "conf": "high", "reason": "FundsTransfer dòng 433 chỉ gửi toàn bộ balance cho owner."}
+{"n": 169, "label": "drop", "conf": "high", "reason": "unchecked-transfer ERC20 high-level ngoài phạm vi C."}
+{"n": 170, "label": "drop", "conf": "high", "reason": "sendTokenAw chỉ owner; transfer token không phải reentrancy ETH có lợi."}
+{"n": 171, "label": "keep", "conf": "high", "reason": "PartialFundsTransfer owner.send dòng 439 không check."}
+{"n": 172, "label": "keep", "conf": "high", "reason": "finalize owner.send dòng 465 bỏ qua return."}
+{"n": 173, "label": "drop", "conf": "high", "reason": "migrate chỉ emit Migrate dòng 480 sau external call."}
+{"n": 174, "label": "keep", "conf": "high", "reason": "demo.transfer caddress.call dòng 14 không kiểm tra return."}
+{"n": 175, "label": "keep", "conf": "high", "reason": "WithdrawToken dong 44 token.call khong kiem tra return value."}
+{"n": 176, "label": "keep", "conf": "high", "reason": "WithdrawToken token.call dòng 44 ignore return."}
+{"n": 177, "label": "keep", "conf": "high", "reason": "Dòng 29 adr.call.value(data) Owner-only nhưng vẫn bỏ qua kết quả call."}
+{"n": 178, "label": "drop", "conf": "high", "reason": "redeem dòng 26 honeypot: Owner.transfer hết balance trước msg.sender."}
+{"n": 179, "label": "keep", "conf": "high", "reason": "Command adr.call dòng 45 owner-only nhưng vẫn không check return."}
+{"n": 180, "label": "keep", "conf": "high", "reason": "airdrop dong 16 caddress.call trong vong lap khong kiem tra ket qua."}
+{"n": 181, "label": "keep", "conf": "high", "reason": "Dòng 19 caddress.call transferFrom trong vòng lặp không check return."}
+{"n": 182, "label": "keep", "conf": "high", "reason": "airPort caddress.call dòng 17 bỏ qua kết quả."}
+{"n": 183, "label": "keep", "conf": "high", "reason": "Centra4 dong 21 contract_address.call khong kiem tra thanh cong."}
+{"n": 184, "label": "drop", "conf": "high", "reason": "withdrawEther dòng 22 luôn chuyển về owner, không cho kẻ lạ."}
+{"n": 185, "label": "drop", "conf": "high", "reason": "getTokens addr.call.value(0) dòng 27 không chuyển ETH."}
+{"n": 186, "label": "drop", "conf": "high", "reason": "unchecked-transfer ERC20 dòng 19 ngoài phạm vi C."}
+{"n": 187, "label": "keep", "conf": "high", "reason": "getTokens call.value(0) dòng 27 không check return."}
+{"n": 188, "label": "keep", "conf": "high", "reason": "MultiplicatorX3 Command.call dòng 29 bỏ qua return."}
+{"n": 189, "label": "keep", "conf": "high", "reason": "sendMoney dong 33 _target.call.value khong kiem tra return."}
+{"n": 190, "label": "keep", "conf": "high", "reason": "WithdrawToHolder dong 94 call.value roi moi tru Holders o dong 96."}
+{"n": 191, "label": "keep", "conf": "high", "reason": "WithdrawToken dong 44 bo qua ket qua token.call transfer."}
+{"n": 192, "label": "drop", "conf": "high", "reason": "Dòng 1307 msg.sender.transfer(bidExcess) là hoàn tiền thừa cho bidder đúng luật đấu giá."}
+{"n": 193, "label": "drop", "conf": "high", "reason": "Dòng 1798 CommonPanda.push chỉ khi msg.sender==nonFungibleContract, không user."}
+{"n": 194, "label": "drop", "conf": "high", "reason": "Dòng 1800 RarePanda.push tương tự chỉ contract NFT được gọi."}
+{"n": 195, "label": "keep", "conf": "high", "reason": "Dòng 2184–2185 bid.value đủ gas rồi _breedWith ghi state pandas sau call."}
+{"n": 196, "label": "drop", "conf": "high", "reason": "Dòng 1152 send autoBirthFee chỉ onlyCLevel, send 2300 gas và state ít nhạy cảm."}
+{"n": 197, "label": "drop", "conf": "high", "reason": "Dòng 1961 là ERC20.transfer high-level, ngoài phạm vi SWC-104 unchecked-lowlevel."}
+{"n": 198, "label": "drop", "conf": "high", "reason": "Dòng 439–484 gọi geneScience cố định do deployer, không callee do attacker."}
+{"n": 199, "label": "drop", "conf": "high", "reason": "Dòng 1134 _createPanda qua geneScience trusted, chỉ giveBirth onlyCLevel."}
+{"n": 200, "label": "drop", "conf": "high", "reason": "Dòng 1080 _breedWith sau view geneScience, không external do user kiểm soát."}
+{"n": 201, "label": "drop", "conf": "high", "reason": "Dòng 858–859 geneScience.getWizzType trusted oracle trước cooldownIndex++."}
+{"n": 202, "label": "keep", "conf": "low", "reason": "Dòng 1942–1944 _bidERC20/transfer NFT xóa tokenIdToErc20Address sau token có thể hook."}
+{"n": 203, "label": "drop", "conf": "high", "reason": "Dòng 1011–1012 _triggerCooldown nội bộ qua geneScience cố định."}
+{"n": 204, "label": "drop", "conf": "high", "reason": "Dòng 1008 ghi matron.siringWithId sau geneScience.getSex, callee trusted."}
+{"n": 205, "label": "drop", "conf": "high", "reason": "Dòng 1011 _triggerCooldown sire sau call geneScience không phải attacker."}
+{"n": 206, "label": "keep", "conf": "high", "reason": "Dòng 2467 cfoAddress.send không kiểm tra return value."}
+{"n": 207, "label": "keep", "conf": "high", "reason": "Dòng 1152 msg.sender.send(autoBirthFee) bỏ qua kết quả send."}
+{"n": 208, "label": "drop", "conf": "high", "reason": "Dòng 1653–1662 chỉ ghi tokenIdToAuction sau NFT escrow, state không nhạy cảm reentrant."}
+{"n": 209, "label": "drop", "conf": "high", "reason": "Dòng 1782–1789 cập nhật gen0SaleCount sau transfer refund/bid, gas transfer giới hạn."}
+{"n": 210, "label": "drop", "conf": "high", "reason": "Dòng 470–501 gen0/transfer sau geneScience, NFT logic benign reentrancy."}
+{"n": 211, "label": "drop", "conf": "high", "reason": "Dòng 1894–1904 escrow NFT rồi thêm auction ERC20, pattern benign."}
+{"n": 212, "label": "drop", "conf": "high", "reason": "Dòng 1134–1148 giveBirth onlyCLevel, state sau geneScience/ _createPanda benign."}
+{"n": 213, "label": "drop", "conf": "high", "reason": "Dòng 1523–1532 createAuction escrow rồi _addAuction, không lợi reentrant."}
+{"n": 214, "label": "drop", "conf": "high", "reason": "Dòng 1080 childOwner trong _breedWith sau geneScience trusted."}
+{"n": 215, "label": "drop", "conf": "high", "reason": "Dòng 2005–2008 balances+= sau transferFrom đã require, bookkeeping benign."}
+{"n": 216, "label": "drop", "conf": "high", "reason": "Dòng 1734–1743 SaleClockAuction createAuction chỉ nonFungibleContract gọi."}
+{"n": 217, "label": "drop", "conf": "high", "reason": "Dòng 2036–2039 setSaleAuctionAddress onlyCEO sau isSaleClockAuction check."}
+{"n": 218, "label": "drop", "conf": "high", "reason": "Dòng 1954–1955 cancel chỉ seller, xóa mapping sau transfer NFT."}
+{"n": 219, "label": "drop", "conf": "high", "reason": "Dòng 1020–1022 pregnantPandas/childOwner sau geneScience internal breeding."}
+{"n": 220, "label": "drop", "conf": "high", "reason": "Dòng 1762–1771 gen0 auction escrow benign state sau transferFrom."}
+{"n": 221, "label": "drop", "conf": "high", "reason": "Dòng 819–822 onlyCEO set geneScience sau interface check."}
+{"n": 222, "label": "drop", "conf": "high", "reason": "Dòng 2046–2049 onlyCEO set saleAuctionERC20 sau verify."}
+{"n": 223, "label": "drop", "conf": "high", "reason": "Dòng 2058–2061 onlyCEO set siringAuction sau interface check."}
+{"n": 224, "label": "drop", "conf": "high", "reason": "Dòng 2184–2185 childOwner sau bid/ geneScience giống 195 nhưng state benign cross-fn."}
+{"n": 225, "label": "drop", "conf": "high", "reason": "Dòng 1136 chỉ emit Abortion sau geneScience, không ghi state nhạy cảm sau call."}
+{"n": 226, "label": "drop", "conf": "high", "reason": "Dòng 1025 Pregnant event sau bid/ breed, chỉ event sau external call."}
+{"n": 227, "label": "drop", "conf": "high", "reason": "Dòng 1237–1743 AuctionCreated sau escrow NFT, event sau call."}
+{"n": 228, "label": "drop", "conf": "high", "reason": "Dòng 1249 AuctionCancelled sau _transfer, chỉ event."}
+{"n": 229, "label": "drop", "conf": "high", "reason": "Dòng 1025 event Pregnant sau breedWithAuto/geneScience."}
+{"n": 230, "label": "drop", "conf": "high", "reason": "Dòng 1237–1662 AuctionCreated sau escrow, reentrancy chỉ event."}
+{"n": 231, "label": "drop", "conf": "high", "reason": "Dòng 1237–1771 tương tự gen0 auction chỉ event sau NFT call."}
+{"n": 232, "label": "drop", "conf": "high", "reason": "Dòng 491–1134 Birth/Transfer emit sau _createPanda/geneScience."}
+{"n": 233, "label": "drop", "conf": "high", "reason": "Dòng 1025 Pregnant sau _breedWith/geneScience, chỉ event."}
+{"n": 234, "label": "drop", "conf": "high", "reason": "Dòng 1237–1532 AuctionCreated sau escrow trong createAuction."}
+{"n": 235, "label": "drop", "conf": "high", "reason": "Dòng 491–501 Birth/Transfer emit sau geneScience trong _createPanda."}
+{"n": 236, "label": "drop", "conf": "high", "reason": "Dòng 2013 AuctionSuccessful sau transferFrom đã require."}
+{"n": 237, "label": "drop", "conf": "high", "reason": "Dòng 1918–1903 AuctionERC20Created sau escrow NFT."}
+{"n": 238, "label": "drop", "conf": "high", "reason": "Dòng 1295–1310 transfer seller/excess rồi event, transfer gas 2300."}
+{"n": 239, "label": "drop", "conf": "high", "reason": "Dòng 1782–1789 gen0 counters sau _bid transfer, gas hạn chế."}
+{"n": 240, "label": "drop", "conf": "high", "reason": "Dòng 1152–1154 send fee onlyCLevel rồi delete childOwner, send gas thấp."}
+{"n": 241, "label": "drop", "conf": "high", "reason": "GetHoneyFromJar dong 16-17 Owner lay het balance truoc msg.sender.transfer."}
+{"n": 242, "label": "keep", "conf": "high", "reason": "Command dong 29 adr.call.value khong kiem tra return (owner goi)."}
+{"n": 243, "label": "drop", "conf": "high", "reason": "Dòng 27 redeem: Owner.transfer đã rút hết balance trước msg.sender.transfer (honeypot)."}
+{"n": 244, "label": "keep", "conf": "high", "reason": "Dòng 45 adr.call.value(data) không kiểm tra return."}
+{"n": 245, "label": "drop", "conf": "high", "reason": "Dòng 26 GetFreebie: Owner.transfer lấy hết ether trước transfer tới msg.sender."}
+{"n": 246, "label": "keep", "conf": "high", "reason": "Dòng 44 Command bỏ qua kết quả adr.call.value."}
+{"n": 247, "label": "drop", "conf": "high", "reason": "loseWager dong 210 gui ETH toi whale co dinh, khong cho caller rut quy."}
+{"n": 248, "label": "drop", "conf": "high", "reason": "payout internal dong 187 tra cho tham so winner theo logic game."}
+{"n": 249, "label": "keep", "conf": "high", "reason": "loseWager dong 210 whale.call.value khong kiem tra ket qua."}
+{"n": 250, "label": "keep", "conf": "high", "reason": "donateToWhale dong 198 whale.call.value khong kiem tra ket qua."}
+{"n": 251, "label": "drop", "conf": "high", "reason": "donateToWhale chi cong totalDonated dong 199 sau call, khong loi reenter."}
+{"n": 252, "label": "drop", "conf": "high", "reason": "loseWager chi cap nhat totalDonated dong 211 sau call toi whale."}
+{"n": 253, "label": "drop", "conf": "high", "reason": "donateToWhale dong 200 chi emit Donate sau low-level call."}
+{"n": 254, "label": "drop", "conf": "high", "reason": "loseWager dong 212 chi emit Lose sau call."}
+{"n": 255, "label": "drop", "conf": "high", "reason": "payout dong 187 transfer 2300 gas roi emit Win, khong state sau."}
+{"n": 256, "label": "drop", "conf": "high", "reason": "GetPie dong 25-26 honeypot: Owner.transfer het tien truoc msg.sender."}
+{"n": 257, "label": "keep", "conf": "high", "reason": "Pie.Command dong 44 adr.call.value khong kiem tra return."}
+{"n": 258, "label": "drop", "conf": "high", "reason": "WedIndex dong 84 indexarray.push la them ban ghi, khong dat length tuy y."}
+{"n": 259, "label": "keep", "conf": "high", "reason": "execute dong 56 _dst.call.value khong kiem tra return."}
+{"n": 260, "label": "drop", "conf": "high", "reason": "request hoàn ETH có externalCallFlag chặn reentrancy dòng 101-121."}
+{"n": 261, "label": "drop", "conf": "high", "reason": "cancel dòng 211 có cờ externalCallFlag trước/sau call."}
+{"n": 262, "label": "drop", "conf": "high", "reason": "request hoàn tiền dòng 107-110 có guard externalCallFlag."}
+{"n": 263, "label": "keep", "conf": "high", "reason": "deliver requester.call.gas(2300) dòng 180 không check return."}
+{"n": 264, "label": "keep", "conf": "high", "reason": "callbackAddr.call dòng 192 bỏ qua giá trị trả về."}
+{"n": 265, "label": "keep", "conf": "high", "reason": "SGX_ADDRESS.send(fee) dòng 175 không được kiểm tra."}
+{"n": 266, "label": "keep", "conf": "high", "reason": "SGX_ADDRESS.send CANCELLATION_FEE dòng 162 không check."}
+{"n": 267, "label": "drop", "conf": "high", "reason": "deliver có guard externalCallFlag; ghi flag vô hại."}
+{"n": 268, "label": "drop", "conf": "high", "reason": "externalCallFlag=true dòng 190 nằm trong cơ chế guard."}
+{"n": 269, "label": "drop", "conf": "high", "reason": "externalCallFlag=false dòng 181 là phần guard."}
+{"n": 270, "label": "drop", "conf": "high", "reason": "cancel chỉ emit Cancel dòng 215 sau call."}
+{"n": 271, "label": "drop", "conf": "high", "reason": "deliver chỉ emit DeliverInfo dòng 185 sau call ETH 2300."}
+{"n": 272, "label": "drop", "conf": "high", "reason": "SGX_ADDRESS.send dòng 162 tới địa chỉ cố định, 2300 gas."}
+{"n": 273, "label": "drop", "conf": "high", "reason": "deliver có guard và send/callback đã được kiểm soát bởi flag."}
+{"n": 274, "label": "keep", "conf": "high", "reason": "Dòng 44 token.call transfer low-level không check success."}
+{"n": 275, "label": "drop", "conf": "high", "reason": "sendMessage dòng 138 transfer toàn bộ cho owner, không arbitrary theft."}
+{"n": 276, "label": "keep", "conf": "high", "reason": "Owned.execute call dòng 55 không kiểm tra return."}
+{"n": 277, "label": "drop", "conf": "high", "reason": "sendMessage transfer dòng 138 rồi push messages, transfer 2300 gas."}
+{"n": 278, "label": "keep", "conf": "high", "reason": "Dòng 54 owner2.send(sum2) không kiểm tra return."}
+{"n": 279, "label": "keep", "conf": "high", "reason": "Dòng 65 owner.send(balance) trong withdraw bỏ qua kết quả."}
+{"n": 280, "label": "keep", "conf": "high", "reason": "AirDropContract call transferFrom dòng 31 không check."}
+{"n": 281, "label": "keep", "conf": "high", "reason": "EBU dong 16 caddress.call trong loop khong kiem tra ket qua."}
+{"n": 282, "label": "keep", "conf": "high", "reason": "Dòng 69 extra[0].call.value không kiểm tra return."}
+{"n": 283, "label": "keep", "conf": "high", "reason": "Dòng 71 extra[1].call.value không kiểm tra return."}
+{"n": 284, "label": "keep", "conf": "high", "reason": "Dòng 73 extra[2].call.value không kiểm tra return."}
+{"n": 285, "label": "keep", "conf": "high", "reason": "Dòng 75 extra[3].call.value không kiểm tra return."}
+{"n": 286, "label": "keep", "conf": "high", "reason": "Dòng 102 target[0].call.value forward không check return."}
+{"n": 287, "label": "keep", "conf": "high", "reason": "Dòng 14 proxy target.call.value(data) bỏ qua return value."}
+{"n": 288, "label": "keep", "conf": "high", "reason": "sendMoney _target.call dòng 33 owner-only nhưng không check return."}
+{"n": 289, "label": "keep", "conf": "low", "reason": "addSeed dong 114 gan seed.length=_add cho onlyPlayers, co the dat length bat ky."}
+{"n": 290, "label": "drop", "conf": "high", "reason": "becomePlayer dong 73 players.push la push thong thuong."}
+{"n": 291, "label": "keep", "conf": "high", "reason": "callSecondTarget dong 106 secondTarget.call.value khong kiem tra."}
+{"n": 292, "label": "keep", "conf": "high", "reason": "winPrize dong 133 owner.call.value(1) khong kiem tra return."}
+{"n": 293, "label": "keep", "conf": "high", "reason": "callFirstTarget dong 100 firstTarget.call.value khong kiem tra."}
+{"n": 294, "label": "keep", "conf": "high", "reason": "withdraw call.value dòng 25 trước balances=0 dòng 26."}
+{"n": 295, "label": "keep", "conf": "high", "reason": "withdraw dòng 25 bỏ qua return của call.value."}
+{"n": 296, "label": "keep", "conf": "high", "reason": "proxy dong 14 target.call.value(data) khong kiem tra ket qua."}
+{"n": 297, "label": "keep", "conf": "high", "reason": "Proxy.proxy target.call dòng 14 không kiểm tra return."}
+{"n": 298, "label": "drop", "conf": "high", "reason": "Pie.Get dong 25-26 Owner rut het balance truoc msg.sender.transfer."}
+{"n": 299, "label": "keep", "conf": "high", "reason": "Pie.Command dong 44 adr.call.value khong kiem tra return."}
+{"n": 300, "label": "keep", "conf": "high", "reason": "Dòng 16 caddress.call trong vòng lặp không kiểm tra kết quả."}
+{"n": 301, "label": "drop", "conf": "high", "reason": "GetFreebie dong 20-21 Owner.transfer truoc nen msg.sender khong nhan duoc."}
+{"n": 302, "label": "keep", "conf": "high", "reason": "FreeEth.Command dong 39 adr.call.value khong kiem tra return."}
+{"n": 303, "label": "drop", "conf": "high", "reason": "sendFunds private, chỉ owner/bot/người rút donation gọi."}
+{"n": 304, "label": "drop", "conf": "low", "reason": "whale cố định lúc deploy dòng 150, callee khó do attacker kiểm soát."}
+{"n": 305, "label": "keep", "conf": "high", "reason": "wager whale.call dòng 150 không kiểm tra return value."}
+{"n": 306, "label": "drop", "conf": "high", "reason": "totalAmountToWhale dòng 151 chỉ cộng thống kê sau call."}
+{"n": 307, "label": "drop", "conf": "high", "reason": "Wager event dòng 158 sau call, không ảnh hưởng bảo mật."}
+{"n": 308, "label": "drop", "conf": "high", "reason": "withdrawBotFee sendFunds send 2300 gas, chỉ bot/owner."}
+{"n": 309, "label": "drop", "conf": "high", "reason": "sendRefund requester.transfer dòng 313 giới hạn 2300 gas."}
+{"n": 310, "label": "drop", "conf": "high", "reason": "play payout.transfer dòng 302 trong chain transfer."}
+{"n": 311, "label": "drop", "conf": "high", "reason": "payout winner.transfer dòng 302 chỉ 2300 gas."}
+{"n": 312, "label": "drop", "conf": "high", "reason": "sendFunds paidUser.send dòng 324 giới hạn gas."}
+{"n": 313, "label": "drop", "conf": "high", "reason": "withdrawDevFee onlyOwner qua sendFunds send."}
+{"n": 314, "label": "drop", "conf": "high", "reason": "withdrawDonation sendFunds cho msg.sender đúng donateAmount."}
+{"n": 315, "label": "drop", "conf": "high", "reason": "GetFreebie dòng 26 honeypot: Owner lấy balance trước người gọi."}
+{"n": 316, "label": "keep", "conf": "high", "reason": "Honey Command.call dòng 44 không check return."}
+{"n": 317, "label": "drop", "conf": "high", "reason": "Dòng 21 GetFreebie honeypot: Owner.transfer trước làm msg.sender.transfer(0)."}
+{"n": 318, "label": "keep", "conf": "high", "reason": "Dòng 39 adr.call.value(data) không check return."}
+{"n": 319, "label": "keep", "conf": "high", "reason": "airDrop dong 17 caddress.call khong kiem tra ket qua transferFrom."}
+{"n": 320, "label": "drop", "conf": "high", "reason": "fill onlyOwner dòng 66 gán transfers.length, user thường không gọi được."}
+{"n": 321, "label": "drop", "conf": "high", "reason": "run onlyOwner, token.transfer có throw dòng 102."}
+{"n": 322, "label": "keep", "conf": "high", "reason": "TokenSender Owned.execute call dòng 30 bỏ qua return."}
+{"n": 323, "label": "keep", "conf": "high", "reason": "Dòng 18 fuck.call(giveBlockReward) không kiểm tra return."}
+{"n": 324, "label": "keep", "conf": "high", "reason": "B.go target.call dòng 16 không kiểm tra return."}
+{"n": 325, "label": "drop", "conf": "high", "reason": "GetFreebie dong 25-26 honeypot chuyen balance cho Owner truoc."}
+{"n": 326, "label": "keep", "conf": "high", "reason": "WhaleGiveaway2.Command dong 44 adr.call.value khong kiem tra return."}
+{"n": 327, "label": "keep", "conf": "high", "reason": "Lotto fallback send dòng 141 không check return."}
+{"n": 328, "label": "keep", "conf": "high", "reason": "cash winner.send dòng 109 không được kiểm tra."}
+{"n": 329, "label": "drop", "conf": "high", "reason": "fallback send tiền thừa dòng 141 chỉ 2300 gas trước cập nhật vé."}
+{"n": 330, "label": "drop", "conf": "high", "reason": "cash send subpot dòng 109 là send giới hạn gas."}
+{"n": 331, "label": "drop", "conf": "high", "reason": "Dòng 138 pastMonarchs.push mỗi lần claim ngai, tăng bounded theo game."}
+{"n": 332, "label": "keep", "conf": "high", "reason": "Dòng 118 msg.sender.send(excessPaid) không check return."}
+{"n": 333, "label": "keep", "conf": "high", "reason": "Dòng 132 currentMonarch.etherAddress.send không check return."}
+{"n": 334, "label": "keep", "conf": "high", "reason": "Dòng 174 wizardAddress.send(amount) onlywizard nhưng unchecked send."}
+{"n": 335, "label": "keep", "conf": "high", "reason": "Dòng 110 msg.sender.send(valuePaid) refund thiếu điều hòa không check."}
+{"n": 336, "label": "drop", "conf": "high", "reason": "Dòng 118–138 send compensation trước state nhưng send 2300 gas, reentrancy SWC-107 yếu."}
+{"n": 337, "label": "keep", "conf": "high", "reason": "Dòng 27 withdrawLeftOver không hạn chế ai gửi remaining balance sau payedOut."}
+{"n": 338, "label": "keep", "conf": "high", "reason": "Dòng 27 msg.sender.send(this.balance) không kiểm tra return."}
+{"n": 339, "label": "keep", "conf": "high", "reason": "Dòng 20 winner.send(winAmount) bỏ qua kết quả send."}
+{"n": 340, "label": "drop", "conf": "high", "reason": "Dòng 20–21 winner.send rồi payedOut=true, send gas giới hạn."}
+{"n": 341, "label": "keep", "conf": "high", "reason": "Dòng 14 msg.sender.send(amountToWithdraw) không check return."}
+{"n": 342, "label": "keep", "conf": "high", "reason": "callnotchecked callee.call dòng 17 bỏ qua return value."}

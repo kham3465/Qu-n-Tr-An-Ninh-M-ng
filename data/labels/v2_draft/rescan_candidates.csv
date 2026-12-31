@@ -1,0 +1,18 @@
+﻿nhom,file,dong,ho,alert_hien_co,nguon_phat_hien,mo_ta,dieu_kien_de_them
+ngoai_alert,dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol,19,A,,mythril; smartcheck; semgrep,Modifier onlyOwner kiểm tra tx.origin == owner. Slither không báo vì setLog không khai báo public,Thêm alert từ nguồn khác Slither
+ngoai_alert,dataset/front_running/odds_and_evens.sol,38,C,,mythril; securify; conkas,Kết quả send được gán vào res nhưng không được kiểm tra,Thêm alert từ nguồn khác Slither
+ngoai_alert,dataset/front_running/odds_and_evens.sol,41,C,,mythril; securify; conkas,Kết quả send được gán vào res nhưng không được kiểm tra,Thêm alert từ nguồn khác Slither
+ngoai_alert,dataset/front_running/odds_and_evens.sol,50,C,,mythril; securify; conkas,Kết quả send được gán vào res nhưng không được kiểm tra,Thêm alert từ nguồn khác Slither
+ngoai_alert,dataset/reentrancy/simple_dao.sol,19,C,,mythril; securify; conkas,Kết quả call được gán vào res nhưng không được kiểm tra,Thêm alert từ nguồn khác Slither
+ngoai_alert,dataset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol,14,A,,rà thủ công,Người gọi chọn địa chỉ from khi gọi transferFrom hộ người khác (cùng dòng với alert C [174]),Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+ngoai_alert,dataset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol,16,A,,rà thủ công,Cùng mẫu transferFrom với from tùy ý (cùng dòng với alert C [180]),Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+ngoai_alert,dataset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol,17,A,,rà thủ công,Cùng mẫu transferFrom với from tùy ý (cùng dòng với alert C [182]),Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+ngoai_alert,dataset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol,16,A,,rà thủ công,Cùng mẫu transferFrom với from tùy ý (cùng dòng với alert C [281]),Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+ngoai_alert,dataset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol,16,A,,rà thủ công,Cùng mẫu transferFrom với from tùy ý (cùng dòng với alert C [300]),Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+ngoai_alert,dataset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol,17,A,,rà thủ công,Cùng mẫu transferFrom với from tùy ý (cùng dòng với alert C [319]),Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+ngoai_alert,dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,57,A,,rà thủ công,setExtra không kiểm tra quyền nên ai cũng đổi được địa chỉ nhận tiền của fundPuppets,Thêm alert từ nguồn khác Slither và mở rộng tiêu chí họ A
+file_slither_loi,dataset/reentrancy/reentrancy_bonus.sol,28,R,,slither; sb-heists; curated,claimedBonus được ghi sau lời gọi ngoài,Sửa cú pháp (bool success; ) thành bool success để Slither chạy được
+file_slither_loi,dataset/reentrancy/reentrancy_cross_function.sol,24,R,,slither; conkas; curated,userBalances được xóa sau lời gọi ngoài (hợp đồng thiếu hàm nạp),Sửa cú pháp (bool success; ) thành bool success để Slither chạy được
+doi_ho,dataset/access_control/FibonacciBalance.sol,38,A,2,curated; mythril; sb-heists,delegatecall cho phép gọi hàm bất kỳ của thư viện,Chuyển controlled-delegatecall từ họ C sang họ A
+doi_ho,dataset/access_control/FibonacciBalance.sol,31,A,3,curated; sb-heists,delegatecall tới thư viện có bố cục storage lệch,Chuyển controlled-delegatecall từ họ C sang họ A
+doi_ho,dataset/access_control/proxy.sol,19,A,18,curated; semgrep; sb-heists,delegatecall tới địa chỉ do người gọi chọn,Chuyển controlled-delegatecall từ họ C sang họ A

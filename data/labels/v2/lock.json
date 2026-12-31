@@ -1,0 +1,11 @@
+{
+  "labels": "214f05f3bdb7da1b",
+  "frozen": "2026-12-31",
+  "source": "v2_multi/labels_v2_multi.jsonl",
+  "counts": {
+    "keep": 109,
+    "unknown": 43,
+    "drop": 191
+  },
+  "labeling": "multi-model AI review, accepted as a whole by the team"
+}

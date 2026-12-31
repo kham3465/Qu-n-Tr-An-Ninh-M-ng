@@ -1,0 +1,197 @@
+﻿file,family,rule,function,line,code
+dataset/access_control/FibonacciBalance.sol,R,external-call-with-state-write,withdraw(),31,"require(bool)(fibonacciLibrary.delegatecall(fibSig,withdrawalCounter))"
+dataset/access_control/incorrect_constructor_name1.sol,A,unprotected-privileged-write,IamMissing(),23,owner = msg.sender
+dataset/access_control/incorrect_constructor_name2.sol,A,unprotected-privileged-write,missing(),21,owner = msg.sender
+dataset/access_control/incorrect_constructor_name3.sol,A,unprotected-privileged-write,Constructor(),20,owner = msg.sender
+dataset/access_control/multiowned_vulnerable.sol,A,unprotected-privileged-write,newOwner(address),40,owners[_owner] = msg.sender
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,"initMultiowned(address[],uint256)",114,m_numOwners = _owners.length + 1
+dataset/access_control/parity_wallet_bug_1.sol,R,external-call-with-state-write,"changeOwner(address,address)",452,_walletLibrary.delegatecall(msg.data)
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,"changeOwner(address,address)",146,m_owners[ownerIndex] = uint256(_to)
+dataset/access_control/parity_wallet_bug_1.sol,R,external-call-with-state-write,addOwner(address),452,_walletLibrary.delegatecall(msg.data)
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,addOwner(address),161,m_owners[m_numOwners] = uint256(_owner)
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,addOwner(address),336,m_owners[free] = m_owners[m_numOwners]
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,removeOwner(address),171,m_owners[ownerIndex] = 0
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,removeOwner(address),336,m_owners[free] = m_owners[m_numOwners]
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-privileged-write,"initWallet(address[],uint256,uint256)",114,m_numOwners = _owners.length + 1
+dataset/access_control/parity_wallet_bug_1.sol,A,unprotected-payout,confirm(bytes32),279,! m_txs[_h].to.call.value(m_txs[_h].value)(m_txs[_h].data)
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,"initMultiowned(address[],uint256)",114,m_numOwners = _owners.length + 1
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,"changeOwner(address,address)",146,m_owners[ownerIndex] = uint256(_to)
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,addOwner(address),161,m_owners[m_numOwners] = uint256(_owner)
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,addOwner(address),342,m_owners[free] = m_owners[m_numOwners]
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,removeOwner(address),171,m_owners[ownerIndex] = 0
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,removeOwner(address),342,m_owners[free] = m_owners[m_numOwners]
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-privileged-write,"initWallet(address[],uint256,uint256)",114,m_numOwners = _owners.length + 1
+dataset/access_control/parity_wallet_bug_2.sol,A,unprotected-payout,confirm(bytes32),285,! m_txs[_h].to.call.value(m_txs[_h].value)(m_txs[_h].data)
+dataset/access_control/rubixi.sol,A,unprotected-privileged-write,DynamicPyramid(),24,creator = msg.sender
+dataset/access_control/rubixi.sol,A,unprotected-payout,fallback(),74,participants[payoutOrder].etherAddress.send(payoutToSend)
+dataset/access_control/unprotected0.sol,A,unprotected-privileged-write,changeOwner(address),28,owner = _newOwner
+dataset/access_control/wallet_02_refund_nosub.sol,A,unprotected-payout,withdraw(uint256),30,msg.sender.transfer(amount)
+dataset/access_control/wallet_02_refund_nosub.sol,A,unprotected-payout,refund(),36,msg.sender.transfer(balances[msg.sender])
+dataset/access_control/wallet_03_wrong_constructor.sol,A,unprotected-privileged-write,initWallet(),20,creator = msg.sender
+dataset/access_control/wallet_03_wrong_constructor.sol,A,unprotected-payout,withdraw(uint256),30,msg.sender.transfer(amount)
+dataset/access_control/wallet_04_confused_sign.sol,A,unprotected-payout,withdraw(uint256),31,msg.sender.transfer(amount)
+dataset/arithmetic/timelock.sol,A,unprotected-payout,withdraw(),30,msg.sender.transfer(transferValue)
+dataset/arithmetic/tokensalechallenge.sol,A,unprotected-payout,sell(uint256),33,msg.sender.transfer(numTokens * PRICE_PER_TOKEN)
+dataset/bad_randomness/blackjack.sol,A,unprotected-payout,deal(),170,! msg.sender.send(game.bet)
+dataset/bad_randomness/blackjack.sol,A,unprotected-payout,hit(),170,! msg.sender.send(game.bet)
+dataset/bad_randomness/blackjack.sol,A,unprotected-payout,stand(),170,! msg.sender.send(game.bet)
+dataset/bad_randomness/etheraffle.sol,A,unprotected-privileged-write,fallback(),81,"contestants[currTicket] = Contestant(msg.sender,raffleId)"
+dataset/bad_randomness/etheraffle.sol,A,unprotected-payout,fallback(),66,msg.sender.transfer(msg.value)
+dataset/bad_randomness/etheraffle.sol,A,unprotected-privileged-write,buyTickets(),81,"contestants[currTicket] = Contestant(msg.sender,raffleId)"
+dataset/bad_randomness/etheraffle.sol,A,unprotected-payout,buyTickets(),66,msg.sender.transfer(msg.value)
+dataset/bad_randomness/lottery.sol,A,unprotected-payout,makeBet(),46,! msg.sender.send(msg.value)
+dataset/bad_randomness/lucky_doubler.sol,A,unprotected-payout,fallback(),60,msg.sender.send(msg.value)
+dataset/bad_randomness/old_blockhash.sol,A,unprotected-payout,settle(),39,msg.sender.transfer(2000000000000000000)
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,payWallet(),372,msg.sender.transfer(_amount)
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,investDirect(),407,msg.sender.transfer(msg.value.sub(investing))
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,invest(address),407,msg.sender.transfer(msg.value.sub(investing))
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,won(),372,msg.sender.transfer(_amount)
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,play(),372,msg.sender.transfer(_amount)
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,playRandom(address),372,msg.sender.transfer(_amount)
+dataset/bad_randomness/smart_billions.sol,A,unprotected-payout,"playSystem(uint256,address)",372,msg.sender.transfer(_amount)
+dataset/denial_of_service/auction.sol,A,unprotected-privileged-write,bid(),26,currentFrontrunner = msg.sender
+dataset/denial_of_service/auction.sol,A,unprotected-payout,bid(),23,require(bool)(currentFrontrunner.send(currentBid))
+dataset/denial_of_service/list_dos.sol,A,unprotected-privileged-write,lendGovernmentMoney(address),42,lastCreditorPayedOut = 0
+dataset/denial_of_service/list_dos.sol,A,unprotected-payout,lendGovernmentMoney(address),37,msg.sender.send(amount)
+dataset/denial_of_service/list_dos.sol,A,unprotected-privileged-write,fallback(),42,lastCreditorPayedOut = 0
+dataset/denial_of_service/list_dos.sol,A,unprotected-payout,fallback(),37,msg.sender.send(amount)
+dataset/denial_of_service/send_loop.sol,A,unprotected-payout,refundAll(),24,require(bool)(refundAddresses[x].send(refunds[refundAddresses[x]]))
+dataset/front_running/eth_tx_order_dependence_minimal.sol,A,unprotected-payout,claimReward(uint256),31,msg.sender.transfer(reward)
+dataset/front_running/odds_and_evens.sol,C,stored-result-unused,andTheWinnerIs(),38,res = players[0].addr.send(1800 finney);
+dataset/front_running/odds_and_evens.sol,C,stored-result-unused,andTheWinnerIs(),41,res = players[1].addr.send(1800 finney);
+dataset/front_running/odds_and_evens.sol,C,stored-result-unused,getProfit(),50,bool res = msg.sender.send(this.balance);
+dataset/front_running/odds_and_evens.sol,A,unprotected-privileged-write,play(uint256),28,"players[tot] = Player(msg.sender,number)"
+dataset/other/crypto_roulette.sol,A,unprotected-payout,play(uint256),47,msg.sender.transfer(this.balance)
+dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol,A,unprotected-privileged-write,SetLogFile(address),30,Log = LogFile(_log)
+dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol,R,external-call-with-state-write,Deposit(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol,A,unprotected-payout,Collect(uint256),54,msg.sender.call.value(_am)()
+dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol,R,external-call-with-state-write,fallback(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol,R,external-call-with-state-write,Deposit(),29,"TransferLog.AddMessage(msg.sender,msg.value,Deposit)"
+dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol,A,unprotected-payout,CashOut(uint256),38,msg.sender.call.value(_am)()
+dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol,A,unprotected-privileged-write,SetLogFile(address),31,Log = LogFile(_log)
+dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol,R,external-call-with-state-write,Deposit(),45,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol,A,unprotected-payout,Collect(uint256),55,msg.sender.call.value(_am)()
+dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol,R,external-call-with-state-write,fallback(),45,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol,A,unprotected-privileged-write,SetLogFile(address),30,Log = LogFile(_log)
+dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol,R,external-call-with-state-write,Deposit(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol,A,unprotected-payout,Collect(uint256),54,msg.sender.call.value(_am)()
+dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol,R,external-call-with-state-write,fallback(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol,A,unprotected-privileged-write,SetLogFile(address),30,Log = LogFile(_log)
+dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol,R,external-call-with-state-write,Deposit(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol,A,unprotected-payout,Collect(uint256),54,msg.sender.call.value(_am)()
+dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol,R,external-call-with-state-write,fallback(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,A,unprotected-privileged-write,initTokenBank(),56,owner = msg.sender
+dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,R,external-call-with-state-write,"WitdrawTokenToHolder(address,address,uint256)",43,"token.call(bytes4(sha3()(transfer(address,uint256))),to,amount)"
+dataset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol,R,external-call-with-state-write,Put(uint256),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol,A,unprotected-payout,Collect(uint256),29,msg.sender.call.value(_am)()
+dataset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol,R,external-call-with-state-write,fallback(),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol,A,tx-origin-auth,onlyOwner(),19,require(tx.origin == owner);
+dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol,R,external-call-with-state-write,Deposit(),43,"TransferLog.AddMessage(msg.sender,msg.value,Deposit)"
+dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol,A,unprotected-payout,CashOut(uint256),52,msg.sender.call.value(_am)()
+dataset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol,R,external-call-with-state-write,Put(uint256),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol,A,unprotected-payout,Collect(uint256),29,msg.sender.call.value(_am)()
+dataset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol,R,external-call-with-state-write,fallback(),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol,R,external-call-with-state-write,Deposit(),30,"TransferLog.AddMessage(msg.sender,msg.value,Deposit)"
+dataset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol,A,unprotected-payout,CashOut(uint256),41,msg.sender.call.value(_am)()
+dataset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol,R,external-call-with-state-write,Put(uint256),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol,A,unprotected-payout,Collect(uint256),29,msg.sender.call.value(_am)()
+dataset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol,R,external-call-with-state-write,fallback(),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol,A,unprotected-payout,CashOut(uint256),44,msg.sender.call.value(_am)()
+dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol,A,unprotected-privileged-write,SetLogFile(address),36,Log = LogFile(_log)
+dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol,R,external-call-with-state-write,Put(uint256),52,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol,A,unprotected-payout,Collect(uint256),63,msg.sender.call.value(_am)()
+dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol,R,external-call-with-state-write,fallback(),52,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol,A,unprotected-privileged-write,SetLogFile(address),30,Log = LogFile(_log)
+dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol,R,external-call-with-state-write,Deposit(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol,A,unprotected-payout,Collect(uint256),54,msg.sender.call.value(_am)()
+dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol,R,external-call-with-state-write,fallback(),44,"Log.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol,R,external-call-with-state-write,Deposit(),29,"TransferLog.AddMessage(msg.sender,msg.value,Deposit)"
+dataset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol,A,unprotected-payout,CashOut(uint256),40,msg.sender.call.value(_am)()
+dataset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol,R,external-call-with-state-write,Deposit(),29,"TransferLog.AddMessage(msg.sender,msg.value,Deposit)"
+dataset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol,A,unprotected-payout,CashOut(uint256),38,msg.sender.call.value(_am)()
+dataset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol,R,external-call-with-state-write,Deposit(),30,"TransferLog.AddMessage(msg.sender,msg.value,Deposit)"
+dataset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol,A,unprotected-payout,CashOut(uint256),41,msg.sender.call.value(_am)()
+dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol,A,unprotected-privileged-write,SetLogFile(address),36,LogFile = Log(_log)
+dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol,R,external-call-with-state-write,Put(uint256),52,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol,A,unprotected-payout,Collect(uint256),63,msg.sender.call.value(_am)()
+dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol,R,external-call-with-state-write,fallback(),52,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol,R,external-call-with-state-write,Put(uint256),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol,A,unprotected-payout,Collect(uint256),29,msg.sender.call.value(_am)()
+dataset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol,R,external-call-with-state-write,fallback(),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol,R,external-call-with-state-write,Put(uint256),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol,A,unprotected-payout,Collect(uint256),29,msg.sender.call.value(_am)()
+dataset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol,R,external-call-with-state-write,fallback(),18,"LogFile.AddMessage(msg.sender,msg.value,Put)"
+dataset/reentrancy/etherbank.sol,A,unprotected-payout,withdrawBalance(),21,! (msg.sender.call.value(amountToWithdraw)())
+dataset/reentrancy/etherstore.sol,A,unprotected-payout,withdrawFunds(uint256),27,require(bool)(msg.sender.call.value(_weiToWithdraw)())
+dataset/reentrancy/modifier_reentrancy.sol,R,external-call-with-state-write,supportsToken(),42,ModifierEntrancy(msg.sender).airDrop()
+dataset/reentrancy/reentrance.sol,A,unprotected-payout,withdraw(uint256),24,msg.sender.call.value(_amount)()
+dataset/reentrancy/reentrancy_bonus.sol,R,external-call-with-state-write,withdrawReward(address),19,success = recipient.call.value(amountToWithdraw)()
+dataset/reentrancy/reentrancy_bonus.sol,A,unprotected-payout,withdrawReward(address),19,success = recipient.call.value(amountToWithdraw)()
+dataset/reentrancy/reentrancy_bonus.sol,R,external-call-with-state-write,getFirstWithdrawalBonus(address),19,success = recipient.call.value(amountToWithdraw)()
+dataset/reentrancy/reentrancy_bonus.sol,A,unprotected-payout,getFirstWithdrawalBonus(address),19,success = recipient.call.value(amountToWithdraw)()
+dataset/reentrancy/reentrancy_cross_function.sol,R,external-call-with-state-write,withdrawBalance(),24,success = msg.sender.call.value(amountToWithdraw)()
+dataset/reentrancy/reentrancy_cross_function.sol,A,unprotected-payout,withdrawBalance(),24,success = msg.sender.call.value(amountToWithdraw)()
+dataset/reentrancy/reentrancy_dao.sol,A,unprotected-payout,withdrawAll(),18,callResult = msg.sender.call.value(oCredit)()
+dataset/reentrancy/reentrancy_insecure.sol,A,unprotected-payout,withdrawBalance(),17,"(success,None) = msg.sender.call.value(amountToWithdraw)()"
+dataset/reentrancy/reentrancy_simple.sol,A,unprotected-payout,withdrawBalance(),24,! (msg.sender.call.value(userBalance[msg.sender])())
+dataset/reentrancy/simple_dao.sol,C,stored-result-unused,withdraw(uint256),19,bool res = msg.sender.call.value(amount)();
+dataset/reentrancy/simple_dao.sol,A,unprotected-payout,withdraw(uint256),19,res = msg.sender.call.value(amount)()
+dataset/reentrancy/spank_chain_payment.sol,R,external-call-with-state-write,"approveAndCall(address,uint256,bytes)",259,"require(bool)(_spender.call(bytes4(bytes32(keccak256()(receiveApproval(address,uint256,address,bytes)))),msg.sender,_value,this,_extraData))"
+dataset/reentrancy/spank_chain_payment.sol,A,unprotected-privileged-write,"createChannel(bytes32,address,uint256,address,uint256[2])",397,Channels[_lcID].partyAddresses[0] = msg.sender
+dataset/reentrancy/spank_chain_payment.sol,A,unprotected-privileged-write,"updateLCstate(bytes32,uint256[6],bytes32,string,string)",589,channel.sequence = updateParams[0]
+dataset/reentrancy/spank_chain_payment.sol,A,unprotected-privileged-write,byzantineCloseChannel(bytes32),792,channel.ethBalances[0] = 0
+dataset/reentrancy/spank_chain_payment.sol,A,unprotected-payout,byzantineCloseChannel(bytes32),798,channel.partyAddresses[0].transfer(ethbalanceA)
+dataset/time_manipulation/governmental_survey.sol,A,unprotected-privileged-write,invest(),24,lastInvestor = msg.sender
+dataset/time_manipulation/lottopollo.sol,A,unprotected-privileged-write,draw(uint256),21,leader = msg.sender
+dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol,A,unprotected-payout,donate(),201,whale.call.value(amount)(bytes4(keccak256()(donate())))
+dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol,R,external-call-with-state-write,"approveAndCall(address,uint256,bytes)",247,"spender.receiveApproval(msg.sender,_value,this,_extraData)"
+dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol,A,unprotected-payout,refundTRA(),495,msg.sender.transfer(ETHValue)
+dataset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol,A,arbitrary-from-transferFrom,"transfer(address,address,address[],uint256[])",14,"caddress.call(id,from,_tos[i],v[i])"
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,C,call-missing-parentheses,"WithdrawToHolder(address,uint256)",97,_addr.call.value(_wei);
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,A,unprotected-privileged-write,initTokenBank(),57,owner = msg.sender
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,R,external-call-with-state-write,"WitdrawTokenToHolder(address,address,uint256)",44,"token.call(bytes4(sha3()(transfer(address,uint256))),to,amount)"
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,C,call-missing-parentheses,"WithdrawToHolder(address,uint256)",97,_addr.call.value(_wei);
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,A,unprotected-privileged-write,initTokenBank(),57,owner = msg.sender
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,R,external-call-with-state-write,"WitdrawTokenToHolder(address,address,uint256)",44,"token.call(bytes4(sha3()(transfer(address,uint256))),to,amount)"
+dataset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol,A,unprotected-payout,multiplicate(address),38,adr.transfer(this.balance + msg.value)
+dataset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol,A,arbitrary-from-transferFrom,"transfer(address,address,address[],uint256)",16,"caddress.call(id,from,_tos[i],v)"
+dataset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol,A,arbitrary-from-transferFrom,"transfer(address,address,address[],uint256)",17,"caddress.call(id,from,_tos[i],v)"
+dataset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol,A,unprotected-payout,multiplicate(address),38,adr.transfer(this.balance + msg.value)
+dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,A,unprotected-privileged-write,initTokenBank(),57,owner = msg.sender
+dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,R,external-call-with-state-write,"WitdrawTokenToHolder(address,address,uint256)",44,"token.call(bytes4(sha3()(transfer(address,uint256))),to,amount)"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,stored-result-unused,withdrawBalance(),1496,bool res = nftAddress.send(this.balance);
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,external-call-with-state-write,createGen0Auction(uint256),2283,"saleAuction.createGen0Auction(_pandaId,_computeNextGen0Price(),0,GEN0_AUCTION_DURATION,msg.sender)"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,external-call-with-state-write,"createSaleAuction(uint256,uint256,uint256,uint256)",2086,"saleAuction.createAuction(_pandaId,_startingPrice,_endingPrice,_duration,msg.sender)"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,external-call-with-state-write,"createSaleAuctionERC20(uint256,address,uint256,uint256,uint256)",2118,"saleAuctionERC20.createAuction(_pandaId,_erc20address,_startingPrice,_endingPrice,_duration,msg.sender)"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,external-call-with-state-write,"createSiringAuction(uint256,uint256,uint256,uint256)",2153,"siringAuction.createAuction(_pandaId,_startingPrice,_endingPrice,_duration,msg.sender)"
+dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol,A,unprotected-payout,donate(),198,whale.call.value(amount)(bytes4(keccak256()(donate())))
+dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol,A,unprotected-privileged-write,"request(uint8,address,bytes4,uint256,bytes32[])",130,requests[requestId].requester = msg.sender
+dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol,A,unprotected-payout,"request(uint8,address,bytes4,uint256,bytes32[])",107,! msg.sender.call.value(msg.value)()
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,C,call-missing-parentheses,"WithdrawToHolder(address,uint256)",97,_addr.call.value(_wei);
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,A,unprotected-privileged-write,initTokenBank(),57,owner = msg.sender
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,R,external-call-with-state-write,"WitdrawTokenToHolder(address,address,uint256)",44,"token.call(bytes4(sha3()(transfer(address,uint256))),to,amount)"
+dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol,A,unprotected-payout,fallback(),54,owner2.send(sum2)
+dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol,A,unprotected-payout,tokens_buy(),54,owner2.send(sum2)
+dataset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol,A,arbitrary-from-transferFrom,"transfer(address,address,address[],uint256[])",16,"caddress.call(id,from,_tos[i],v[i])"
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,A,unprotected-privileged-write,"setExtra(uint256,address)",59,extra[_id] = _newExtra
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,R,external-call-with-state-write,fundPuppets(),69,extra[0].call.value(_share).gas(800000)()
+dataset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol,A,unprotected-payout,"proxy(address,bytes)",14,target.call.value(msg.value)(data)
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,A,unprotected-privileged-write,DranMe(),33,owner = msg.sender
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,A,unprotected-payout,callFirstTarget(),100,firstTarget.call.value(msg.value)()
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,A,unprotected-payout,callSecondTarget(),106,secondTarget.call.value(msg.value)()
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,A,unprotected-privileged-write,guessSeed(uint256),120,owner = winner
+dataset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol,A,unprotected-payout,withdraw(),25,msg.sender.call.value(balances[msg.sender])()
+dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol,A,unprotected-payout,"proxy(address,bytes)",14,target.call.value(msg.value)(data)
+dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol,A,unprotected-payout,"proxy(address,bytes)",14,target.call.value(msg.value)(data)
+dataset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol,A,arbitrary-from-transferFrom,"transfer(address,address,address[],uint256)",16,"caddress.call(id,from,_tos[i],v)"
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,A,unprotected-payout,"wager(bool,uint256,uint256,uint8,bytes32,bytes32)",150,whale.call.value(donate_amount)(bytes4(keccak256()(donate())))
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,A,unprotected-payout,play(uint256),302,winner.transfer(ethToTransfer)
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,A,unprotected-payout,refund(uint256),313,requester.transfer(ethToTransfer)
+dataset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol,A,arbitrary-from-transferFrom,"transfer(address,address,address[],uint256,uint256)",17,"caddress.call(id,from,_tos[i],_value)"
+dataset/unchecked_low_level_calls/0xf29ebe930a539a60279ace72c707cba851a57707.sol,A,unprotected-payout,go(),16,target.call.value(msg.value)()
+dataset/unchecked_low_level_calls/etherpot_lotto.sol,A,unprotected-payout,"cash(uint256,uint256)",109,winner.send(subpot)
+dataset/unchecked_low_level_calls/etherpot_lotto.sol,A,unprotected-payout,fallback(),141,msg.sender.send(msg.value - value)
+dataset/unchecked_low_level_calls/king_of_the_ether_throne.sol,A,unprotected-payout,fallback(),110,msg.sender.send(valuePaid)
+dataset/unchecked_low_level_calls/king_of_the_ether_throne.sol,A,unprotected-payout,claimThrone(string),110,msg.sender.send(valuePaid)
+dataset/unchecked_low_level_calls/lotto.sol,A,unprotected-payout,sendToWinner(),20,winner.send(winAmount)
+dataset/unchecked_low_level_calls/mishandled.sol,A,unprotected-payout,withdrawBalance(),14,msg.sender.send(amountToWithdraw)

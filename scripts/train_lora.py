@@ -16,7 +16,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-from slatriage.dataset import build_multifamily_sft, export_judge_sft, export_sft_jsonl
+from slatriage.dataset import build_multifamily_sft, export_judge_sft, export_sft_jsonl, load_sft_jsonl
+from slatriage.io_utils import read_jsonl
+from slatriage.split import assert_no_holdout, require_holdout
 from slatriage.train_qlora import (
     adapter_complete,
     default_sft_dir,
@@ -27,9 +29,17 @@ from slatriage.train_qlora import (
 )
 
 
+HOLDOUT = ROOT / "data" / "labels" / "holdout_sources.json"
+
+
+def _guard(sft_path: Path) -> None:
+    held = require_holdout(HOLDOUT)
+    ids = {r["alert_id"] for r in read_jsonl(ROOT / "data" / "labels" / "labels_v1.jsonl") if r.get("source") in held}
+    assert_no_holdout(load_sft_jsonl(sft_path), held, ids)
+
+
 def _build_multifamily(sft_dir: Path, sft_path: Path, cap: int | None, seed: int) -> int:
     """Role M = one LoRA for R+A+C: union of the three per-family SFT files, shuffled."""
-    from slatriage.split import read_holdout
 
     parts = []
     for fam in ("R", "A", "C"):
@@ -38,8 +48,7 @@ def _build_multifamily(sft_dir: Path, sft_path: Path, cap: int | None, seed: int
         except FileNotFoundError:
             print(f"ERROR: role M needs sft_{fam}.jsonl in {sft_dir}")
             sys.exit(1)
-    holdout = ROOT / "data" / "labels" / "holdout_sources.json"
-    held = read_holdout(holdout) if holdout.exists() else None
+    held = require_holdout(HOLDOUT)
     counts = build_multifamily_sft(parts, sft_path, seed=seed, cap_per_family=cap, exclude_sources=held)
     print(f"built multi-family SFT {sft_path.name}: {counts}")
     return counts["total"]
@@ -58,10 +67,11 @@ def _export_if_needed(
     if labels is None or not labels.exists():
         print(f"ERROR: no SFT at {sft_path} and no --data labels")
         sys.exit(1)
+    held = require_holdout(HOLDOUT)
     if role == "J":
-        n = export_judge_sft(labels, sft_path)
+        n = export_judge_sft(labels, sft_path, exclude_sources=held)
     else:
-        n = export_sft_jsonl(labels, sft_path, family=role)
+        n = export_sft_jsonl(labels, sft_path, family=role, exclude_sources=held)
     print(f"exported {n} rows -> {sft_path}")
     return n
 
@@ -131,6 +141,7 @@ def main() -> None:
         if n == 0:
             print(f"ERROR: zero rows for {role}")
             sys.exit(1)
+        _guard(sft_path)
         prepared.append((role, sft_path, n))
 
     if args.prepare_only and not args.do_train:

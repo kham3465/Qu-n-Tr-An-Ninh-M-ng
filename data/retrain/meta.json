@@ -1,0 +1,112 @@
+{
+  "labels": "214f05f3bdb7da1b",
+  "folds": 5,
+  "hard_detectors": [
+    "arbitrary-send-eth",
+    "controlled-array-length",
+    "reentrancy-benign",
+    "reentrancy-eth",
+    "reentrancy-no-eth"
+  ],
+  "train": {
+    "R": {
+      "drop": 76,
+      "keep": 21
+    },
+    "A": {
+      "keep": 7,
+      "drop": 37
+    },
+    "C": {
+      "drop": 4,
+      "keep": 47
+    }
+  },
+  "holdout": {
+    "R": {
+      "drop": 53,
+      "keep": 9
+    },
+    "A": {
+      "keep": 4,
+      "drop": 19
+    },
+    "C": {
+      "keep": 21,
+      "drop": 2
+    }
+  },
+  "per_fold": {
+    "0": {
+      "R": {
+        "drop": 18,
+        "keep": 3
+      },
+      "A": {
+        "keep": 1,
+        "drop": 6
+      },
+      "C": {
+        "drop": 2,
+        "keep": 9
+      }
+    },
+    "1": {
+      "R": {
+        "drop": 11,
+        "keep": 10
+      },
+      "A": {
+        "drop": 11,
+        "keep": 1
+      },
+      "C": {
+        "keep": 9
+      }
+    },
+    "2": {
+      "R": {
+        "drop": 17,
+        "keep": 2
+      },
+      "A": {
+        "keep": 2,
+        "drop": 7
+      },
+      "C": {
+        "drop": 1,
+        "keep": 9
+      }
+    },
+    "3": {
+      "R": {
+        "drop": 16,
+        "keep": 2
+      },
+      "A": {
+        "keep": 2,
+        "drop": 6
+      },
+      "C": {
+        "keep": 10
+      }
+    },
+    "4": {
+      "R": {
+        "drop": 14,
+        "keep": 4
+      },
+      "A": {
+        "keep": 1,
+        "drop": 7
+      },
+      "C": {
+        "drop": 1,
+        "keep": 10
+      }
+    }
+  },
+  "n_train_groups": 54,
+  "holdout_twins_in_train": 8,
+  "full_file_context": 95
+}

@@ -1,0 +1,231 @@
+﻿file,family,function,start,end,lines,n_tools,tools,in_curated,other_family_alerts,code
+dataset/access_control/incorrect_constructor_name1.sol,A,withdraw,28,33,32,2,manticore:Reachable ether leak to sender; mythril:Ether send,0,,owner.transfer(this.balance);
+dataset/access_control/incorrect_constructor_name1.sol,R,withdraw,28,33,32,1,conkas:Reentrancy,0,,owner.transfer(this.balance);
+dataset/access_control/incorrect_constructor_name2.sol,A,withdraw,26,31,30,2,manticore:Reachable ether leak to sender; mythril:Ether send,0,,owner.transfer(this.balance);
+dataset/access_control/incorrect_constructor_name2.sol,R,withdraw,26,31,30,1,conkas:Reentrancy,0,,owner.transfer(this.balance);
+dataset/access_control/incorrect_constructor_name3.sol,A,withdraw,25,30,29,1,mythril:Ether send,0,,owner.transfer(this.balance);
+dataset/access_control/incorrect_constructor_name3.sol,R,withdraw,25,30,29,1,conkas:Reentrancy,0,,owner.transfer(this.balance);
+dataset/access_control/mapping_write.sol,R,withdraw,26,29,28,1,conkas:Reentrancy,0,,msg.sender.transfer(address(this).balance);
+dataset/access_control/multiowned_vulnerable.sol,A,withdrawAll,56,58,57,1,manticore:Reachable ether leak to sender,0,,msg.sender.transfer(this.balance);
+dataset/access_control/multiowned_vulnerable.sol,R,withdrawAll,56,58,57,1,conkas:Reentrancy,0,,msg.sender.transfer(this.balance);
+dataset/access_control/mycontract.sol,R,sendTo,18,22,21,1,conkas:Reentrancy,0,5 6,receiver.transfer(amount);
+dataset/access_control/parity_wallet_bug_1.sol,A,?,304,304,304,1,smartcheck:SOLIDITY_ARRAY_LENGTH_MANIPULATION,0,,pending.index = m_pendingIndex.length++;
+dataset/access_control/parity_wallet_bug_2.sol,A,confirmAndCheck,297,332,310,2,ast:.length write; smartcheck:SOLIDITY_ARRAY_LENGTH_MANIPULATION,0,,pending.index = m_pendingIndex.length++;
+dataset/access_control/phishable.sol,R,withdrawAll,18,22,21,1,conkas:Reentrancy,0,16 17,_recipient.transfer(this.balance);
+dataset/access_control/unprotected0.sol,A,changeOwner,25,29,25,1,semgrep:unprotected-privileged-setter,1,,function changeOwner(address _newOwner)
+dataset/access_control/wallet_02_refund_nosub.sol,A,withdraw,28,32,30,1,manticore:Reachable ether leak to sender,0,29,msg.sender.transfer(amount);
+dataset/access_control/wallet_02_refund_nosub.sol,A,refund,34,37,36,2,manticore:Reachable ether leak to sender; mythril:Ether send,1,,msg.sender.transfer(balances[msg.sender]);
+dataset/access_control/wallet_02_refund_nosub.sol,R,refund,34,37,36,1,conkas:Reentrancy,0,,msg.sender.transfer(balances[msg.sender]);
+dataset/access_control/wallet_02_refund_nosub.sol,R,migrateTo,41,44,43,1,conkas:Reentrancy,0,,to.transfer(this.balance);
+dataset/access_control/wallet_03_wrong_constructor.sol,A,withdraw,28,32,30,1,manticore:Reachable ether leak to sender,0,30,msg.sender.transfer(amount);
+dataset/access_control/wallet_03_wrong_constructor.sol,A,migrateTo,36,39,38,2,manticore:Reachable ether leak to sender via argument; mythril:Ether send,0,,to.transfer(this.balance);
+dataset/access_control/wallet_03_wrong_constructor.sol,R,migrateTo,36,39,38,1,conkas:Reentrancy,0,,to.transfer(this.balance);
+dataset/access_control/wallet_04_confused_sign.sol,R,migrateTo,37,40,39,1,conkas:Reentrancy,0,,to.transfer(this.balance);
+dataset/arithmetic/tokensalechallenge.sol,R,sell,28,34,33,1,conkas:Reentrancy,0,,msg.sender.transfer(numTokens * PRICE_PER_TOKEN);
+dataset/bad_randomness/etheraffle.sol,A,buyTickets,64,95,76 93,3,ast:.length write; manticore:Reachable ether leak to sender; smartcheck:SOLIDITY_ARRAY_LENGTH_MANIPULATION,0,,gaps.length--;
+dataset/bad_randomness/etheraffle.sol,A,endRaffle,143,161,159,2,ast:.length write; smartcheck:SOLIDITY_ARRAY_LENGTH_MANIPULATION,0,39,gaps.length = 0;
+dataset/bad_randomness/etheraffle.sol,A,kill,169,173,171,1,ast:selfdestruct,0,,selfdestruct(feeAddress);
+dataset/bad_randomness/etheraffle.sol,R,buyTickets,64,95,66 93,1,conkas:Reentrancy,0,,msg.sender.transfer(msg.value);
+dataset/bad_randomness/guess_the_random_number.sol,R,guess,22,28,26,1,conkas:Reentrancy,0,40,msg.sender.transfer(2 ether);
+dataset/bad_randomness/lottery.sol,C,makeBet,46,46,46,1,smartcheck:SOLIDITY_SEND,0,,if(!msg.sender.send(msg.value)) {
+dataset/bad_randomness/lottery.sol,R,makeBet,34,51,46,1,conkas:Reentrancy,0,,if(!msg.sender.send(msg.value)) {
+dataset/bad_randomness/lucky_doubler.sol,R,init,57,65,60,1,conkas:Reentrancy,0,46,msg.sender.send(msg.value);
+dataset/bad_randomness/old_blockhash.sol,R,settle,32,41,39,1,conkas:Reentrancy,0,,msg.sender.transfer(2 ether);
+dataset/denial_of_service/auction.sol,A,bid,15,28,23,1,mythril:Ether send,0,57,require(currentFrontrunner.send(currentBid));
+dataset/denial_of_service/auction.sol,C,bid,23,23,23,1,smartcheck:SOLIDITY_SEND,0,57,require(currentFrontrunner.send(currentBid));
+dataset/denial_of_service/dos_number.sol,A,insertNnumbers,14,24,20,2,ast:.length write; smartcheck:SOLIDITY_ARRAY_LENGTH_MANIPULATION,0,,array.length += 1;
+dataset/denial_of_service/send_loop.sol,C,refundAll,24,24,24,2,conkas:Unchecked Low Level Call; smartcheck:SOLIDITY_SEND,0,,"require(refundAddresses[x].send(refunds[refundAddresses[x]])); // doubly bad, now a single failure on send will hold up all funds"
+dataset/denial_of_service/send_loop.sol,R,refundAll,21,26,24,1,conkas:Reentrancy,0,,"require(refundAddresses[x].send(refunds[refundAddresses[x]])); // doubly bad, now a single failure on send will hold up all funds"
+dataset/front_running/FindThisHash.sol,R,solve,14,19,18,1,conkas:Reentrancy,0,74,msg.sender.transfer(1000 ether);
+dataset/front_running/eth_tx_order_dependence_minimal.sol,A,setReward,18,25,23,1,mythril:Ether send,0,72,owner.transfer(reward);
+dataset/front_running/eth_tx_order_dependence_minimal.sol,A,claimReward,27,33,31,1,mythril:Ether send,0,73,msg.sender.transfer(reward);
+dataset/front_running/odds_and_evens.sol,A,getProfit,48,51,50,1,mythril:Ether send,0,,bool res = msg.sender.send(this.balance);
+dataset/front_running/odds_and_evens.sol,C,andTheWinnerIs,38,38,38,3,conkas:Unchecked Low Level Call; mythril:Unchecked CALL return value; securify:UnhandledException,0,75 76,res = players[0].addr.send(1800 finney);
+dataset/front_running/odds_and_evens.sol,C,andTheWinnerIs,41,41,41,3,conkas:Unchecked Low Level Call; mythril:Unchecked CALL return value; securify:UnhandledException,0,75 76,res = players[1].addr.send(1800 finney);
+dataset/front_running/odds_and_evens.sol,C,getProfit,50,50,50,3,conkas:Unchecked Low Level Call; mythril:Unchecked CALL return value; securify:UnhandledException,0,,bool res = msg.sender.send(this.balance);
+dataset/front_running/odds_and_evens.sol,R,getProfit,48,51,50,1,conkas:Reentrancy,0,,bool res = msg.sender.send(this.balance);
+dataset/other/open_address_lottery.sol,A,kill,82,86,85,1,ast:selfdestruct,0,,selfdestruct(msg.sender);
+dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol,R,Deposit,39,45,44,1,conkas:Reentrancy,0,,"Log.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol,R,Deposit,22,31,29,1,conkas:Reentrancy,0,,"TransferLog.AddMessage(msg.sender,msg.value,""Deposit"");"
+dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol,R,Deposit,40,46,45,1,conkas:Reentrancy,0,,"Log.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol,R,?,84,84,84,1,securify:DAO,0,,Message[] public History;
+dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol,R,Deposit,39,45,44,1,conkas:Reentrancy,0,,"Log.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol,R,Deposit,39,45,44,1,conkas:Reentrancy,0,,"Log.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol,R,?,83,83,83,1,securify:DAO,0,,Message[] public History;
+dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,A,initTokenBank,53,58,53,1,semgrep:unprotected-initializer,0,,function initTokenBank()
+dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,C,?,50,50,50,1,securify:UnhandledException,0,,mapping (address => uint) public Holders;
+dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,R,WithdrawToken,39,44,43,1,conkas:Reentrancy,0,91,"token.call(bytes4(sha3(""transfer(address,uint256)"")),to,amount);"
+dataset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol,R,Put,11,19,18,1,conkas:Reentrancy,0,,"LogFile.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol,A,onlyOwner,18,21,19,4,ast:tx.origin; mythril:Use of tx.origin; semgrep:tx-origin-authentication; smartcheck:SOLIDITY_TX_ORIGIN,0,,require(tx.origin == owner);
+dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol,R,Deposit,36,45,43,1,conkas:Reentrancy,0,,"TransferLog.AddMessage(msg.sender,msg.value,""Deposit"");"
+dataset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol,R,Put,11,19,18,1,conkas:Reentrancy,0,,"LogFile.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol,R,?,7,7,7,1,securify:DAO,0,,pragma solidity ^0.4.19;
+dataset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol,R,Deposit,23,32,30,1,conkas:Reentrancy,0,,"TransferLog.AddMessage(msg.sender,msg.value,""Deposit"");"
+dataset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol,R,Put,11,19,18,1,conkas:Reentrancy,0,,"LogFile.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol,R,?,11,11,11,1,securify:DAO,0,,mapping (address => uint) public balances;
+dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol,R,Put,45,53,52,1,conkas:Reentrancy,0,,"Log.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol,R,Deposit,39,45,44,1,conkas:Reentrancy,0,,"Log.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol,R,?,82,82,82,1,securify:DAO,0,,Message[] public History;
+dataset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol,R,Deposit,22,31,29,1,conkas:Reentrancy,0,,"TransferLog.AddMessage(msg.sender,msg.value,""Deposit"");"
+dataset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol,R,Deposit,22,31,29,1,conkas:Reentrancy,0,,"TransferLog.AddMessage(msg.sender,msg.value,""Deposit"");"
+dataset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol,R,?,7,7,7,1,securify:DAO,0,,pragma solidity ^0.4.19;
+dataset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol,R,Deposit,23,32,30,1,conkas:Reentrancy,0,,"TransferLog.AddMessage(msg.sender,msg.value,""Deposit"");"
+dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol,R,Put,45,53,52,1,conkas:Reentrancy,0,,"LogFile.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol,R,Put,11,19,18,1,conkas:Reentrancy,0,,"LogFile.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol,R,Put,11,19,18,1,conkas:Reentrancy,0,,"LogFile.AddMessage(msg.sender,msg.value,""Put"");"
+dataset/reentrancy/modifier_reentrancy.sol,R,call,46,48,47,1,conkas:Reentrancy,0,,ModifierEntrancy(token).airDrop();
+dataset/reentrancy/reentrance.sol,C,withdraw,24,24,24,3,conkas:Unchecked Low Level Call; mythril:Unchecked CALL return value; securify:UnhandledException,0,124,if(msg.sender.call.value(_amount)()) {
+dataset/reentrancy/reentrancy_bonus.sol,R,withdrawReward,16,21,19,1,conkas:Reentrancy,0,,"(bool success, ) = recipient.call.value(amountToWithdraw)("""");"
+dataset/reentrancy/reentrancy_cross_function.sol,R,withdrawBalance,21,27,24,1,conkas:Reentrancy,1,,"(bool success, ) = msg.sender.call.value(amountToWithdraw)(""""); // At this point, the caller's code is executed, and can call transfer()"
+dataset/reentrancy/reentrancy_dao.sol,A,withdrawAll,13,22,18,1,manticore:Reachable ether leak to sender,0,125,bool callResult = msg.sender.call.value(oCredit)();
+dataset/reentrancy/reentrancy_simple.sol,A,withdrawBalance,20,28,24,2,manticore:Reachable ether leak to sender; mythril:Ether send,0,127,if( ! (msg.sender.call.value(userBalance[msg.sender])() ) ){
+dataset/reentrancy/simple_dao.sol,C,withdraw,19,19,19,3,conkas:Unchecked Low Level Call; mythril:Unchecked CALL return value; securify:UnhandledException,0,128,bool res = msg.sender.call.value(amount)();
+dataset/reentrancy/spank_chain_payment.sol,R,approveAndCall,252,261,259,1,conkas:Reentrancy,0,,"require(_spender.call(bytes4(bytes32(keccak256(""receiveApproval(address,uint256,address,bytes)""))), msg.sender, _value, this, _extraData));"
+dataset/short_addresses/short_address_example.sol,A,MyToken,14,16,15,2,ast:tx.origin; smartcheck:SOLIDITY_TX_ORIGIN,0,,balances[tx.origin] = 10000;
+dataset/time_manipulation/governmental_survey.sol,R,attack,45,52,47 50,1,conkas:Reentrancy,0,,"this.attack.gas(msg.gas-2000)(target, count+1);"
+dataset/time_manipulation/lottopollo.sol,R,payOut,11,24,17,1,conkas:Reentrancy,0,154 156,leader.send( this.balance );
+dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol,A,onlyRealPeople,28,32,30 32,2,ast:tx.origin; mythril:Use of tx.origin,0,,require (msg.sender == tx.origin);
+dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol,C,?,208,208,208,1,mythril:Unchecked CALL return value,0,,*/
+dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol,C,ethBalance,222,222,222,1,mythril:Unchecked CALL return value,0,,function ethBalance()
+dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol,R,ethBalance,222,228,227,1,mythril:State change after external call,0,,return address(this).balance;
+dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol,R,transferAnyERC20Token,284,290,289,1,conkas:Reentrancy,0,,"return ERC20Interface(tokenAddress).transfer(tokenOwner, tokens);"
+dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol,R,callAddress,10,13,12,1,conkas:Reentrancy,0,167,a.call();
+dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol,C,?,455,455,455,1,mythril:Unchecked CALL return value,0,,// notice Finalize crowdfunding clossing funding options
+dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol,R,FundsTransfer,431,434,433,1,conkas:Reentrancy,0,168,if (!owner.send(this.balance)) throw;
+dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol,R,PartialFundsTransfer,436,440,439,1,conkas:Reentrancy,0,171,owner.send(this.balance - SubX);
+dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol,R,finalize,457,466,465,1,conkas:Reentrancy,0,172,owner.send(this.balance);
+dataset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol,R,transfer,9,17,14,1,conkas:Reentrancy,0,174,"caddress.call(id,from,_tos[i],v[i]);"
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,A,initTokenBank,54,59,54,1,semgrep:unprotected-initializer,0,,function initTokenBank()
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,C,?,51,51,51,1,securify:UnhandledException,0,,mapping (address => uint) public Holders;
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,R,WithdrawToken,39,45,44,1,conkas:Reentrancy,0,175,"token.call(bytes4(sha3(""transfer(address,uint256)"")),to,amount);"
+dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol,R,WithdrawToHolder,87,101,87,1,semgrep:checks-effects-interactions,0,,"function WithdrawToHolder(address _addr, uint _wei)"
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,A,initTokenBank,54,59,54,1,semgrep:unprotected-initializer,0,,function initTokenBank()
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,C,?,7,7,7,1,securify:UnhandledException,0,,pragma solidity ^0.4.18;
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,R,WithdrawToken,39,45,44,1,conkas:Reentrancy,0,176,"token.call(bytes4(sha3(""transfer(address,uint256)"")),to,amount);"
+dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol,R,WithdrawToHolder,87,101,87,1,semgrep:checks-effects-interactions,0,,"function WithdrawToHolder(address _addr, uint _wei)"
+dataset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol,R,withdraw,15,21,20,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol,R,Command,23,30,29,2,conkas:Reentrancy; osiris:reentrancy_bug,0,177,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol,R,multiplicate,32,40,38,1,conkas:Reentrancy,0,,adr.transfer(this.balance+msg.value);
+dataset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol,R,redeem,21,29,27,1,conkas:Reentrancy,0,178,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol,R,withdraw,31,37,36,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol,R,Command,39,46,45,2,conkas:Reentrancy; osiris:reentrancy_bug,0,179,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol,R,transfer,11,19,16,1,conkas:Reentrancy,0,180,"caddress.call(id,from,_tos[i],v);"
+dataset/unchecked_low_level_calls/0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol,R,transfer,13,22,19,1,conkas:Reentrancy,0,181,"caddress.call(id,from,_tos[i],v[i]*1000000000000000000);"
+dataset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol,R,transfer,12,20,17,1,conkas:Reentrancy,0,182,"caddress.call(id,from,_tos[i],v);"
+dataset/unchecked_low_level_calls/0x524960d55174d912768678d8c606b4d50b79d7b1.sol,R,transfer,11,25,22,1,conkas:Reentrancy,0,183,"if(!contract_address.call(bytes4(keccak256(""transfer(address,uint256)"")),c2,k)) return false;"
+dataset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol,R,withdrawTokens,17,20,19,1,conkas:Reentrancy,0,186,"tc.transfer(owner, tc.balanceOf(this));"
+dataset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol,R,withdrawEther,21,23,22,1,conkas:Reentrancy,0,184,owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol,R,getTokens,24,29,27,1,conkas:Reentrancy,0,185 187,addr.call.value(0 wei)();
+dataset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol,R,withdraw,15,21,20,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol,R,Command,23,30,29,2,conkas:Reentrancy; osiris:reentrancy_bug,0,188,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol,R,multiplicate,32,40,38,1,conkas:Reentrancy,0,,adr.transfer(this.balance+msg.value);
+dataset/unchecked_low_level_calls/0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol,R,withdraw,27,29,28,1,conkas:Reentrancy,0,,msg.sender.transfer(_value);
+dataset/unchecked_low_level_calls/0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol,R,sendMoney,31,34,33,1,conkas:Reentrancy,0,189,_target.call.value(_value)(_data);
+dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,A,initTokenBank,54,59,54,1,semgrep:unprotected-initializer,0,,function initTokenBank()
+dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,C,?,51,51,51,1,securify:UnhandledException,0,,mapping (address => uint) public Holders;
+dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol,R,WithdrawToken,39,45,44,1,conkas:Reentrancy,0,191,"token.call(bytes4(sha3(""transfer(address,uint256)"")),to,amount);"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,A,?,2251,2251,2251,1,semgrep:access-control-modifier-commented-out,0,,"//function buyPandaERC20(address _erc20Address, address _buyerAddress, uint256 _pandaID, uint256 _amount)"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,_escrow,1214,1214,1214,1,securify:UnhandledException,0,208 211 213 216 220 227 230 231 234 237,"nonFungibleContract.transferFrom(_owner, this, _tokenId);"
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,_addAuction,1235,1235,1235,1,securify:UnhandledException,0,208 213 216 220,tokenIdToAuction[_tokenId] = _auction;
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,withdrawBalance,1488,1488,1488,1,securify:UnhandledException,0,,address nftAddress = address(nonFungibleContract);
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,withdrawBalance,1496,1496,1496,2,conkas:Unchecked Low Level Call; securify:UnhandledException,1,,bool res = nftAddress.send(this.balance);
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,?,1536,1536,1536,1,mythril:Unchecked CALL return value,0,,///  ownership of the NFT if enough Ether is supplied.
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,getAuction,1591,1591,1591,1,securify:UnhandledException,0,,require(_isOnAuction(auction));
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,createGen0Auction,1746,1746,1746,1,securify:UnhandledException,0,,function createGen0Auction(
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,C,createAuction,1874,1874,1874,1,securify:UnhandledException,0,,function createAuction(
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,withdrawBalance,1487,1497,1496,1,conkas:Reentrancy,0,,bool res = nftAddress.send(this.balance);
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,surprisePanda,1804,1821,1804,1,semgrep:checks-effects-interactions,0,,function surprisePanda()
+dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol,R,withdrawERC20Balance,2197,2200,2199,1,conkas:Reentrancy,0,,"saleAuctionERC20.withdrawERC20Balance(_erc20Address,_to);"
+dataset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol,R,GetHoneyFromJar,14,19,17,1,conkas:Reentrancy,0,241,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol,R,withdraw,21,24,23,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol,R,Command,26,30,29,2,conkas:Reentrancy; osiris:reentrancy_bug,0,242,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol,R,redeem,21,29,27,1,conkas:Reentrancy,0,243,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol,R,withdraw,31,37,36,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol,R,Command,39,46,45,2,conkas:Reentrancy; osiris:reentrancy_bug,0,244,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol,R,GetFreebie,20,28,26,1,conkas:Reentrancy,0,245,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol,R,withdraw,30,36,35,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol,R,Command,38,45,44,2,conkas:Reentrancy; osiris:reentrancy_bug,0,246,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol,A,onlyRealPeople,28,32,30 32,2,ast:tx.origin; mythril:Use of tx.origin,0,,require (msg.sender == tx.origin);
+dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol,C,?,204,204,204,1,mythril:Unchecked CALL return value,0,,* Payout ETH to whale when player loses
+dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol,C,ethBalance,219,219,219,1,mythril:Unchecked CALL return value,0,,function ethBalance()
+dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol,R,ethBalance,219,225,224,1,mythril:State change after external call,0,,return address(this).balance;
+dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol,R,transferAnyERC20Token,281,287,286,1,conkas:Reentrancy,0,,"return ERC20Interface(tokenAddress).transfer(tokenOwner, tokens);"
+dataset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol,R,GetPie,20,28,26,1,conkas:Reentrancy,0,256,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol,R,withdraw,30,36,35,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol,R,Command,38,45,44,2,conkas:Reentrancy; osiris:reentrancy_bug,0,257,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol,C,?,60,60,60,1,mythril:Unchecked CALL return value,0,,// contract WedIndex
+dataset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol,C,?,65,65,65,1,securify:UnhandledException,0,,string public wedaddress;
+dataset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol,R,execute,54,57,56,2,conkas:Reentrancy; osiris:reentrancy_bug,0,259,_dst.call.value(_value)(_data);
+dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol,C,deliver,167,167,167,1,mythril:Unchecked CALL return value,0,,
+dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol,C,deliver,184,184,184,1,mythril:Unchecked CALL return value,0,271 273,uint callbackGas = (fee - MIN_FEE) / tx.gasprice; // gas left for the callback function
+dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol,R,withdraw,92,98,94,3,conkas:Reentrancy; osiris:reentrancy_bug; oyente:Re-Entrancy Vulnerability.,0,,if (!requests[0].requester.call.value(this.balance)()) {
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,A,initTokenBank,54,59,54,1,semgrep:unprotected-initializer,0,,function initTokenBank()
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,C,?,7,7,7,1,securify:UnhandledException,0,,pragma solidity ^0.4.18;
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,R,WithdrawToken,39,45,44,1,conkas:Reentrancy,0,274,"token.call(bytes4(sha3(""transfer(address,uint256)"")),to,amount);"
+dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol,R,WithdrawToHolder,87,101,87,1,semgrep:checks-effects-interactions,0,,"function WithdrawToHolder(address _addr, uint _wei)"
+dataset/unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol,C,?,60,60,60,1,mythril:Unchecked CALL return value,0,,contract Marriage is Owned
+dataset/unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol,R,execute,53,56,55,2,conkas:Reentrancy; osiris:reentrancy_bug,0,276,_dst.call.value(_value)(_data);
+dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol,C,tokens_buy,57,57,57,1,mythril:Unchecked CALL return value,0,,}
+dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol,C,?,69,69,69,1,mythril:Unchecked CALL return value,0,,//Change token
+dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol,R,withdraw,60,67,65,1,conkas:Reentrancy,0,279,owner.send(balance);
+dataset/unchecked_low_level_calls/0xa1fceeff3acc57d257b917e30c4df661401d6431.sol,R,transfer,20,34,31,1,conkas:Reentrancy,0,280,"contract_address.call(id, msg.sender, tos[i], vs[i]);"
+dataset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol,R,transfer,11,19,16,1,conkas:Reentrancy,0,281,"caddress.call(id,from,_tos[i],v[i]);"
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,C,?,78,78,78,1,mythril:Unchecked CALL return value,0,,//fallback function
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,R,withdraw,35,38,37,1,conkas:Reentrancy,0,,owner.transfer(address(this).balance);
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,R,fundPuppets,65,76,69 71 73 75,2,conkas:Reentrancy; oyente:Re-Entrancy Vulnerability.,0,282 283 284 285,extra[0].call.value(_share).gas(800000)();
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,R,fallback,99,104,102,1,conkas:Reentrancy,0,286,target[0].call.value(msg.value).gas(600000)();
+dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol,R,withdraw,107,110,109,1,conkas:Reentrancy,0,,master[0].transfer(address(this).balance);
+dataset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol,A,Vault,24,29,25,1,ast:tx.origin,0,,if (msg.sender == tx.origin) {
+dataset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol,R,proxy,12,15,14,1,conkas:Reentrancy,0,287,target.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol,R,withdraw,37,41,39,1,conkas:Reentrancy,0,,msg.sender.transfer(amount);
+dataset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol,R,withdraw,27,29,28,1,conkas:Reentrancy,0,,msg.sender.transfer(_value);
+dataset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol,R,sendMoney,31,34,33,2,conkas:Reentrancy; oyente:Re-Entrancy Vulnerability.,0,288,_target.call.value(_value)();
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,C,callSecondTarget,103,103,103,1,mythril:Unchecked CALL return value,0,,function callSecondTarget () public payable onlyPlayers {
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,C,setSeed,109,109,109,1,mythril:Unchecked CALL return value,0,,"function setSeed (uint256 _index, uint256 _value) public payable onlyPlayers {"
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,C,?,139,139,139,1,mythril:Unchecked CALL return value,0,,
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,R,manipulateSecret,77,83,81,1,conkas:Reentrancy,0,,msg.sender.transfer(amount);
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,R,callFirstTarget,97,101,100,1,conkas:Reentrancy,0,293,firstTarget.call.value(msg.value)();
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,R,callSecondTarget,103,107,106,1,conkas:Reentrancy,0,291,secondTarget.call.value(msg.value)();
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,R,winPrize,131,134,133,2,conkas:Reentrancy; oyente:Re-Entrancy Vulnerability.,0,292,owner.call.value(1 wei)();
+dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol,R,claimPrize,136,138,137,1,conkas:Reentrancy,0,,winner.transfer(address(this).balance);
+dataset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol,A,withdraw,23,27,25,1,mythril:Ether send,0,294 295,msg.sender.call.value(balances[msg.sender])();
+dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol,A,Vault,24,29,25 26,3,ast:tx.origin; manticore:Warning ORIGIN instruction used; mythril:Use of tx.origin,0,,if (msg.sender == tx.origin) {
+dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol,C,proxy,12,12,12,1,securify:UnhandledException,0,,"function proxy(address target, bytes data) public payable {"
+dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol,R,proxy,12,15,14,1,conkas:Reentrancy,0,296,target.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol,R,withdraw,37,41,39,1,conkas:Reentrancy,0,,msg.sender.transfer(amount);
+dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol,A,Vault,24,29,25 26,2,ast:tx.origin; mythril:Use of tx.origin,0,,if (msg.sender == tx.origin) {
+dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol,C,proxy,12,12,12,1,securify:UnhandledException,0,,"function proxy(address target, bytes data) public payable {"
+dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol,R,proxy,12,15,14,1,conkas:Reentrancy,0,297,target.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol,R,withdraw,37,41,39,1,conkas:Reentrancy,0,,msg.sender.transfer(amount);
+dataset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol,R,Get,20,28,26,1,conkas:Reentrancy,0,298,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol,R,withdraw,30,36,35,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol,R,Command,38,45,44,2,conkas:Reentrancy; osiris:reentrancy_bug,0,299,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol,R,transfer,11,19,16,1,conkas:Reentrancy,0,300,"caddress.call(id,from,_tos[i],v);"
+dataset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol,R,GetFreebie,15,23,21,1,conkas:Reentrancy,0,301,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol,R,withdraw,25,31,30,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol,R,Command,33,40,39,2,conkas:Reentrancy; osiris:reentrancy_bug,0,302,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,A,kill,293,296,295,1,ast:selfdestruct,0,,selfdestruct(owner);
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,C,wager,145,145,145,1,mythril:Unchecked CALL return value,0,,devFeeSize += amount * DEV_FEE / 1000;
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,C,refund,235,235,235,1,smartcheck:SOLIDITY_UNCHECKED_CALL,0,,sendRefund(ticketID);
+dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol,R,transferAnyERC20Token,364,370,369,1,conkas:Reentrancy,0,,"return ERC20Interface(tokenAddress).transfer(tokenOwner, tokens);"
+dataset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol,R,GetFreebie,20,28,26,1,conkas:Reentrancy,0,315,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol,R,withdraw,30,36,35,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol,R,Command,38,45,44,2,conkas:Reentrancy; osiris:reentrancy_bug,0,316,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol,R,GetFreebie,15,23,21,1,conkas:Reentrancy,0,317,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol,R,withdraw,25,31,30,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol,R,Command,33,40,39,2,conkas:Reentrancy; osiris:reentrancy_bug,0,318,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol,R,transfer,11,20,17,1,conkas:Reentrancy,0,319,"caddress.call(id,from,_tos[i],_value);"
+dataset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol,C,?,51,51,51,1,securify:UnhandledException,0,,Transfer[] public transfers;
+dataset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol,R,execute,28,31,30,2,conkas:Reentrancy; osiris:reentrancy_bug,0,322,_dst.call.value(_value)(_data);
+dataset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol,R,?,114,114,114,1,mythril:State change after external call,0,,///////////////////////
+dataset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol,R,makeOldFucks,14,20,18,1,conkas:Reentrancy,0,323,"fuck.call(bytes4(sha3(""giveBlockReward()"")));"
+dataset/unchecked_low_level_calls/0xf29ebe930a539a60279ace72c707cba851a57707.sol,R,go,13,18,17,1,conkas:Reentrancy,0,324,owner.transfer(address(this).balance);
+dataset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol,R,GetFreebie,20,28,26,1,conkas:Reentrancy,0,325,msg.sender.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol,R,withdraw,30,36,35,1,conkas:Reentrancy,0,,Owner.transfer(this.balance);
+dataset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol,R,Command,38,45,44,2,conkas:Reentrancy; osiris:reentrancy_bug,0,326,adr.call.value(msg.value)(data);
+dataset/unchecked_low_level_calls/etherpot_lotto.sol,A,fallback,131,160,149,2,ast:.length write; smartcheck:SOLIDITY_ARRAY_LENGTH_MANIPULATION,0,329,var buyersLength = rounds[roundIndex].buyers.length++;
+dataset/unchecked_low_level_calls/king_of_the_ether_throne.sol,R,sweepCommission,172,175,174,1,conkas:Reentrancy,0,334,wizardAddress.send(amount);
+dataset/unchecked_low_level_calls/lotto.sol,A,sendToWinner,17,22,20,1,mythril:Ether send,0,339 340,winner.send(winAmount);
+dataset/unchecked_low_level_calls/lotto.sol,R,withdrawLeftOver,24,28,27,1,conkas:Reentrancy,0,337 338,msg.sender.send(this.balance);
+dataset/unchecked_low_level_calls/unchecked_return_value.sol,R,callchecked,11,13,12,1,conkas:Reentrancy,0,,require(callee.call());
+dataset/unchecked_low_level_calls/unchecked_return_value.sol,R,callnotchecked,15,18,17,1,conkas:Reentrancy,0,342,callee.call();

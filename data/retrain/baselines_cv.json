@@ -1,0 +1,358 @@
+{
+  "keep_all": {
+    "all": {
+      "precision": 0.3906,
+      "recall": 1.0,
+      "f1": 0.5618,
+      "tp": 75,
+      "fp": 117,
+      "fn": 0,
+      "tn": 0,
+      "n": 192,
+      "n_keep": 75,
+      "auc": 0.5,
+      "f1_ci95_by_file": [
+        0.4561,
+        0.6667
+      ]
+    },
+    "R": {
+      "precision": 0.2165,
+      "recall": 1.0,
+      "f1": 0.3559,
+      "tp": 21,
+      "fp": 76,
+      "fn": 0,
+      "tn": 0,
+      "n": 97,
+      "n_keep": 21,
+      "auc": 0.5
+    },
+    "A": {
+      "precision": 0.1591,
+      "recall": 1.0,
+      "f1": 0.2745,
+      "tp": 7,
+      "fp": 37,
+      "fn": 0,
+      "tn": 0,
+      "n": 44,
+      "n_keep": 7,
+      "auc": 0.5
+    },
+    "C": {
+      "precision": 0.9216,
+      "recall": 1.0,
+      "f1": 0.9592,
+      "tp": 47,
+      "fp": 4,
+      "fn": 0,
+      "tn": 0,
+      "n": 51,
+      "n_keep": 47,
+      "auc": 0.5
+    },
+    "hard_detectors": {
+      "precision": 0.2791,
+      "recall": 1.0,
+      "f1": 0.4364,
+      "tp": 24,
+      "fp": 62,
+      "fn": 0,
+      "tn": 0,
+      "n": 86,
+      "n_keep": 24,
+      "auc": 0.5
+    },
+    "without_can_xem": {
+      "precision": 0.4101,
+      "recall": 1.0,
+      "f1": 0.5817,
+      "tp": 73,
+      "fp": 105,
+      "fn": 0,
+      "tn": 0,
+      "n": 178,
+      "n_keep": 73,
+      "auc": 0.5
+    },
+    "on_v1_labels": {
+      "precision": 0.3958,
+      "recall": 1.0,
+      "f1": 0.5672,
+      "tp": 76,
+      "fp": 116,
+      "fn": 0,
+      "tn": 0,
+      "n": 192,
+      "n_keep": 76
+    }
+  },
+  "detector_majority": {
+    "all": {
+      "precision": 0.8846,
+      "recall": 0.92,
+      "f1": 0.902,
+      "tp": 69,
+      "fp": 9,
+      "fn": 6,
+      "tn": 108,
+      "n": 192,
+      "n_keep": 75,
+      "auc": 0.9448,
+      "f1_ci95_by_file": [
+        0.8276,
+        0.9559
+      ]
+    },
+    "R": {
+      "precision": 0.7037,
+      "recall": 0.9048,
+      "f1": 0.7917,
+      "tp": 19,
+      "fp": 8,
+      "fn": 2,
+      "tn": 68,
+      "n": 97,
+      "n_keep": 21,
+      "auc": 0.8872
+    },
+    "A": {
+      "precision": 1.0,
+      "recall": 0.4286,
+      "f1": 0.6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 4,
+      "tn": 37,
+      "n": 44,
+      "n_keep": 7,
+      "auc": 0.7066
+    },
+    "C": {
+      "precision": 0.9792,
+      "recall": 1.0,
+      "f1": 0.9895,
+      "tp": 47,
+      "fp": 1,
+      "fn": 0,
+      "tn": 3,
+      "n": 51,
+      "n_keep": 47,
+      "auc": 1.0
+    },
+    "hard_detectors": {
+      "precision": 0.7037,
+      "recall": 0.7917,
+      "f1": 0.7451,
+      "tp": 19,
+      "fp": 8,
+      "fn": 5,
+      "tn": 54,
+      "n": 86,
+      "n_keep": 24,
+      "auc": 0.7453
+    },
+    "without_can_xem": {
+      "precision": 0.92,
+      "recall": 0.9452,
+      "f1": 0.9324,
+      "tp": 69,
+      "fp": 6,
+      "fn": 4,
+      "tn": 99,
+      "n": 178,
+      "n_keep": 73,
+      "auc": 0.9639
+    },
+    "on_v1_labels": {
+      "precision": 0.8333,
+      "recall": 0.8553,
+      "f1": 0.8442,
+      "tp": 65,
+      "fp": 13,
+      "fn": 11,
+      "tn": 103,
+      "n": 192,
+      "n_keep": 76
+    }
+  },
+  "logreg": {
+    "all": {
+      "precision": 0.8961,
+      "recall": 0.92,
+      "f1": 0.9079,
+      "tp": 69,
+      "fp": 8,
+      "fn": 6,
+      "tn": 109,
+      "n": 192,
+      "n_keep": 75,
+      "auc": 0.9639,
+      "f1_ci95_by_file": [
+        0.8345,
+        0.9612
+      ]
+    },
+    "R": {
+      "precision": 0.6923,
+      "recall": 0.8571,
+      "f1": 0.766,
+      "tp": 18,
+      "fp": 8,
+      "fn": 3,
+      "tn": 68,
+      "n": 97,
+      "n_keep": 21,
+      "auc": 0.916
+    },
+    "A": {
+      "precision": 1.0,
+      "recall": 0.5714,
+      "f1": 0.7273,
+      "tp": 4,
+      "fp": 0,
+      "fn": 3,
+      "tn": 37,
+      "n": 44,
+      "n_keep": 7,
+      "auc": 0.8842
+    },
+    "C": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 47,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "n": 51,
+      "n_keep": 47,
+      "auc": 1.0
+    },
+    "hard_detectors": {
+      "precision": 0.6923,
+      "recall": 0.75,
+      "f1": 0.72,
+      "tp": 18,
+      "fp": 8,
+      "fn": 6,
+      "tn": 54,
+      "n": 86,
+      "n_keep": 24,
+      "auc": 0.8441
+    },
+    "without_can_xem": {
+      "precision": 0.9324,
+      "recall": 0.9452,
+      "f1": 0.9388,
+      "tp": 69,
+      "fp": 5,
+      "fn": 4,
+      "tn": 100,
+      "n": 178,
+      "n_keep": 73,
+      "auc": 0.9789
+    },
+    "on_v1_labels": {
+      "precision": 0.8571,
+      "recall": 0.8684,
+      "f1": 0.8627,
+      "tp": 66,
+      "fp": 11,
+      "fn": 10,
+      "tn": 105,
+      "n": 192,
+      "n_keep": 76
+    }
+  },
+  "random_forest": {
+    "all": {
+      "precision": 0.8816,
+      "recall": 0.8933,
+      "f1": 0.8874,
+      "tp": 67,
+      "fp": 9,
+      "fn": 8,
+      "tn": 108,
+      "n": 192,
+      "n_keep": 75,
+      "auc": 0.9687,
+      "f1_ci95_by_file": [
+        0.8108,
+        0.9466
+      ]
+    },
+    "R": {
+      "precision": 0.7083,
+      "recall": 0.8095,
+      "f1": 0.7556,
+      "tp": 17,
+      "fp": 7,
+      "fn": 4,
+      "tn": 69,
+      "n": 97,
+      "n_keep": 21,
+      "auc": 0.9267
+    },
+    "A": {
+      "precision": 1.0,
+      "recall": 0.4286,
+      "f1": 0.6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 4,
+      "tn": 37,
+      "n": 44,
+      "n_keep": 7,
+      "auc": 0.9324
+    },
+    "C": {
+      "precision": 0.9592,
+      "recall": 1.0,
+      "f1": 0.9792,
+      "tp": 47,
+      "fp": 2,
+      "fn": 0,
+      "tn": 2,
+      "n": 51,
+      "n_keep": 47,
+      "auc": 0.9681
+    },
+    "hard_detectors": {
+      "precision": 0.7083,
+      "recall": 0.7083,
+      "f1": 0.7083,
+      "tp": 17,
+      "fp": 7,
+      "fn": 7,
+      "tn": 55,
+      "n": 86,
+      "n_keep": 24,
+      "auc": 0.8901
+    },
+    "without_can_xem": {
+      "precision": 0.9178,
+      "recall": 0.9178,
+      "f1": 0.9178,
+      "tp": 67,
+      "fp": 6,
+      "fn": 6,
+      "tn": 99,
+      "n": 178,
+      "n_keep": 73,
+      "auc": 0.9809
+    },
+    "on_v1_labels": {
+      "precision": 0.8421,
+      "recall": 0.8421,
+      "f1": 0.8421,
+      "tp": 64,
+      "fp": 12,
+      "fn": 12,
+      "tn": 104,
+      "n": 192,
+      "n_keep": 76
+    }
+  }
+}
