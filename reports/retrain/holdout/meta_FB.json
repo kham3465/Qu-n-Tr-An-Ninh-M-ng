@@ -1,0 +1,90 @@
+{
+  "n_truncated_prompts": 0,
+  "n_shot_reduced_prompts": 0,
+  "fewshot": {
+    "k": 4,
+    "seed": 0,
+    "demos": {
+      "R": [
+        {
+          "alert_id": "unchecked_low_level_calls_0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e__reentrancy-events_9",
+          "detector": "reentrancy-events",
+          "label": "drop",
+          "source": "dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol"
+        },
+        {
+          "alert_id": "reentrancy_reentrancy_dao__reentrancy-eth_0",
+          "detector": "reentrancy-eth",
+          "label": "keep",
+          "source": "dataset/reentrancy/reentrancy_dao.sol"
+        },
+        {
+          "alert_id": "unchecked_low_level_calls_0x7d09edb07d23acb532a82be3da5c17d9d85806b4__reentrancy-benign_6",
+          "detector": "reentrancy-benign",
+          "label": "drop",
+          "source": "dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol"
+        },
+        {
+          "alert_id": "reentrancy_spank_chain_payment__reentrancy-benign_21",
+          "detector": "reentrancy-benign",
+          "label": "keep",
+          "source": "dataset/reentrancy/spank_chain_payment.sol"
+        }
+      ],
+      "A": [
+        {
+          "alert_id": "unchecked_low_level_calls_0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e__arbitrary-send-eth_0",
+          "detector": "arbitrary-send-eth",
+          "label": "drop",
+          "source": "dataset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol"
+        },
+        {
+          "alert_id": "access_control_arbitrary_location_write_simple__controlled-array-length_0",
+          "detector": "controlled-array-length",
+          "label": "keep",
+          "source": "dataset/access_control/arbitrary_location_write_simple.sol"
+        },
+        {
+          "alert_id": "denial_of_service_dos_address__controlled-array-length_0",
+          "detector": "controlled-array-length",
+          "label": "drop",
+          "source": "dataset/denial_of_service/dos_address.sol"
+        },
+        {
+          "alert_id": "access_control_phishable__tx-origin_1",
+          "detector": "tx-origin",
+          "label": "keep",
+          "source": "dataset/access_control/phishable.sol"
+        }
+      ],
+      "C": [
+        {
+          "alert_id": "access_control_proxy__controlled-delegatecall_0",
+          "detector": "controlled-delegatecall",
+          "label": "drop",
+          "source": "dataset/access_control/proxy.sol"
+        },
+        {
+          "alert_id": "unchecked_low_level_calls_0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839__unchecked-lowlevel_2",
+          "detector": "unchecked-lowlevel",
+          "label": "keep",
+          "source": "dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol"
+        },
+        {
+          "alert_id": "unchecked_low_level_calls_0x19cf8481ea15427a98ba3cdd6d9e14690011ab10__unchecked-transfer_1",
+          "detector": "unchecked-transfer",
+          "label": "drop",
+          "source": "dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol"
+        },
+        {
+          "alert_id": "unchecked_low_level_calls_etherpot_lotto__unchecked-send_2",
+          "detector": "unchecked-send",
+          "label": "keep",
+          "source": "dataset/unchecked_low_level_calls/etherpot_lotto.sol"
+        }
+      ]
+    }
+  },
+  "adapters": {},
+  "preds": "6400a45f3982ce6b"
+}

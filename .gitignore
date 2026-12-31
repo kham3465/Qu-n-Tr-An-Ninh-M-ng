@@ -42,11 +42,12 @@ reports/**
 !reports/pred_E_noR.jsonl
 !reports/pred_F.jsonl
 !reports/pred_FB.jsonl
-!reports/pred_H.jsonl
-!reports/pred_Hd.jsonl
+!reports/coverage_matrix.jsonl
 !reports/figures/
 !reports/figures/*.png
 !reports/figures/manifest.json
+!reports/retrain/
+!reports/retrain/**
 
 # Env / IDE
 .env

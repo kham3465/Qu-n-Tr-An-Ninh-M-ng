@@ -1,0 +1,9 @@
+{
+  "n_truncated_prompts": 0,
+  "n_shot_reduced_prompts": 0,
+  "invented_count": 5,
+  "judge_changed": 0,
+  "judge_fallback": 12,
+  "adapters": {},
+  "preds": "be92036372e6d3b2"
+}

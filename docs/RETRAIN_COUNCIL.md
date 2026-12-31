@@ -1,6 +1,6 @@
 # Train lại hội đồng SlaTriage gốc trên nhãn v2
 
-Quy trình này giữ phương pháp của bài báo: ba chuyên gia QLoRA R, A, C và một Judge QLoRA chống invent. Phần thay đổi nằm ở dữ liệu huấn luyện và việc tách hold-out, mô tả chi tiết trong `docs/DATASET_RETRAIN.md`. **Chưa có kết quả huấn luyện.**
+Quy trình này giữ phương pháp của bài báo: ba chuyên gia QLoRA R, A, C và một Judge QLoRA chống invent. Phần thay đổi nằm ở dữ liệu huấn luyện và việc tách hold-out, mô tả chi tiết trong `docs/DATASET_RETRAIN.md`. Kết quả lần chạy GPU nằm ở `reports/` và `reports/retrain/`.
 
 Quy trình dùng Judge gộp điểm ở `docs/RETRAIN.md` vẫn còn trong repo nhưng tách riêng. Hội đồng ở đây không dùng nó.
 
@@ -195,6 +195,21 @@ python scripts/retrain_council.py infer   --out runs/c1 --alerts runs/moi/alerts
 
 ## Kết quả
 
+Lần chạy ngày 2026-12-31 trên Kaggle T4, preset `clean`, nhãn v2. Hold-out gồm 108 alert. Bảng đầy đủ nằm ở `reports/retrain/holdout/report.md`. File dự đoán nhẹ nằm ở `reports/pred_*.jsonl`. Trọng số `.safetensors` và `*.report.json` không đưa lên Git.
+
+| Config | F1 | CI F1 | TP / FP / FN |
+|---|---|---|---|
+| A | 0.479 | 0.38-0.58 | 34 / 74 / 0 |
+| B | 0.641 | 0.52-0.73 | 33 / 36 / 1 |
+| C | 0.537 | 0.43-0.64 | 33 / 56 / 1 |
+| D | 0.846 | 0.75-0.92 | 33 / 11 / 1 |
+| E | 0.970 | 0.92-1.00 | 32 / 0 / 2 |
+| E_noR | 0.653 | 0.54-0.76 | 32 / 32 / 2 |
+| F | 0.614 | 0.49-0.72 | 31 / 36 / 3 |
+| FB | 0.559 | 0.44-0.67 | 31 / 46 / 3 |
+
+`fig17_eval_loss` để trống vì lần chạy này không chạy bước `cv`. Chưa chấm lại 300 alert toàn tập.
+
 ```
 runs/c1/
   config.json
@@ -230,4 +245,4 @@ runs/c1/
 - Mục 4.3: cập nhật số mẫu và cách dùng SolidiFI. Với `clean`, thêm một câu về việc ẩn đường dẫn và đưa tiêu chí vào prompt.
 - Mục 6–8 và tóm tắt: thay toàn bộ số liệu bằng kết quả mới.
 
-Mã nguồn: `scripts/retrain_council.py`, `src/slatriage/retrain/{council_run,council_prompts,sft,solidifi_aux,audit,overlap,figures,preflight,bundle,ingest}.py`, `tests/test_retrain_council.py`, `tests/test_retrain_ops.py`, `tests/test_council_leakage.py`. Luồng train và suy luận đã chạy thử trên CPU với một mô hình Qwen2 thu nhỏ, chưa chạy trên GPU.
+Mã nguồn: `scripts/retrain_council.py`, `src/slatriage/retrain/{council_run,council_prompts,sft,solidifi_aux,audit,overlap,figures,preflight,bundle,ingest}.py`, `tests/test_retrain_council.py`, `tests/test_retrain_ops.py`, `tests/test_council_leakage.py`. Lần train và chấm hold-out trên GPU T4 đã xong; số liệu lấy từ `reports/retrain/holdout/report.md`.

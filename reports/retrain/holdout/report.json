@@ -1,0 +1,1872 @@
+{
+  "config": {
+    "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "r": 16,
+    "dropout": 0.05,
+    "targets": "qv",
+    "lr": 0.0002,
+    "max_len": 2560,
+    "seed": 0,
+    "shots": 4,
+    "backend": "hf",
+    "quantize": true,
+    "preset": "clean",
+    "solidifi": "v2",
+    "loss": "answer",
+    "boost": 5.0,
+    "balance": 0.5,
+    "epochs": 3,
+    "accum": 4,
+    "warmup": 0.1,
+    "hold_back": false,
+    "trainer": "torch"
+  },
+  "results": {
+    "A": {
+      "all": {
+        "precision": 0.3148,
+        "recall": 1.0,
+        "f1": 0.4789,
+        "tp": 34,
+        "fp": 74,
+        "fn": 0,
+        "tn": 0,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.5,
+        "f1_ci95_by_file": [
+          0.2756,
+          0.7838
+        ]
+      },
+      "R": {
+        "precision": 0.1452,
+        "recall": 1.0,
+        "f1": 0.2535,
+        "tp": 9,
+        "fp": 53,
+        "fn": 0,
+        "tn": 0,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.5
+      },
+      "A": {
+        "precision": 0.1739,
+        "recall": 1.0,
+        "f1": 0.2963,
+        "tp": 4,
+        "fp": 19,
+        "fn": 0,
+        "tn": 0,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.5
+      },
+      "C": {
+        "precision": 0.913,
+        "recall": 1.0,
+        "f1": 0.9545,
+        "tp": 21,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 0.5
+      },
+      "hard_detectors": {
+        "precision": 0.2069,
+        "recall": 1.0,
+        "f1": 0.3429,
+        "tp": 12,
+        "fp": 46,
+        "fn": 0,
+        "tn": 0,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.5
+      },
+      "without_can_xem": {
+        "precision": 0.3084,
+        "recall": 1.0,
+        "f1": 0.4714,
+        "tp": 33,
+        "fp": 74,
+        "fn": 0,
+        "tn": 0,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.5
+      },
+      "without_twins_in_train": {
+        "precision": 0.32,
+        "recall": 1.0,
+        "f1": 0.4848,
+        "tp": 32,
+        "fp": 68,
+        "fn": 0,
+        "tn": 0,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.5
+      },
+      "without_near_copies": {
+        "precision": 0.2614,
+        "recall": 1.0,
+        "f1": 0.4144,
+        "tp": 23,
+        "fp": 65,
+        "fn": 0,
+        "tn": 0,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.5
+      },
+      "on_v1_labels": {
+        "precision": 0.3241,
+        "recall": 1.0,
+        "f1": 0.4895,
+        "tp": 35,
+        "fp": 73,
+        "fn": 0,
+        "tn": 0,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.3148148148148148,
+        "recall": 1.0,
+        "f1": 0.4788732394366197,
+        "f1_ci": [
+          0.3759,
+          0.5789
+        ],
+        "tp": 34,
+        "fp": 74,
+        "fn": 0,
+        "tn": 0,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.14516129032258066,
+            "recall": 1.0,
+            "f1": 0.2535211267605634,
+            "tp": 9,
+            "fp": 53,
+            "fn": 0,
+            "tn": 0,
+            "n": 62,
+            "f1_ci": [
+              0.1212,
+              0.3896
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 0.17391304347826086,
+            "recall": 1.0,
+            "f1": 0.29629629629629634,
+            "tp": 4,
+            "fp": 19,
+            "fn": 0,
+            "tn": 0,
+            "n": 23,
+            "f1_ci": [
+              0.0833,
+              0.5161
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 0.9130434782608695,
+            "recall": 1.0,
+            "f1": 0.9545454545454545,
+            "tp": 21,
+            "fp": 2,
+            "fn": 0,
+            "tn": 0,
+            "n": 23,
+            "f1_ci": [
+              0.878,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0
+      }
+    },
+    "B": {
+      "all": {
+        "precision": 0.4783,
+        "recall": 0.9706,
+        "f1": 0.6408,
+        "tp": 33,
+        "fp": 36,
+        "fn": 1,
+        "tn": 38,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.7421,
+        "f1_ci95_by_file": [
+          0.4875,
+          0.814
+        ]
+      },
+      "R": {
+        "precision": 0.2903,
+        "recall": 1.0,
+        "f1": 0.45,
+        "tp": 9,
+        "fp": 22,
+        "fn": 0,
+        "tn": 31,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.7925
+      },
+      "A": {
+        "precision": 0.1875,
+        "recall": 0.75,
+        "f1": 0.3,
+        "tp": 3,
+        "fp": 13,
+        "fn": 1,
+        "tn": 6,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.5329
+      },
+      "C": {
+        "precision": 0.9545,
+        "recall": 1.0,
+        "f1": 0.9767,
+        "tp": 21,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 0.75
+      },
+      "hard_detectors": {
+        "precision": 0.3333,
+        "recall": 0.9167,
+        "f1": 0.4889,
+        "tp": 11,
+        "fp": 22,
+        "fn": 1,
+        "tn": 24,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.7192
+      },
+      "without_can_xem": {
+        "precision": 0.4706,
+        "recall": 0.9697,
+        "f1": 0.6337,
+        "tp": 32,
+        "fp": 36,
+        "fn": 1,
+        "tn": 38,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.7416
+      },
+      "without_twins_in_train": {
+        "precision": 0.4844,
+        "recall": 0.9688,
+        "f1": 0.6458,
+        "tp": 31,
+        "fp": 33,
+        "fn": 1,
+        "tn": 35,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.7417
+      },
+      "without_near_copies": {
+        "precision": 0.4231,
+        "recall": 0.9565,
+        "f1": 0.5867,
+        "tp": 22,
+        "fp": 30,
+        "fn": 1,
+        "tn": 35,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.7475
+      },
+      "on_v1_labels": {
+        "precision": 0.4783,
+        "recall": 0.9429,
+        "f1": 0.6346,
+        "tp": 33,
+        "fp": 36,
+        "fn": 2,
+        "tn": 37,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.4782608695652174,
+        "recall": 0.9705882352941176,
+        "f1": 0.6407766990291262,
+        "f1_ci": [
+          0.5208,
+          0.7339
+        ],
+        "tp": 33,
+        "fp": 36,
+        "fn": 1,
+        "tn": 38,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.2903225806451613,
+            "recall": 1.0,
+            "f1": 0.45000000000000007,
+            "tp": 9,
+            "fp": 22,
+            "fn": 0,
+            "tn": 31,
+            "n": 62,
+            "f1_ci": [
+              0.25,
+              0.6364
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 0.1875,
+            "recall": 0.75,
+            "f1": 0.3,
+            "tp": 3,
+            "fp": 13,
+            "fn": 1,
+            "tn": 6,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              0.56
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0,
+            "tn": 1,
+            "n": 23,
+            "f1_ci": [
+              0.9231,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0
+      }
+    },
+    "C": {
+      "all": {
+        "precision": 0.3708,
+        "recall": 0.9706,
+        "f1": 0.5366,
+        "tp": 33,
+        "fp": 56,
+        "fn": 1,
+        "tn": 18,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.6069,
+        "f1_ci95_by_file": [
+          0.3393,
+          0.7778
+        ]
+      },
+      "R": {
+        "precision": 0.18,
+        "recall": 1.0,
+        "f1": 0.3051,
+        "tp": 9,
+        "fp": 41,
+        "fn": 0,
+        "tn": 12,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.6132
+      },
+      "A": {
+        "precision": 0.2105,
+        "recall": 1.0,
+        "f1": 0.3478,
+        "tp": 4,
+        "fp": 15,
+        "fn": 0,
+        "tn": 4,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.6053
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 0.9524,
+        "f1": 0.9756,
+        "tp": 20,
+        "fp": 0,
+        "fn": 1,
+        "tn": 2,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 0.9762
+      },
+      "hard_detectors": {
+        "precision": 0.2667,
+        "recall": 1.0,
+        "f1": 0.4211,
+        "tp": 12,
+        "fp": 33,
+        "fn": 0,
+        "tn": 13,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.6413
+      },
+      "without_can_xem": {
+        "precision": 0.3636,
+        "recall": 0.9697,
+        "f1": 0.5289,
+        "tp": 32,
+        "fp": 56,
+        "fn": 1,
+        "tn": 18,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.6065
+      },
+      "without_twins_in_train": {
+        "precision": 0.378,
+        "recall": 0.9688,
+        "f1": 0.5439,
+        "tp": 31,
+        "fp": 51,
+        "fn": 1,
+        "tn": 17,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.6094
+      },
+      "without_near_copies": {
+        "precision": 0.3143,
+        "recall": 0.9565,
+        "f1": 0.4731,
+        "tp": 22,
+        "fp": 48,
+        "fn": 1,
+        "tn": 17,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.609
+      },
+      "on_v1_labels": {
+        "precision": 0.3708,
+        "recall": 0.9429,
+        "f1": 0.5323,
+        "tp": 33,
+        "fp": 56,
+        "fn": 2,
+        "tn": 17,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.3707865168539326,
+        "recall": 0.9705882352941176,
+        "f1": 0.5365853658536586,
+        "f1_ci": [
+          0.431,
+          0.6364
+        ],
+        "tp": 33,
+        "fp": 56,
+        "fn": 1,
+        "tn": 18,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.18,
+            "recall": 1.0,
+            "f1": 0.3050847457627119,
+            "tp": 9,
+            "fp": 41,
+            "fn": 0,
+            "tn": 12,
+            "n": 62,
+            "f1_ci": [
+              0.1538,
+              0.4545
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 0.21052631578947367,
+            "recall": 1.0,
+            "f1": 0.34782608695652173,
+            "tp": 4,
+            "fp": 15,
+            "fn": 0,
+            "tn": 4,
+            "n": 23,
+            "f1_ci": [
+              0.0952,
+              0.5833
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1": 0.975609756097561,
+            "tp": 20,
+            "fp": 0,
+            "fn": 1,
+            "tn": 2,
+            "n": 23,
+            "f1_ci": [
+              0.9189,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0,
+        "invented_count": 5,
+        "judge_changed": 0,
+        "judge_fallback": 12
+      }
+    },
+    "D": {
+      "all": {
+        "precision": 0.75,
+        "recall": 0.9706,
+        "f1": 0.8462,
+        "tp": 33,
+        "fp": 11,
+        "fn": 1,
+        "tn": 63,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.911,
+        "f1_ci95_by_file": [
+          0.7,
+          0.9714
+        ]
+      },
+      "R": {
+        "precision": 0.6429,
+        "recall": 1.0,
+        "f1": 0.7826,
+        "tp": 9,
+        "fp": 5,
+        "fn": 0,
+        "tn": 48,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.9528
+      },
+      "A": {
+        "precision": 0.375,
+        "recall": 0.75,
+        "f1": 0.5,
+        "tp": 3,
+        "fp": 5,
+        "fn": 1,
+        "tn": 14,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.7434
+      },
+      "C": {
+        "precision": 0.9545,
+        "recall": 1.0,
+        "f1": 0.9767,
+        "tp": 21,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 0.75
+      },
+      "hard_detectors": {
+        "precision": 0.6111,
+        "recall": 0.9167,
+        "f1": 0.7333,
+        "tp": 11,
+        "fp": 7,
+        "fn": 1,
+        "tn": 39,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.8822
+      },
+      "without_can_xem": {
+        "precision": 0.7442,
+        "recall": 0.9697,
+        "f1": 0.8421,
+        "tp": 32,
+        "fp": 11,
+        "fn": 1,
+        "tn": 63,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.9105
+      },
+      "without_twins_in_train": {
+        "precision": 0.7381,
+        "recall": 0.9688,
+        "f1": 0.8378,
+        "tp": 31,
+        "fp": 11,
+        "fn": 1,
+        "tn": 57,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.9035
+      },
+      "without_near_copies": {
+        "precision": 0.6667,
+        "recall": 0.9565,
+        "f1": 0.7857,
+        "tp": 22,
+        "fp": 11,
+        "fn": 1,
+        "tn": 54,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.8936
+      },
+      "on_v1_labels": {
+        "precision": 0.6591,
+        "recall": 0.8286,
+        "f1": 0.7342,
+        "tp": 29,
+        "fp": 15,
+        "fn": 6,
+        "tn": 58,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.75,
+        "recall": 0.9705882352941176,
+        "f1": 0.846153846153846,
+        "f1_ci": [
+          0.75,
+          0.9211
+        ],
+        "tp": 33,
+        "fp": 11,
+        "fn": 1,
+        "tn": 63,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.6428571428571429,
+            "recall": 1.0,
+            "f1": 0.782608695652174,
+            "tp": 9,
+            "fp": 5,
+            "fn": 0,
+            "tn": 48,
+            "n": 62,
+            "f1_ci": [
+              0.5714,
+              0.9474
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 0.375,
+            "recall": 0.75,
+            "f1": 0.5,
+            "tp": 3,
+            "fp": 5,
+            "fn": 1,
+            "tn": 14,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              0.8
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0,
+            "tn": 1,
+            "n": 23,
+            "f1_ci": [
+              0.9143,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0,
+        "invented_count": 36,
+        "judge_changed": 12,
+        "judge_fallback": 6
+      }
+    },
+    "E": {
+      "all": {
+        "precision": 1.0,
+        "recall": 0.9412,
+        "f1": 0.9697,
+        "tp": 32,
+        "fp": 0,
+        "fn": 2,
+        "tn": 74,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.9706,
+        "f1_ci95_by_file": [
+          0.9123,
+          1.0
+        ]
+      },
+      "R": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 53,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 1.0
+      },
+      "A": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 19,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.75
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 1.0
+      },
+      "hard_detectors": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 46,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.9167
+      },
+      "without_can_xem": {
+        "precision": 1.0,
+        "recall": 0.9394,
+        "f1": 0.9688,
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "tn": 74,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.9697
+      },
+      "without_twins_in_train": {
+        "precision": 1.0,
+        "recall": 0.9375,
+        "f1": 0.9677,
+        "tp": 30,
+        "fp": 0,
+        "fn": 2,
+        "tn": 68,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.9688
+      },
+      "without_near_copies": {
+        "precision": 1.0,
+        "recall": 0.913,
+        "f1": 0.9545,
+        "tp": 21,
+        "fp": 0,
+        "fn": 2,
+        "tn": 65,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.9565
+      },
+      "on_v1_labels": {
+        "precision": 0.8438,
+        "recall": 0.7714,
+        "f1": 0.806,
+        "tp": 27,
+        "fp": 5,
+        "fn": 8,
+        "tn": 68,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 1.0,
+        "recall": 0.9411764705882353,
+        "f1": 0.9696969696969697,
+        "f1_ci": [
+          0.9206,
+          1.0
+        ],
+        "tp": 32,
+        "fp": 0,
+        "fn": 2,
+        "tn": 74,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 53,
+            "n": 62,
+            "f1_ci": [
+              1.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "tn": 19,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "n": 23,
+            "f1_ci": [
+              1.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0,
+        "invented_count": 0,
+        "judge_changed": 0,
+        "judge_fallback": 0
+      }
+    },
+    "E_noR": {
+      "all": {
+        "precision": 0.5,
+        "recall": 0.9412,
+        "f1": 0.6531,
+        "tp": 32,
+        "fp": 32,
+        "fn": 2,
+        "tn": 42,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.7544,
+        "f1_ci95_by_file": [
+          0.4302,
+          0.9206
+        ]
+      },
+      "R": {
+        "precision": 0.2195,
+        "recall": 1.0,
+        "f1": 0.36,
+        "tp": 9,
+        "fp": 32,
+        "fn": 0,
+        "tn": 21,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.6981
+      },
+      "A": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 19,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.75
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 1.0
+      },
+      "hard_detectors": {
+        "precision": 0.4167,
+        "recall": 0.8333,
+        "f1": 0.5556,
+        "tp": 10,
+        "fp": 14,
+        "fn": 2,
+        "tn": 32,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.7645
+      },
+      "without_can_xem": {
+        "precision": 0.4921,
+        "recall": 0.9394,
+        "f1": 0.6458,
+        "tp": 31,
+        "fp": 32,
+        "fn": 2,
+        "tn": 42,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.7535
+      },
+      "without_twins_in_train": {
+        "precision": 0.4918,
+        "recall": 0.9375,
+        "f1": 0.6452,
+        "tp": 30,
+        "fp": 31,
+        "fn": 2,
+        "tn": 37,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.7408
+      },
+      "without_near_copies": {
+        "precision": 0.4038,
+        "recall": 0.913,
+        "f1": 0.56,
+        "tp": 21,
+        "fp": 31,
+        "fn": 2,
+        "tn": 34,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.7181
+      },
+      "on_v1_labels": {
+        "precision": 0.4688,
+        "recall": 0.8571,
+        "f1": 0.6061,
+        "tp": 30,
+        "fp": 34,
+        "fn": 5,
+        "tn": 39,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.5,
+        "recall": 0.9411764705882353,
+        "f1": 0.6530612244897959,
+        "f1_ci": [
+          0.5393,
+          0.7579
+        ],
+        "tp": 32,
+        "fp": 32,
+        "fn": 2,
+        "tn": 42,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.21951219512195122,
+            "recall": 1.0,
+            "f1": 0.36,
+            "tp": 9,
+            "fp": 32,
+            "fn": 0,
+            "tn": 21,
+            "n": 62,
+            "f1_ci": [
+              0.1905,
+              0.5283
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "tn": 19,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "n": 23,
+            "f1_ci": [
+              1.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0,
+        "invented_count": 0,
+        "judge_changed": 0,
+        "judge_fallback": 0
+      }
+    },
+    "F": {
+      "all": {
+        "precision": 0.4627,
+        "recall": 0.9118,
+        "f1": 0.6139,
+        "tp": 31,
+        "fp": 36,
+        "fn": 3,
+        "tn": 38,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.7126,
+        "f1_ci95_by_file": [
+          0.3947,
+          0.8923
+        ]
+      },
+      "R": {
+        "precision": 0.2045,
+        "recall": 1.0,
+        "f1": 0.3396,
+        "tp": 9,
+        "fp": 35,
+        "fn": 0,
+        "tn": 18,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.6698
+      },
+      "A": {
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333,
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 18,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.5987
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 1.0
+      },
+      "hard_detectors": {
+        "precision": 0.4286,
+        "recall": 0.75,
+        "f1": 0.5455,
+        "tp": 9,
+        "fp": 12,
+        "fn": 3,
+        "tn": 34,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.7446
+      },
+      "without_can_xem": {
+        "precision": 0.4545,
+        "recall": 0.9091,
+        "f1": 0.6061,
+        "tp": 30,
+        "fp": 36,
+        "fn": 3,
+        "tn": 38,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.7113
+      },
+      "without_twins_in_train": {
+        "precision": 0.4531,
+        "recall": 0.9062,
+        "f1": 0.6042,
+        "tp": 29,
+        "fp": 35,
+        "fn": 3,
+        "tn": 33,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.6958
+      },
+      "without_near_copies": {
+        "precision": 0.3636,
+        "recall": 0.8696,
+        "f1": 0.5128,
+        "tp": 20,
+        "fp": 35,
+        "fn": 3,
+        "tn": 30,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.6656
+      },
+      "on_v1_labels": {
+        "precision": 0.4478,
+        "recall": 0.8571,
+        "f1": 0.5882,
+        "tp": 30,
+        "fp": 37,
+        "fn": 5,
+        "tn": 36,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.4626865671641791,
+        "recall": 0.9117647058823529,
+        "f1": 0.6138613861386137,
+        "f1_ci": [
+          0.4898,
+          0.72
+        ],
+        "tp": 31,
+        "fp": 36,
+        "fn": 3,
+        "tn": 38,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.20454545454545456,
+            "recall": 1.0,
+            "f1": 0.339622641509434,
+            "tp": 9,
+            "fp": 35,
+            "fn": 0,
+            "tn": 18,
+            "n": 62,
+            "f1_ci": [
+              0.1754,
+              0.5079
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333,
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "tn": 18,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              0.8
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "n": 23,
+            "f1_ci": [
+              1.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0,
+        "invented_count": 14,
+        "judge_changed": 3,
+        "judge_fallback": 8
+      }
+    },
+    "FB": {
+      "all": {
+        "precision": 0.4026,
+        "recall": 0.9118,
+        "f1": 0.5586,
+        "tp": 31,
+        "fp": 46,
+        "fn": 3,
+        "tn": 28,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.6451,
+        "f1_ci95_by_file": [
+          0.3243,
+          0.8966
+        ]
+      },
+      "R": {
+        "precision": 0.1636,
+        "recall": 1.0,
+        "f1": 0.2812,
+        "tp": 9,
+        "fp": 46,
+        "fn": 0,
+        "tn": 7,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.566
+      },
+      "A": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 19,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.625
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 1.0
+      },
+      "hard_detectors": {
+        "precision": 0.3103,
+        "recall": 0.75,
+        "f1": 0.439,
+        "tp": 9,
+        "fp": 20,
+        "fn": 3,
+        "tn": 26,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.6576
+      },
+      "without_can_xem": {
+        "precision": 0.3947,
+        "recall": 0.9091,
+        "f1": 0.5505,
+        "tp": 30,
+        "fp": 46,
+        "fn": 3,
+        "tn": 28,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.6437
+      },
+      "without_twins_in_train": {
+        "precision": 0.3919,
+        "recall": 0.9062,
+        "f1": 0.5472,
+        "tp": 29,
+        "fp": 45,
+        "fn": 3,
+        "tn": 23,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.6222
+      },
+      "without_near_copies": {
+        "precision": 0.3077,
+        "recall": 0.8696,
+        "f1": 0.4545,
+        "tp": 20,
+        "fp": 45,
+        "fn": 3,
+        "tn": 20,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.5886
+      },
+      "on_v1_labels": {
+        "precision": 0.3766,
+        "recall": 0.8286,
+        "f1": 0.5179,
+        "tp": 29,
+        "fp": 48,
+        "fn": 6,
+        "tn": 25,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.4025974025974026,
+        "recall": 0.9117647058823529,
+        "f1": 0.5585585585585586,
+        "f1_ci": [
+          0.4356,
+          0.6667
+        ],
+        "tp": 31,
+        "fp": 46,
+        "fn": 3,
+        "tn": 28,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.16363636363636364,
+            "recall": 1.0,
+            "f1": 0.28125,
+            "tp": 9,
+            "fp": 46,
+            "fn": 0,
+            "tn": 7,
+            "n": 62,
+            "f1_ci": [
+              0.1404,
+              0.4242
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "tn": 19,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "n": 23,
+            "f1_ci": [
+              1.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        },
+        "n_truncated_prompts": 0,
+        "n_shot_reduced_prompts": 0
+      }
+    },
+    "ref_detector_majority": {
+      "all": {
+        "precision": 0.9394,
+        "recall": 0.9118,
+        "f1": 0.9254,
+        "tp": 31,
+        "fp": 2,
+        "fn": 3,
+        "tn": 72,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.9424,
+        "f1_ci95_by_file": [
+          0.8451,
+          0.9859
+        ]
+      },
+      "R": {
+        "precision": 0.8182,
+        "recall": 1.0,
+        "f1": 0.9,
+        "tp": 9,
+        "fp": 2,
+        "fn": 0,
+        "tn": 51,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.9811
+      },
+      "A": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 19,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.625
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 1.0
+      },
+      "hard_detectors": {
+        "precision": 0.8182,
+        "recall": 0.75,
+        "f1": 0.7826,
+        "tp": 9,
+        "fp": 2,
+        "fn": 3,
+        "tn": 44,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.8533
+      },
+      "without_can_xem": {
+        "precision": 0.9375,
+        "recall": 0.9091,
+        "f1": 0.9231,
+        "tp": 30,
+        "fp": 2,
+        "fn": 3,
+        "tn": 72,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.941
+      },
+      "without_twins_in_train": {
+        "precision": 0.9355,
+        "recall": 0.9062,
+        "f1": 0.9206,
+        "tp": 29,
+        "fp": 2,
+        "fn": 3,
+        "tn": 66,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.9384
+      },
+      "without_near_copies": {
+        "precision": 0.9091,
+        "recall": 0.8696,
+        "f1": 0.8889,
+        "tp": 20,
+        "fp": 2,
+        "fn": 3,
+        "tn": 63,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.9194
+      },
+      "on_v1_labels": {
+        "precision": 0.7879,
+        "recall": 0.7429,
+        "f1": 0.7647,
+        "tp": 26,
+        "fp": 7,
+        "fn": 9,
+        "tn": 66,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.9393939393939394,
+        "recall": 0.9117647058823529,
+        "f1": 0.9253731343283583,
+        "f1_ci": [
+          0.8475,
+          0.9836
+        ],
+        "tp": 31,
+        "fp": 2,
+        "fn": 3,
+        "tn": 72,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1": 0.9,
+            "tp": 9,
+            "fp": 2,
+            "fn": 0,
+            "tn": 51,
+            "n": 62,
+            "f1_ci": [
+              0.7059,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "tn": 19,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "n": 23,
+            "f1_ci": [
+              1.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        }
+      }
+    },
+    "ref_logreg": {
+      "all": {
+        "precision": 0.9118,
+        "recall": 0.9118,
+        "f1": 0.9118,
+        "tp": 31,
+        "fp": 3,
+        "fn": 3,
+        "tn": 71,
+        "n": 108,
+        "n_keep": 34,
+        "auc": 0.9356,
+        "f1_ci95_by_file": [
+          0.8125,
+          0.9859
+        ]
+      },
+      "R": {
+        "precision": 0.8182,
+        "recall": 1.0,
+        "f1": 0.9,
+        "tp": 9,
+        "fp": 2,
+        "fn": 0,
+        "tn": 51,
+        "n": 62,
+        "n_keep": 9,
+        "auc": 0.9811
+      },
+      "A": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 19,
+        "n": 23,
+        "n_keep": 4,
+        "auc": 0.625
+      },
+      "C": {
+        "precision": 0.9545,
+        "recall": 1.0,
+        "f1": 0.9767,
+        "tp": 21,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1,
+        "n": 23,
+        "n_keep": 21,
+        "auc": 0.75
+      },
+      "hard_detectors": {
+        "precision": 0.8182,
+        "recall": 0.75,
+        "f1": 0.7826,
+        "tp": 9,
+        "fp": 2,
+        "fn": 3,
+        "tn": 44,
+        "n": 58,
+        "n_keep": 12,
+        "auc": 0.8533
+      },
+      "without_can_xem": {
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091,
+        "tp": 30,
+        "fp": 3,
+        "fn": 3,
+        "tn": 71,
+        "n": 107,
+        "n_keep": 33,
+        "auc": 0.9343
+      },
+      "without_twins_in_train": {
+        "precision": 0.9062,
+        "recall": 0.9062,
+        "f1": 0.9062,
+        "tp": 29,
+        "fp": 3,
+        "fn": 3,
+        "tn": 65,
+        "n": 100,
+        "n_keep": 32,
+        "auc": 0.9311
+      },
+      "without_near_copies": {
+        "precision": 0.8696,
+        "recall": 0.8696,
+        "f1": 0.8696,
+        "tp": 20,
+        "fp": 3,
+        "fn": 3,
+        "tn": 62,
+        "n": 88,
+        "n_keep": 23,
+        "auc": 0.9117
+      },
+      "on_v1_labels": {
+        "precision": 0.7647,
+        "recall": 0.7429,
+        "f1": 0.7536,
+        "tp": 26,
+        "fp": 8,
+        "fn": 9,
+        "tn": 65,
+        "n": 108,
+        "n_keep": 35
+      },
+      "paper": {
+        "precision": 0.9117647058823529,
+        "recall": 0.9117647058823529,
+        "f1": 0.9117647058823528,
+        "f1_ci": [
+          0.8333,
+          0.9722
+        ],
+        "tp": 31,
+        "fp": 3,
+        "fn": 3,
+        "tn": 71,
+        "n_missing": 0,
+        "parse_fail": 0,
+        "by_family": {
+          "R": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1": 0.9,
+            "tp": 9,
+            "fp": 2,
+            "fn": 0,
+            "tn": 51,
+            "n": 62,
+            "f1_ci": [
+              0.7143,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 62
+          },
+          "A": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "tn": 19,
+            "n": 23,
+            "f1_ci": [
+              0.0,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          },
+          "C": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0,
+            "tn": 1,
+            "n": 23,
+            "f1_ci": [
+              0.9143,
+              1.0
+            ],
+            "n_missing": 0,
+            "parse_fail": 0,
+            "n_scored": 23
+          }
+        }
+      }
+    }
+  },
+  "relative_gain_E_vs_B": {
+    "precision": 1.0909090909090908,
+    "f1": 0.5133149678604226
+  },
+  "failed": {}
+}

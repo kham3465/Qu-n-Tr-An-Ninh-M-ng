@@ -8,7 +8,7 @@ Hội đồng bốn vai: ba chuyên gia theo **họ lỗ** R / A / C và một *
 
 Mã nguồn: https://github.com/kham3465/Qu-n-Tr-An-Ninh-M-ng.git
 
-> **Nhánh `retrain`.** Nhánh này chứa bộ nhãn v2 (`data/labels/labels_v2.jsonl`) và quy trình train lại đã loại hold-out. Xem `docs/RETRAIN_COUNCIL.md` để train lại hội đồng bốn LoRA gốc, `docs/RETRAIN.md` cho phương án thử nghiệm dùng Judge gộp điểm, `data/labels/v2/README.md` để biết cách gán nhãn và `docs/DATASET_RETRAIN.md` để biết cách xử lý dataset. Bảng kết quả bên dưới thuộc lần chạy cũ trên nhãn v1; các cấu hình có LoRA trong bảng đó đã được train trên dữ liệu còn lẫn hold-out.
+> **Nhánh `retrain`.** Nhánh này chứa bộ nhãn v2 (`data/labels/labels_v2.jsonl`) và quy trình train lại đã loại hold-out. Xem `docs/RETRAIN_COUNCIL.md` để train lại hội đồng bốn LoRA gốc, `docs/RETRAIN.md` cho phương án thử nghiệm dùng Judge gộp điểm, `data/labels/v2/README.md` để biết cách gán nhãn và `docs/DATASET_RETRAIN.md` để biết cách xử lý dataset. Bảng kết quả bên dưới là lần train lại trên nhãn v2, chỉ chấm 108 alert hold-out. Nhãn v2 do AI gán theo tiêu chí viết sẵn; nhóm chấp nhận nguyên bộ, chưa chấm tay từng alert.
 
 ---
 
@@ -22,18 +22,20 @@ https://drive.google.com/drive/folders/1hIDVse448FkuoESlLDdXnZsKCVBgke-v?usp=dri
 
 Thư mục này gồm các file `pred_*.jsonl`, `*.report.json` và, khi đã tải lên, gói `slatriage_adapters.zip` (bốn adapter R, A, C, J; khoảng 80 MB). Quyền truy cập: chia sẻ cho thành viên nhóm (xem hoặc chỉnh sửa).
 
-Chỉ số F1 chính được tính trên 34 file hold-out (108 cảnh báo keep/drop), không thuộc tập SFT. Bảng dưới đây lấy từ `reports/BAO-CAO-CHI-SO.md`.
+Chỉ số F1 chính được tính trên 34 file hold-out (108 cảnh báo keep/drop), không thuộc tập SFT. Bảng dưới đây lấy từ `reports/BAO-CAO-CHI-SO.md` và `reports/retrain/holdout/report.md`. Lần chạy này chưa chấm lại 300 alert toàn tập.
 
-| Cấu hình | Mô tả | F1 hold-out | F1 toàn tập (300) |
-| --- | --- | ---: | ---: |
-| A | Slither thô, mọi alert in-scope được gán keep | 0,490 | 0,540 |
-| B | Qwen2.5-Coder-7B, một prompt, chưa LoRA | 0,515 | 0,560 |
-| C | Bốn vai, chỉ prompt | 0,613 | 0,629 |
-| D | Ba LoRA chuyên gia, Judge chưa huấn luyện | 0,757 | 0,800 |
-| E | Ba LoRA và Judge đã huấn luyện | 0,861 | 0,882 |
-| E\_noR | Như E, không dùng chuyên gia R | 0,831 | 0,786 |
+| Cấu hình | Mô tả | F1 hold-out | CI F1 | TP / FP / FN |
+| --- | --- | ---: | ---: | ---: |
+| A | Slither thô, mọi alert in-scope được gán keep | 0,479 | 0,38–0,58 | 34 / 74 / 0 |
+| B | Qwen2.5-Coder-7B, một prompt, chưa LoRA | 0,641 | 0,52–0,73 | 33 / 36 / 1 |
+| C | Bốn vai, chỉ prompt | 0,537 | 0,43–0,64 | 33 / 56 / 1 |
+| D | Ba LoRA chuyên gia, Judge chưa huấn luyện | 0,846 | 0,75–0,92 | 33 / 11 / 1 |
+| E | Ba LoRA và Judge đã huấn luyện | 0,970 | 0,92–1,00 | 32 / 0 / 2 |
+| E\_noR | Như E, không dùng chuyên gia R | 0,653 | 0,54–0,76 | 32 / 32 / 2 |
+| F | Few-shot, 4 ví dụ mỗi họ | 0,614 | 0,49–0,72 | 31 / 36 / 3 |
+| FB | Few-shot trên prompt B | 0,559 | 0,44–0,67 | 31 / 46 / 3 |
 
-Cấu hình G (DeepSeek-R1-Distill-Qwen-14B, một prompt) đã được chạy trên 112 file nhưng tỷ lệ `parse_fail` gần toàn bộ; kết quả này không đưa vào bảng F1.
+Hai mốc đứng ngoài hội đồng trên cùng hold-out: detector majority F1 0,925 và logreg F1 0,912. Cấu hình H, Hd và G không nằm trong lần chạy này. `parse_fail` của mọi cấu hình đã chấm là 0.
 
 Huấn luyện lại (GPU T4), nếu cần:
 

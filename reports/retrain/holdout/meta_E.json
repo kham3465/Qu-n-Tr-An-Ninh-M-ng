@@ -1,0 +1,14 @@
+{
+  "n_truncated_prompts": 0,
+  "n_shot_reduced_prompts": 0,
+  "invented_count": 0,
+  "judge_changed": 0,
+  "judge_fallback": 0,
+  "adapters": {
+    "A": "A@6d3c03ea48100053",
+    "C": "C@7355203283d8ec59",
+    "J": "J@dd4acaebaf1ea526",
+    "R": "R@5c4cb17d08eed627"
+  },
+  "preds": "08c751adb7174ce1"
+}

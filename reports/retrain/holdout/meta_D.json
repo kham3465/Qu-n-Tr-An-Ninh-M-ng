@@ -1,0 +1,13 @@
+{
+  "n_truncated_prompts": 0,
+  "n_shot_reduced_prompts": 0,
+  "invented_count": 36,
+  "judge_changed": 12,
+  "judge_fallback": 6,
+  "adapters": {
+    "A": "A@6d3c03ea48100053",
+    "C": "C@7355203283d8ec59",
+    "R": "R@5c4cb17d08eed627"
+  },
+  "preds": "87d0b40b454d7327"
+}

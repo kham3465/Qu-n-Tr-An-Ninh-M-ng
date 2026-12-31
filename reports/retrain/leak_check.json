@@ -1,0 +1,43 @@
+{
+  "holdout_files": 34,
+  "holdout_alerts": 108,
+  "train_alerts": 192,
+  "R": {
+    "samples": 133,
+    "holdout_overlap": 0,
+    "adapter_verified": true
+  },
+  "A": {
+    "samples": 76,
+    "holdout_overlap": 0,
+    "adapter_verified": true
+  },
+  "C": {
+    "samples": 61,
+    "holdout_overlap": 0,
+    "adapter_verified": true
+  },
+  "J": {
+    "samples": 204,
+    "holdout_overlap": 0,
+    "adapter_verified": true
+  },
+  "M": {
+    "samples": 270,
+    "holdout_overlap": 0
+  },
+  "fewshot_demos": 12,
+  "holdout_twins_in_train": 8,
+  "holdout_near_copies_in_train": 20,
+  "train_near_copies_dropped": 0,
+  "solidifi_copies_excluded": 1246,
+  "content_fingerprints": 19598,
+  "seal": {
+    "labels": "6f739b8c6deb03ac",
+    "dataset": "5ef3f285d9ba4b69",
+    "unknown": "030e3c7bb83c9ac6",
+    "solidifi_v2": "24f903efaa3435b6",
+    "overlap": "1bc8806ecc8c7e6c",
+    "solidifi_v1": "bd38e10e0e659e81"
+  }
+}
