@@ -23,7 +23,7 @@ from slatriage.families import assign_family, load_mapping
 from slatriage.io_utils import write_json, write_jsonl
 from slatriage.label_match import match_alert
 from slatriage.retrain.context import COMMENT, strip_comments
-from slatriage.slither_runner import make_alert_id, normalize_detectors, select_solc
+from slatriage.slither_runner import ensure_solc, make_alert_id, normalize_detectors
 
 COMMIT = "66a56619c44770e05c2db600fa6468115ff0dcd5"
 SWC_TO_FAMILY = {
@@ -147,6 +147,18 @@ def pick_probe(projects: list[Path], swc_index: dict[str, list], n: int = 40, se
     return sorted(ranked[:n], key=lambda p: p.name)
 
 
+def solc_binary(version: str) -> Path | None:
+    """Return a versioned solc binary so workers do not fight over solc-select."""
+    if not version or not ensure_solc(version):
+        return None
+    root = Path.home() / ".solc-select" / "artifacts" / f"solc-{version}"
+    for name in (f"solc-{version}.exe", f"solc-{version}", "solc.exe", "solc"):
+        path = root / name
+        if path.exists():
+            return path
+    return None
+
+
 def libs_root() -> Path:
     env = os.environ.get("DAPPSCAN_LIBS")
     if env:
@@ -231,7 +243,7 @@ def run_slither_in_project(
     if staged_proj is None:
         staged_proj = _stage_project(project, Path(r"C:\ds_stage"))
     rel = sol.relative_to(project)
-    tmp_json = staged_proj / "_slither.json"
+    tmp_json = staged_proj / f"_slither_{hashlib.sha1(rel.as_posix().encode('utf-8')).hexdigest()[:12]}.json"
     last = {"sol_path": str(sol), "ok": False, "detectors": [], "solc": ver, "error": "not_run"}
     oz_list = oz_candidates(ver) if external_imports(text) else [None]
     if not oz_list:
@@ -239,7 +251,8 @@ def run_slither_in_project(
     tried = []
 
     for candidate in versions:
-        if candidate and not select_solc(candidate):
+        binary = solc_binary(candidate) if candidate else None
+        if candidate and binary is None:
             continue
         for oz in oz_list:
             tried.append({"solc": candidate, "oz": None if oz is None else oz.name})
@@ -249,8 +262,8 @@ def run_slither_in_project(
                 "slither", str(rel).replace("\\", "/"), "--json", str(tmp_json),
                 "--disable-color", "--compile-force-framework", "solc",
             ]
-            if candidate:
-                cmd.extend(["--solc-solcs-select", candidate])
+            if binary is not None:
+                cmd.extend(["--solc", str(binary)])
             if oz is not None:
                 cmd.extend(["--solc-remaps", remap_arg(oz)])
             try:

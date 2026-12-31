@@ -20,6 +20,7 @@ data/raw/**
 !data/raw/README.md
 data/dappscan/**/slither/
 data/dappscan/smoke/
+data/dappscan/smoke_solc.json
 data/labels/*.jsonl
 !data/labels/.gitkeep
 !data/labels/schema.example.jsonl
