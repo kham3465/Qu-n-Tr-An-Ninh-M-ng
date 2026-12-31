@@ -18,6 +18,8 @@ adapters/**
 data/raw/**
 !data/raw/.gitkeep
 !data/raw/README.md
+data/dappscan/**/slither/
+data/dappscan/smoke/
 data/labels/*.jsonl
 !data/labels/.gitkeep
 !data/labels/schema.example.jsonl

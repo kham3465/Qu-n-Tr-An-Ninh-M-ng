@@ -18,6 +18,7 @@ KEEP_PREFIXES = (
     "configs/",
     "data/sft/",
     "data/retrain/",
+    "data/dappscan/",
     "notebooks/",
 )
 KEEP_FILES = {
@@ -49,6 +50,8 @@ def main() -> None:
                 if f.suffix in {".pyc", ".safetensors", ".bin"}:
                     continue
                 if "checkpoints" in f.parts or "__pycache__" in f.parts:
+                    continue
+                if "slither" in f.parts:
                     continue
                 arc = f.relative_to(ROOT).as_posix()
                 zf.write(f, arc)
