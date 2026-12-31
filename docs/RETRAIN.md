@@ -1,5 +1,7 @@
 # Train lại SlaTriage trên nhãn v2
 
+> Để train lại đúng hội đồng của bài báo (ba chuyên gia LoRA và Judge LoRA), xem `docs/RETRAIN_COUNCIL.md`. Tài liệu này mô tả phương án thử nghiệm thay Judge LoRA bằng bộ gộp điểm.
+
 Nhánh `retrain` chứa quy trình huấn luyện mới, tách hẳn 34 file hold-out khỏi mọi bước train và chọn cấu hình. Nhánh này **chưa có kết quả huấn luyện**. Cách xây dựng bộ nhãn được mô tả trong `data/labels/v2/README.md`.
 
 ## Chạy nhanh trên Kaggle

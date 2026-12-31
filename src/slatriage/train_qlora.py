@@ -117,12 +117,15 @@ def _make_train_args(
     has_eval: bool = False,
     fp16: bool = False,
     bf16: bool = False,
+    accum: int = 8,
+    warmup: float = 0.03,
+    keep_warmup: bool = False,
 ):
     common = dict(
         output_dir=str(out_dir / "checkpoints"),
         num_train_epochs=epochs,
         per_device_train_batch_size=1,
-        gradient_accumulation_steps=8,
+        gradient_accumulation_steps=accum,
         learning_rate=lr,
         logging_steps=1,
         save_strategy="steps",
@@ -132,13 +135,20 @@ def _make_train_args(
         bf16=bf16,
         gradient_checkpointing=True,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.03,
+        warmup_ratio=warmup,
         seed=seed,
         report_to="none",
         remove_unused_columns=False,
         dataloader_pin_memory=False,
         optim=optim,
     )
+    if keep_warmup:
+        # Transformers 5 dropped warmup_ratio; a float warmup_steps < 1 means the same there.
+        from transformers import TrainingArguments
+
+        if "warmup_ratio" not in inspect.signature(TrainingArguments).parameters:
+            common.pop("warmup_ratio")
+            common["warmup_steps"] = float(warmup)
     if has_eval:
         common["eval_steps"] = eval_steps or save_steps
         extras_eval = [
@@ -316,6 +326,10 @@ def train_one_role(
     resume: bool = True,
     force: bool = False,
     save_steps_override: int | None = None,
+    accum: int = 8,
+    warmup: float = 0.03,
+    quantize: bool = True,
+    keep_warmup: bool = False,
 ) -> Path:
     import torch
     from datasets import Dataset
@@ -344,7 +358,7 @@ def train_one_role(
     val_texts = [t for i, t in enumerate(texts) if i in val_idx]
     dataset = Dataset.from_dict({"text": train_texts})
     eval_dataset = Dataset.from_dict({"text": val_texts}) if val_texts else None
-    steps_est = max(1, (len(train_texts) + 7) // 8 * max(1, int(epochs)))
+    steps_est = max(1, (len(train_texts) + accum - 1) // accum * max(1, int(epochs)))
     eval_steps = max(5, steps_est // 6)  # validation is slow: keep it at ~6 passes per run
     # Checkpoints are cheap (LoRA only) and bound the work lost when a Kaggle session dies.
     save_steps = int(save_steps_override) if save_steps_override else eval_steps
@@ -354,14 +368,20 @@ def train_one_role(
 
     pin_single_gpu()
     print("QLORA_GUARD amp=off leftover=fp32 (T4 has no BF16 GradScaler)")
-    model = _strip_bfloat16(_load_causal(base_model, _build_bnb()))
+    if quantize:
+        model = _strip_bfloat16(_load_causal(base_model, _build_bnb()))
+    else:  # small unquantized model, only used to test this path without a GPU
+        from transformers import AutoModelForCausalLM
+
+        model = AutoModelForCausalLM.from_pretrained(base_model)
     model.config.use_cache = False
     if hasattr(model, "enable_input_require_grads"):
         model.enable_input_require_grads()
-    try:
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
-    except TypeError:
-        model = prepare_model_for_kbit_training(model)
+    if quantize:
+        try:
+            model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        except TypeError:
+            model = prepare_model_for_kbit_training(model)
     model = _strip_bfloat16(model)
 
     peft_config = LoraConfig(
@@ -401,6 +421,9 @@ def train_one_role(
                 has_eval=eval_dataset is not None,
                 fp16=False,
                 bf16=False,
+                accum=accum,
+                warmup=warmup,
+                keep_warmup=keep_warmup,
             )
             trainer = _make_trainer(model, tokenizer, dataset, peft_for_trainer, args, eval_dataset=eval_dataset)
             _disable_amp(trainer)

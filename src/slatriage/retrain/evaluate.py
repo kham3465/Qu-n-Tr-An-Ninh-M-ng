@@ -56,6 +56,8 @@ def report(rows: list[dict], scores, hard: list[str], ci: bool = True) -> dict:
     sub("without_can_xem", [r.get("label_confidence") != "can_xem" for r in rows])
     if any("twin_in_train" in r for r in rows):
         sub("without_twins_in_train", [not r.get("twin_in_train") for r in rows])
+    if any("near_copy_in_train" in r for r in rows):
+        sub("without_near_copies", [not r.get("near_copy_in_train") for r in rows])
     if all(r.get("label_v1") in ("keep", "drop") for r in rows):
         out["on_v1_labels"] = _prf([r["label_v1"] == "keep" for r in rows], p)
     return out
@@ -63,6 +65,8 @@ def report(rows: list[dict], scores, hard: list[str], ci: bool = True) -> dict:
 
 def table(results: dict[str, dict]) -> str:
     cols = ["all", "R", "A", "C", "hard_detectors", "on_v1_labels"]
+    if any("without_near_copies" in r for r in results.values()):
+        cols.insert(5, "without_near_copies")
     lines = ["| model | " + " | ".join(cols) + " | 95% CI | TP/FP/FN |", "|" + "---|" * (len(cols) + 3)]
     for name, r in results.items():
         a = r["all"]

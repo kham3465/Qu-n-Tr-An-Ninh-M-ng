@@ -1,6 +1,6 @@
 # Bộ nhãn v2 của SlaTriage: quá trình xây dựng và xử lý
 
-Tài liệu này mô tả bộ nhãn `data/labels/labels_v2.jsonl` được chốt ngày 31/12/2026 và cách bộ nhãn đó được chuyển thành dữ liệu huấn luyện trong `data/retrain/`. Cách chạy huấn luyện nằm ở `docs/RETRAIN.md`.
+Tài liệu này mô tả bộ nhãn `data/labels/labels_v2.jsonl` được chốt ngày 31/12/2026 và cách bộ nhãn đó được chuyển thành dữ liệu huấn luyện trong `data/retrain/`. Phần xử lý dataset cho hội đồng gốc được viết kỹ hơn ở `docs/DATASET_RETRAIN.md`. Cách chạy huấn luyện nằm ở `docs/RETRAIN_COUNCIL.md` (hội đồng gốc) và `docs/RETRAIN.md` (phương án thử nghiệm).
 
 > **Nguồn gốc nhãn.** Nhãn v2 do nhiều mô hình AI gán theo một bộ tiêu chí chung, có đối chiếu với ghi chú của SmartBugs Curated, test khai thác sb-heists và các công cụ phân tích khác. Nhóm chấp nhận nguyên cả bộ nhãn. Từng alert chưa được người kiểm tra riêng (cột `nhom_chot` trong `../v2_multi/review_multi.csv` còn trống). Khi viết báo cáo cần nêu rõ điều này.
 
@@ -247,7 +247,7 @@ Trong 15 alert chuyển sang `drop`, 13 alert thuộc nhóm 18 alert mà v1 gán
 - **`controlled-delegatecall`** vẫn thuộc họ C và mang nhãn `drop` theo tiêu chí. Cả 3 alert loại này nằm trong tập train.
 - **Cách chia train/hold-out** giữ nguyên như v1.
 - **32 cảnh báo tìm thêm** ngoài 343 alert (`../v2_draft/new_alerts.csv`) không được đưa vào. 30 cảnh báo đến từ nguồn khác Slither, nên mô hình sẽ học một kiểu alert mà lúc chấm không gặp. Chỉ thêm mẫu `keep` mà thiếu mẫu `drop` cùng nguồn còn khiến mô hình đoán theo nguồn.
-- **SolidiFI** (6955 alert) không được dùng. Nhãn ở đây phụ thuộc thư mục chứa file: cùng hàm `executeProposal` của hợp đồng gốc là `keep` trong thư mục `Re-entrancy` và `drop` trong thư mục `tx.origin`. 962 alert `reentrancy-unlimited-gas` mang nhãn `keep`, trái với tiêu chí v2. Phần đáng tin chỉ còn một số ít mẫu lỗi được chèn lặp đi lặp lại.
+- **SolidiFI** (6955 alert) không nằm trong `dataset.jsonl`. Nhãn ở đây phụ thuộc thư mục chứa file: cùng hàm `executeProposal` của hợp đồng gốc là `keep` trong thư mục `Re-entrancy` và `drop` trong thư mục `tx.origin`. 962 alert `reentrancy-unlimited-gas` mang nhãn `keep`, trái với tiêu chí v2. Phần đáng tin chỉ còn một số ít mẫu lỗi được chèn lặp đi lặp lại. Riêng quy trình train lại hội đồng gốc dùng 78 mẫu như vậy, đã gán lại nhãn theo tiêu chí v2, làm tập học phụ (`data/retrain/solidifi_v2.jsonl`, xem mục 8 của `docs/DATASET_RETRAIN.md`).
 
 ## 8. Các trường trong `labels_v2.jsonl`
 
@@ -259,7 +259,7 @@ File giữ nguyên mọi trường của v1 nên các script cũ vẫn đọc đ
 | `source` | Đường dẫn file trong SmartBugs Curated |
 | `family` | R, A hoặc C |
 | `label` | Nhãn v2: `keep`, `drop` hoặc `unknown` |
-| `snippet`, `source_slither`, `curated_categories` | Giữ lại từ v1 để tra cứu. Quy trình mới không dùng |
+| `snippet`, `source_slither`, `curated_categories` | Giữ lại từ v1. `snippet` chỉ dùng ở chế độ `strict` và để đối chiếu code trong `dataset.jsonl` |
 | `label_v1`, `label_v2_draft` | Nhãn gốc và nhãn nháp |
 | `label_proposed` | Nhãn sau khi gộp phiếu, có cả cho alert `unknown` |
 | `multi_votes`, `multi_judges` | Phiếu vòng 1 và vòng 2 |
@@ -277,9 +277,11 @@ Lệnh `python scripts/retrain.py build` tạo `data/retrain/dataset.jsonl` gồ
 
 Mọi alert thuộc 34 file trong `holdout_sources.json` được đánh dấu `split = holdout`. Trong số đó 31 file có alert được chấm. 192 alert train đến từ 77 file. Không có file nào ở hai bên trùng toàn bộ nội dung.
 
-Có 8 alert hold-out (2 `keep`, 6 `drop`) mà thân hàm và nội dung cảnh báo giống hệt một alert trong tập train, dù nằm ở file khác. Chúng được đánh dấu `twin_in_train` và báo cáo có thêm F1 khi bỏ 8 alert này. Tập hold-out chính vẫn giữ đủ 108 alert.
+Có 8 alert hold-out (2 `keep`, 6 `drop`) mà thân hàm và nội dung cảnh báo giống hệt một alert trong tập train, dù nằm ở file khác. Chúng được đánh dấu `twin_in_train` và báo cáo có thêm F1 khi bỏ 8 alert này. Tập hold-out chính vẫn giữ đủ 108 alert. Nếu nới tiêu chí thành cùng detector và thân hàm giống từ 90% trở lên thì có 20 alert (11 `keep`, 9 `drop`). Báo cáo của hội đồng gốc có thêm cột `without_near_copies` cho trường hợp này.
 
 ### 9.2 Làm sạch đầu vào
+
+Phần này áp dụng cho chế độ mặc định `clean`. Chế độ `strict` giữ nguyên prompt cũ.
 
 | Vấn đề ở prompt cũ | Cách xử lý |
 |---|---|
@@ -300,7 +302,7 @@ Prompt cũ chỉ lấy 500 ký tự đầu của snippet, làm 228/343 alert b�
 - Họ C chỉ cần đoạn quanh lời gọi nên giới hạn khoảng 1400 ký tự.
 - Mô tả alert dài quá 1100 ký tự được cắt bớt ở phần liệt kê cuối.
 
-Prompt dài nhất khoảng 1900 token theo tokenizer của Qwen2.5-Coder, nằm trong giới hạn 2048. Ví dụ với [294]:
+Theo tokenizer của Qwen2.5-Coder, prompt dài nhất của hội đồng gốc khoảng 2400 token (giới hạn 2560), còn của phương án thử nghiệm khoảng 1900 token (giới hạn 2048). Ví dụ dưới đây với [294] theo dạng của phương án thử nghiệm. Dạng của hội đồng gốc có cùng nội dung và được minh họa ở mục 9 của `docs/DATASET_RETRAIN.md`.
 
 ```
 Detector: reentrancy-eth
@@ -342,7 +344,7 @@ Năm detector có cả hai nhãn trong tập train được gọi là nhóm khó
 
 ### 9.5 Các trường trong `dataset.jsonl`
 
-Mô hình ngôn ngữ chỉ thấy `family`, `detector`, `description` và `code`. Bộ phân loại đối chứng dùng thêm `impact`, `confidence`, `n_lines` và `scope` (riêng phần hàm chứa alert). Các trường `alert_id`, `source`, `n`, `split`, `group`, `fold`, `fingerprint`, `label_v1`, `label_confidence`, `twin_in_train`, `full_file` và `points` phục vụ quản lý và đánh giá.
+Mô hình ngôn ngữ chỉ thấy `family`, `detector`, `description` và `code`. Hội đồng gốc thấy thêm số dòng đầu tiên của alert. Bộ phân loại đối chứng dùng thêm `impact`, `confidence`, `n_lines` và `scope` (riêng phần hàm chứa alert). Các trường `alert_id`, `source`, `n`, `split`, `group`, `fold`, `fingerprint`, `label_v1`, `label_confidence`, `twin_in_train`, `full_file` và `points` phục vụ quản lý và đánh giá.
 
 ## 10. Giới hạn
 
@@ -361,7 +363,7 @@ python scripts/multi_ai_review.py merge   # gộp lại phiếu đã lưu
 python scripts/retrain.py build           # dựng lại data/retrain/
 ```
 
-`lock.json` lưu mã băm của 343 nhãn. Nếu nhãn thay đổi, lệnh `build` dừng lại. Muốn sửa nhãn thì cần sửa có chủ đích trước khi chấm hold-out, chạy `build --relock`, ghi lại lý do trong tài liệu này và train lại trong một thư mục kết quả mới.
+`lock.json` lưu mã băm của 343 nhãn. Nếu nhãn thay đổi, lệnh `build` dừng lại. Muốn sửa nhãn thì cần sửa có chủ đích trước khi chấm hold-out, chạy `build --relock`, ghi lại lý do trong tài liệu này, cập nhật mã khóa theo mục 12 của `docs/DATASET_RETRAIN.md` và train lại trong một thư mục kết quả mới.
 
 | Vị trí | Nội dung |
 |---|---|
@@ -369,4 +371,4 @@ python scripts/retrain.py build           # dựng lại data/retrain/
 | `../v2_draft/` | Bản nháp, bốn lượt rà, kết quả đối chiếu công cụ, cảnh báo tìm thêm |
 | `../v2_multi/` | Quy tắc, phiếu gốc của năm mô hình, bảng tổng hợp `review_multi.csv` |
 | `../labels_v2.jsonl`, `criteria.md`, `lock.json` | Bộ nhãn đã chốt |
-| `../../retrain/` | Dữ liệu đã xử lý, thống kê fold, kết quả đánh giá chéo của các mốc đối chứng |
+| `../../retrain/` | Dữ liệu đã xử lý, thống kê fold, kết quả đánh giá chéo của các mốc đối chứng, tập phụ SolidiFI và mẫu SFT cho hội đồng gốc |

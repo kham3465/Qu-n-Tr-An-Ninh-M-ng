@@ -155,6 +155,10 @@ def main() -> None:
     if args.config == "H" and args.backend == "hf" and not args.adapter_j:
         raise SystemExit("config H needs --adapter-j (trained Judge); use Hd for an untrained Judge")
 
+    if args.backend == "hf" and __name__ == "__main__":
+        from slatriage.legacy_gate import legacy_gate
+
+        legacy_gate("run_council.py", "holdout")
     if args.backend == "mock":
         base = get_backend("mock")
         g_llm = base

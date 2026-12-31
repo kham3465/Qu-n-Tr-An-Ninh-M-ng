@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 from typing import Any
 
@@ -23,7 +24,23 @@ def _clip(text: Any, n: int = 400) -> str:
     return s if len(s) <= n else s[:n] + "\n..."
 
 
+# Optional prompt variant (retrain/council_prompts.py). None keeps the original prompts byte for byte.
+_STYLE: Any = None
+
+
+@contextlib.contextmanager
+def use_style(style: Any):
+    global _STYLE
+    old, _STYLE = _STYLE, style
+    try:
+        yield style
+    finally:
+        _STYLE = old
+
+
 def _alert_block(alert: Alert) -> str:
+    if _STYLE is not None:
+        return _STYLE.alert_block(alert)
     return json.dumps(
         {
             "alert_id": alert.alert_id,
@@ -45,6 +62,8 @@ def expert_system(family: Family, trained_hint: bool = True) -> str:
         if trained_hint
         else "You are a specialist role (prompt-only, not fine-tuned)."
     )
+    if _STYLE is not None:
+        scope += "\n" + _STYLE.criteria(family)
     return (
         f"{extra} Your family is {family}: {scope}\n"
         "Decide keep (true positive / real issue) or drop (false positive / out of scope noise).\n"
@@ -63,8 +82,9 @@ def expert_user(alert: Alert) -> str:
 
 def single_prompt_system() -> str:
     """Config B / G: one model sees all alerts."""
+    criteria = _STYLE.criteria(None) + "\n" if _STYLE is not None else ""
     return (
-        "You triage Slither static-analysis alerts for Solidity.\n"
+        "You triage Slither static-analysis alerts for Solidity.\n" + criteria +
         "For EACH alert decide keep or drop. Do not invent new vulnerability types or lines "
         "that are not supported by the alert list.\n"
         "Reply with ONLY a JSON array:\n"

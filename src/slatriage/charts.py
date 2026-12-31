@@ -74,7 +74,7 @@ def fig_stacked_keep_drop(path: Path, title: str, by_family: dict[str, dict[str,
     return _save(fig, path)
 
 
-def fig_sft(path: Path, curated: dict[str, int], train: dict[str, int]) -> Path | None:
+def fig_sft(path: Path, curated: dict[str, int], train: dict[str, int], aux_label: str = "SolidiFI aux") -> Path | None:
     plt = _plt()
     roles = ["R", "A", "C", "J"]
     fig, ax = plt.subplots(figsize=(6.2, 3.6))
@@ -83,7 +83,7 @@ def fig_sft(path: Path, curated: dict[str, int], train: dict[str, int]) -> Path 
     t = [train.get(r, 0) for r in roles]
     aux = [max(0, tt - cc) for tt, cc in zip(t, c)]
     ax.bar(x, c, label="Curated")
-    ax.bar(x, aux, bottom=c, label="SolidiFI aux")
+    ax.bar(x, aux, bottom=c, label=aux_label)
     ax.set_xticks(list(x), roles)
     ax.set_ylabel("SFT rows")
     ax.set_title("Train set = Curated + SolidiFI (F1 stays on Curated)")
@@ -401,7 +401,8 @@ def render_all(out_dir: Path, payload: dict[str, Any]) -> tuple[dict[str, str | 
     )
     put(
         "fig03_sft_train",
-        fig_sft(out_dir / "fig03_sft_train.png", payload.get("sft_curated") or {}, payload.get("sft") or {}),
+        fig_sft(out_dir / "fig03_sft_train.png", payload.get("sft_curated") or {}, payload.get("sft") or {},
+                payload.get("sft_aux_label") or "SolidiFI aux"),
     )
     put("fig04_keep_detectors", fig_keep_detectors(out_dir / "fig04_keep_detectors.png", payload.get("keep_by_detector") or {}))
     put("fig05_coverage", fig_coverage(out_dir / "fig05_coverage.png", payload.get("coverage") or {}))

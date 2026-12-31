@@ -64,3 +64,5 @@ slatriage_adapters.zip
 
 # Retrain runs (adapters + predictions)
 runs/
+*.report.json
+checkpoint*.pt

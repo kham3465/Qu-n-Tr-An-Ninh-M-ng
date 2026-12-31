@@ -1,0 +1,22 @@
+{
+  "host_contract": 204,
+  "near_copy_of_holdout": 1246,
+  "no_rule": 339,
+  "kept": 78,
+  "relabelled": 30,
+  "not_sampled": 5088,
+  "counts": {
+    "A arbitrary-send-eth drop": 8,
+    "A arbitrary-send-eth keep": 16,
+    "A tx-origin keep": 8,
+    "C unchecked-lowlevel keep": 4,
+    "C unchecked-send keep": 6,
+    "R reentrancy-eth keep": 20,
+    "R reentrancy-unlimited-gas drop": 16
+  },
+  "excluded_copies": [
+    "dataset/access_control/mycontract.sol:sendTo",
+    "dataset/unchecked_low_level_calls/lotto.sol:sendToWinner",
+    "dataset/unchecked_low_level_calls/lotto.sol:withdrawLeftOver"
+  ]
+}

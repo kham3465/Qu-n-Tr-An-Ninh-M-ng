@@ -169,6 +169,9 @@ def main() -> None:
         print("DONE all roles already complete")
         return
 
+    from slatriage.legacy_gate import legacy_gate
+
+    legacy_gate("train_lora.py", "train")
     require_cuda()
     print("QLORA_GUARD amp=off leftover=fp32")
     token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
