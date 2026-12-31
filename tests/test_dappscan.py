@@ -5,6 +5,7 @@ from slatriage.retrain.dappscan import (
     label_alert,
     oz_candidates,
     parse_swc_lines,
+    pragma_allows_snap,
     remap_arg,
     swc_family,
 )
@@ -40,6 +41,15 @@ def test_alert_in_file_skips_library(tmp_path):
     sol.write_text("pragma solidity 0.6.11;\n", encoding="utf-8")
     assert alert_in_file({"source": "contracts/GoodGhosting.sol"}, sol, project)
     assert not alert_in_file({"source": "C:/dappscan_libs/oz-v3.4.2/contracts/utils/Pausable.sol"}, sol, project)
+
+
+def test_exact_pragma_does_not_snap(tmp_path):
+    exact = tmp_path / "Exact.sol"
+    loose = tmp_path / "Loose.sol"
+    exact.write_text("pragma solidity 0.6.11;\n", encoding="utf-8")
+    loose.write_text("pragma solidity ^0.6.11;\n", encoding="utf-8")
+    assert pragma_allows_snap(exact) is False
+    assert pragma_allows_snap(loose) is True
 
 
 def test_oz_remap_prefers_v3_for_06(tmp_path):

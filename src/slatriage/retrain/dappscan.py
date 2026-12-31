@@ -35,6 +35,7 @@ SWC_TO_FAMILY = {
     "SWC-104": "C",
     "SWC-112": "C",
 }
+PRAGMA_SPEC = re.compile(r"pragma\s+solidity\s+([^;]+);", re.I)
 LINE_NUM = re.compile(r"\d+")
 RANGE = re.compile(r"L?(\d+)\s*-\s*L?(\d+)", re.I)
 FILE_LEVEL = re.compile(r"all(\s+contract)?", re.I)
@@ -169,6 +170,18 @@ def libs_root() -> Path:
     return Path(r"C:\dappscan_libs")
 
 
+def pragma_allows_snap(sol: Path) -> bool:
+    """Exact `pragma solidity 0.6.11;` cannot be compiled with a snapped neighbor version."""
+    try:
+        text = sol.read_text(encoding="utf-8", errors="ignore")[:2000]
+    except OSError:
+        return True
+    match = PRAGMA_SPEC.search(text)
+    if not match:
+        return True
+    return re.fullmatch(r"\d+\.\d+\.\d+", match.group(1).strip()) is None
+
+
 def pragma_minor(version: str | None) -> int:
     m = re.match(r"(\d+)\.(\d+)", version or "")
     if not m:
@@ -226,15 +239,67 @@ def run_slither_in_project(
     sol: Path,
     project: Path,
     out_json: Path,
-    timeout: int = 180,
+    timeout: int = 300,
     staged_proj: Path | None = None,
 ) -> dict[str, Any]:
     """Run Slither on one file with the project folder as cwd so imports can resolve."""
-    out_json.parent.mkdir(parents=True, exist_ok=True)
     text = sol.read_text(encoding="utf-8", errors="ignore") if sol.exists() else ""
-    ver = parse_pragma_from_sol(sol)
+    rel = sol.relative_to(project)
+    return _run_slither_target(
+        target=str(rel).replace("\\", "/"),
+        project=project,
+        out_json=out_json,
+        timeout=timeout,
+        staged_proj=staged_proj,
+        pragma_sol=sol,
+        text=text,
+        sol_path=str(sol),
+        tmp_name=f"_slither_{hashlib.sha1(rel.as_posix().encode('utf-8')).hexdigest()[:12]}.json",
+    )
+
+
+def run_slither_dir(
+    project: Path,
+    out_json: Path,
+    timeout: int = 600,
+    staged_proj: Path | None = None,
+    pragma_sol: Path | None = None,
+) -> dict[str, Any]:
+    """Run Slither once on a staged project folder."""
+    sols = sorted(project.rglob("*.sol"))
+    sample = pragma_sol or (sols[0] if sols else project)
+    text = "\n".join(
+        s.read_text(encoding="utf-8", errors="ignore")[:2000] for s in sols[:40] if s.exists()
+    )
+    return _run_slither_target(
+        target=".",
+        project=project,
+        out_json=out_json,
+        timeout=timeout,
+        staged_proj=staged_proj,
+        pragma_sol=sample,
+        text=text,
+        sol_path=str(project),
+        tmp_name="_slither_project.json",
+    )
+
+
+def _run_slither_target(
+    target: str,
+    project: Path,
+    out_json: Path,
+    timeout: int,
+    staged_proj: Path | None,
+    pragma_sol: Path,
+    text: str,
+    sol_path: str,
+    tmp_name: str,
+) -> dict[str, Any]:
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    ver = parse_pragma_from_sol(pragma_sol) if pragma_sol.exists() else None
     versions = []
-    for v in (ver, snap_solc(ver) if ver else None):
+    snap = snap_solc(ver) if ver and pragma_allows_snap(pragma_sol) else None
+    for v in (ver, snap):
         if v and v not in versions:
             versions.append(v)
     if not versions:
@@ -242,9 +307,9 @@ def run_slither_in_project(
 
     if staged_proj is None:
         staged_proj = _stage_project(project, Path(r"C:\ds_stage"))
-    rel = sol.relative_to(project)
-    tmp_json = staged_proj / f"_slither_{hashlib.sha1(rel.as_posix().encode('utf-8')).hexdigest()[:12]}.json"
-    last = {"sol_path": str(sol), "ok": False, "detectors": [], "solc": ver, "error": "not_run"}
+    tmp_json = staged_proj / tmp_name
+    last = {"sol_path": sol_path, "ok": False, "detectors": [], "solc": ver, "error": "not_run"}
+    first_fail = None
     oz_list = oz_candidates(ver) if external_imports(text) else [None]
     if not oz_list:
         oz_list = [None]
@@ -259,7 +324,7 @@ def run_slither_in_project(
             if tmp_json.exists():
                 tmp_json.unlink()
             cmd = [
-                "slither", str(rel).replace("\\", "/"), "--json", str(tmp_json),
+                "slither", target, "--json", str(tmp_json),
                 "--disable-color", "--compile-force-framework", "solc",
             ]
             if binary is not None:
@@ -270,6 +335,7 @@ def run_slither_in_project(
                 proc = subprocess.run(cmd, cwd=staged_proj, capture_output=True, timeout=timeout)
             except subprocess.TimeoutExpired:
                 last = {**last, "ok": False, "error": "timeout", "solc": candidate, "tried": tried}
+                first_fail = first_fail or last
                 continue
             except FileNotFoundError:
                 raise SystemExit("slither not on PATH")
@@ -280,9 +346,12 @@ def run_slither_in_project(
                 except (OSError, json.JSONDecodeError):
                     payload = None
             detectors = normalize_detectors(payload) if payload else []
+            stderr = (proc.stderr or b"").decode("utf-8", errors="replace")
             analyzed = bool(payload) and (isinstance(payload.get("results"), dict) or payload.get("success") is True)
+            if "No contract was analyzed" in stderr or "analyzed (0 contracts" in stderr:
+                analyzed = False
             last = {
-                "sol_path": str(sol),
+                "sol_path": sol_path,
                 "ok": analyzed or bool(detectors),
                 "detectors": detectors,
                 "solc": candidate,
@@ -294,8 +363,10 @@ def run_slither_in_project(
             if last["ok"]:
                 write_json(out_json, {**last, "success": payload.get("success") if payload else False})
                 return last
-    write_json(out_json, last)
-    return last
+            first_fail = first_fail or last
+    saved = first_fail or last
+    write_json(out_json, saved)
+    return saved
 
 
 def alerts_from_slither(
